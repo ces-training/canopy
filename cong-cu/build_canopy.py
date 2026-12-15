@@ -32,7 +32,11 @@ def py(z, sentence=False):
         if not p:
             continue
         if HAN.search(p):
-            out.append(_py(p, noi=True))
+            q = _py(p, noi=True)
+            # 脏 nghĩa "bẩn" đọc zāng (CC-CEDICT 髒 脏 [zang1]); zàng chỉ là nội tạng. Bảng chuẩn dùng chung ghi zàng nên sửa ở đây (chị duyệt 15/12)
+            if '脏' in p and not re.search(r'[内心肝肺脾肾胰]脏|脏器|脏腑', p) and q.count('zàng') == p.count('脏'):
+                q = q.replace('zàng', 'zāng')
+            out.append(q)
         else:
             out.append(p)
     s = re.sub(r'\s+', ' ', ' '.join(out)).strip()
