@@ -14,6 +14,7 @@ SUA_CAU = [   # (chuỗi cũ, chuỗi mới) — thay trong mọi chuỗi chữ 
 ]
 DIRTY_A = re.compile(r'\s/|/\s|[(（]|？\s*–')   # chỉ gạch ngang ngắn: dấu —— là lời thoại thật (ngày 44, 61)
 PREFIX = re.compile(r'^Truyện \d+:[^—]*—\s*')
+PREFIX2 = re.compile(r'^[^—。！？\s]{1,20}[（(][二三四五六七八九十]+[）)]\s*[—–]\s*')   # "Anna的生日（二）— …" (ngày 20, 28, 36)
 TITLE_PREFIX = re.compile(r'^Truyện \d+:\s*')
 TITLE_PY = re.compile(r'\s*[(（][^)）]*[A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ][^)）]*[)）]\s*$')   # chỉ ngoặc có pinyin; (二) là số phần, giữ
 
@@ -69,8 +70,8 @@ def ap_dung(days, nam_lines, py):
             if t == 'truyen':
                 for key in ('scenes', 'scenes_en', 'scenes_zh'):
                     for sc in st.get(key, []):
-                        if PREFIX.match(sc.get('zh', '')):
-                            sc['zh'] = PREFIX.sub('', sc['zh']); sc['py'] = py(sc['zh'], True); stat['tien_to'] += 1
+                        if PREFIX.match(sc.get('zh', '')) or PREFIX2.match(sc.get('zh', '')):
+                            sc['zh'] = PREFIX2.sub('', PREFIX.sub('', sc['zh'])); sc['py'] = py(sc['zh'], True); stat['tien_to'] += 1
                 z = st.get('title_zh', '')
                 if z and (TITLE_PREFIX.match(z) or TITLE_PY.search(z)):
                     st['title_zh'] = TITLE_PY.sub('', TITLE_PREFIX.sub('', z)); stat['tieu_de'] += 1
