@@ -52,6 +52,34 @@ def zh_punct(s):
 rows = []
 for f in 'abc':
     rows += json.load(open(os.path.join(CC, 'khung', 'grid', 'out', f'canopy-{f}.json')))['rows']
+SUA_NGUON = [   # 4 dòng từ vựng có ghi chú soạn bài dính vào nghĩa tiếng Anh (chị Duyên duyệt 15/12)
+    ('教 jiāo (= tranh: teach, như teacher dạy)', '教 jiāo (= teach)'),
+    ('来 lái (= will: 我来帮他)', '来 lái (= will)'),
+    ('太……了 tài…le (= very much: 太谢谢你了)', '太……了 tài…le (= very much)'),
+    ('得 de (= tranh: eat and have fun · 很开心)', '吃得很开心 chī de hěn kāixīn (= eat and have fun)'),
+]
+
+
+def _sua_nguon(o):
+    if isinstance(o, dict):
+        for k, v in o.items():
+            if isinstance(v, str):
+                for a, b in SUA_NGUON:
+                    v = v.replace(a, b)
+                o[k] = v
+            else:
+                _sua_nguon(v)
+    elif isinstance(o, list):
+        for i, v in enumerate(o):
+            if isinstance(v, str):
+                for a, b in SUA_NGUON:
+                    v = v.replace(a, b)
+                o[i] = v
+            else:
+                _sua_nguon(v)
+
+
+_sua_nguon(rows)
 WEB = {}
 for r in rows:
     for w in r['web']:
@@ -116,6 +144,15 @@ CLIP = {}
 cm = os.path.join(ROOT, 'tai-nguyen', 'cp', 'giong', 'clip_map.json')
 if os.path.exists(cm):
     CLIP = json.load(open(cm))
+# danh sách clip giọng đợt 1 đã sinh lại từ web đã sửa (15/12): bài học (kind 'bai'), lời thầy Nam ('thay'), lời Việt ('vi')
+MG = os.path.join(ROOT, 'cong-cu', 'nguon', 'muc_giong.json')
+VI_AU = {}
+if os.path.exists(MG):
+    _mg = json.load(open(MG, encoding='utf8'))
+    DOT1_MUC = [m for m in _mg if m['kind'] == 'bai']
+    for m in _mg:
+        if m['kind'] == 'vi' and CLIP.get(m['id']):
+            VI_AU[m['text']] = 'tai-nguyen/cp/giong/' + CLIP[m['id']]
 AU_NEW = {}
 for m in DOT1_MUC:
     f = CLIP.get(m['id'])
@@ -128,8 +165,11 @@ def slug(s):
     return s or hashlib.md5(s.encode()).hexdigest()[:8]
 
 
+IMG_ALIAS = {'my older sister': 'tai-nguyen/nhan-vat/fam_anna_chi_gai_a.webp'}   # dùng lại tranh 'sister' (chị gái) có sẵn
+
+
 def img_new(en):
-    rel = f'tai-nguyen/cp/tu/{slug(en)}.webp'
+    rel = IMG_ALIAS.get(en.strip().lower()) or f'tai-nguyen/cp/tu/{slug(en)}.webp'
     return rel if has_file(rel) else ''
 
 
@@ -263,7 +303,8 @@ def tu_zh(s):
     out = []
     for lab, body in split_segs(s):
         for w in re.split(r'[,，/、](?![^()（）]*[)）])', BR.sub('', body)):
-            h = ''.join(re.findall(r'[一-鿿]+', re.sub(r'\([^)]*\)', '', w)))
+            h = ''.join(re.findall(r'[一-鿿…]+', re.sub(r'\([^)]*\)', '', w)))
+            h = re.sub(r'…+', '……', h).strip('…')
             g = re.search(r'\(=\s*([^)]*)\)', w)
             gl = g.group(1).split(';')[0].strip() if g else ''
             if h:
@@ -705,7 +746,7 @@ for n in range(1, 121):
     if bridge:
         steps.append({'type': 'cn', 'en': bridge['en'], 'zh': bridge['zh'], 'py': py(bridge['zh'], True),
                       'a_en': audio('en', bridge['en']), 'a_zh': audio('zh', bridge['zh']),
-                      'note': bridge['note'], 'vi': CAUNOI_VI.get(n, ''), 'a_vi': ''})
+                      'note': bridge['note'], 'vi': CAUNOI_VI.get(n, ''), 'a_vi': VI_AU.get(CAUNOI_VI.get(n, ''), '')})
     # 5. Phiên dịch nhí
     pi = [{'en': a, 'zh': b, 'py': py(b, True), 'a_en': audio('en', a), 'a_zh': audio('zh', b)} for a, b in pairs if a and b]
     if len(pi) >= 2:
@@ -837,6 +878,11 @@ NGAY_LINES = {i: (e, z) for i, e, z in L.get('ngay', [])}
 # câu Việt (chỉ chỗ khó): dạng bài mới lần đầu (vb*), dạng đề lần đầu (vd*)
 VI_TYPE = {'the': 'vb12', 'pdn': 'vb09', 'cham': 'vb01', 'noi': 'vb02', 'tl': 'vb03', 'goi': 'vb08', 'game': 'vb15', 'de': 'vd08', 'cn': ''}
 
+# ---------------------------------------------------------------- sửa nội dung đã duyệt (15/12)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sua_noi_dung   # noqa: E402
+print('sửa nội dung:', sua_noi_dung.ap_dung(days, NGAY_LINES, py))
+
 # ---------------------------------------------------------------- âm thanh đã có của các câu thầy / mục
 au = {}
 for d in days.values():
@@ -860,7 +906,8 @@ WHO['narr'] = ['', 'tai-nguyen/cp/nhan-vat/thay_nam_mat.webp']
 WHO.pop('lan', None)
 
 SD = {'course': 'canopy', 'who': WHO, 'days': {str(k): v for k, v in days.items()}, 'lop': {}, 'map': MAP, 'soon': {},
-      'vi': {}, 'vi_a': {}, 'vi_t': {}, 'bg': {}, 'reader': {}, 'units_q': UNITS_Q, 'aumap': au, 'vi_tx': {},
+      'vi': {}, 'vi_a': {}, 'vi_t': {}, 'bg': {}, 'reader': {}, 'units_q': UNITS_Q, 'aumap': au,
+      'vi_tx': {re.sub(r'\{(?:en|zh):([^}]*)\}', r'\1', t).strip(): p for t, p in VI_AU.items()},
       'nam': NAM, 'nam_au': nam_au, 'nam_ngay': NGAY_LINES, 'vi_type': {k: VI_KHAC.get(v, '') for k, v in VI_TYPE.items() if v},
       'type_first': TYPE_FIRST}
 

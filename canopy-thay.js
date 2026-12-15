@@ -35,7 +35,7 @@ rulesCard = function (body, step, run) {
     <ol>${M.rules.map(l => `<li>${esc(l)}</li>`).join('')}</ol><div class="row ls-rrow"><button class="btn g" id="go">▶ Bắt đầu</button></div></div></div>`;
   const start = () => { if (started) return; started = true; P._tf[step.type] = 1; save(); stopAll(); run(); };
   body.querySelector('#go').onclick = () => { sfx.pop(); start(); };
-  const intro = async () => { if (vi) { cap(viPlain(vi)); await wait(Math.min(3500, 600 + viPlain(vi).length * 35)); } if (my !== RUN || started) return; await hd(DAN[step.type] || 'turn'); };
+  const intro = async () => { if (vi) { cap(viPlain(vi)); const fvi = (SD.vi_tx || {})[viPlain(vi).trim()]; if (fvi) await playFile(fvi); else await wait(Math.min(3500, 600 + viPlain(vi).length * 35)); } if (my !== RUN || started) return; await hd(DAN[step.type] || 'turn'); };
   X.replay = intro; intro();
 };
 const DAN = { nen: 'nen', the: 'the', truyen: 'listen', cham: 'cham', noi: 'noi', pdn: 'pdn', hoi: 'hoi', goi: 'goi', game: 'game', de: 'de', tl: 'turn', lam: 'lam', chon: 'chon', cn: 'cn' };
