@@ -158,6 +158,11 @@ for m in DOT1_MUC:
     f = CLIP.get(m['id'])
     if f:
         AU_NEW[m['lang'] + ':' + m['text']] = 'tai-nguyen/cp/giong/' + f
+# đáp án (bước tl) chỉ là tên riêng + 。 (vd "Matt。", "Leo。"): muc_giong xếp lang en, nhưng web tra theo zh
+for _k in [k for k in AU_NEW if k.startswith('en:') and re.fullmatch(r"[A-Za-z]+。", k[3:])]:
+    AU_NEW['zh:' + _k[3:]] = AU_NEW[_k]
+# tên Leo dùng đúng tệp tiếng Trung chị đã duyệt (giọng ghép tên), không dùng giọng Anh
+AU_NEW['zh:Leo。'] = 'tai-nguyen/cp/giong/ten_leo_zh.mp3'
 
 
 def slug(s):
