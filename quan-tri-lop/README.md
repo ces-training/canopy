@@ -26,4 +26,4 @@ Trên máy chủ, lớp Canopy mang **mã lớp `sd`** (cùng mã mà web học 
 Trang gọi máy chủ bằng POST nên PIN không nằm trên đường link. Chỉ ghi tên gọi ở lớp, không ghi họ tên đầy đủ hay thông tin liên hệ của con.
 
 ## Thử
-Bộ thử dùng nguyên `Code.gs` chạy trong Node với Google Sheet giả, Chromium cỡ máy tính và điện thoại: đăng nhập, tạo tài khoản, in thẻ QR, ghi chú, điểm danh, thưởng sao, thêm tài nguyên, `?demo=1`.
+`node cong-cu/kiem-tra-quan-tri/test_quan_tri.js` (cần playwright). Bộ thử dùng nguyên `Code.gs` chạy trong Node với Google Sheet giả, Chromium cỡ máy tính và điện thoại: đăng nhập, tạo tài khoản, in thẻ QR, ghi chú, điểm danh, thưởng sao, thêm tài nguyên, `?demo=1`.
