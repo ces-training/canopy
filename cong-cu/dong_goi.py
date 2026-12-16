@@ -54,6 +54,11 @@ SUB = [
     ('Cô nói mẫu, con nghe nhé', 'Thầy nói mẫu, con nghe nhé'), ('Cô chưa nghe thấy', 'Thầy chưa nghe thấy'),
     ('Cô nghe thấy', 'Thầy nghe thấy'), ('Cô thưởng con', 'Thầy cô thưởng con'), ('Câu cô nói mỗi buổi', 'Câu thầy cô nói mỗi buổi'),
     ('Thẻ nền Little Seed → thẻ từ mới', 'Ôn nhanh → thẻ từ mới'),
+    ('src="seedling-co.js"', 'src="seedling-co.js?v=20261216a"'),   # đổi số khi sửa seedling-co.js để trình duyệt tải lại
+    # Bảng của cô: thử vào không PIN trước; nếu máy chủ đòi PIN (ô pin ở CaiDat có số) mới hiện màn nhập PIN
+    ("  if (!CO.pin) return coLogin();\n", "  if (!CO.pin && CO.can) return coLogin();\n"),
+    ("if (!r.net) { CO.pin = ''; try { sessionStorage.removeItem('sdl-co-pin'); } catch (e) {} } return coLogin(r.err); }",
+     "const hadPin = !!CO.pin; if (!r.net) { CO.pin = ''; CO.can = 1; try { sessionStorage.removeItem('sdl-co-pin'); } catch (e) {} } return coLogin(hadPin ? r.err : ''); }"),
     ('the_gioi_seed.webp', 'the_gioi_canopy.webp'), ("ic: 'ls_o_nhin_chu'", "ic: 'cx_o_words'"),
 ]
 # câu chỉ thay trong các file JS/HTML lõi (không đụng dữ liệu, kho từ)

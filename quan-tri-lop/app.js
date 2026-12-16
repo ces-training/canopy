@@ -39,7 +39,7 @@ const weekOf = n => Math.ceil(n / 2);   // 2 buổi một tuần: buổi 1–2 l
 async function call(action, extra = {}) {
   const q = Object.assign({ action, lop: S.lop, pin: S.pin }, extra);
   if (DEMO) return mock(q);
-  try { const r = await fetch(API, { method: 'POST', body: JSON.stringify(q), redirect: 'follow' }); return await r.json(); }
+  try { const r = await fetch(API, { method: 'POST', body: JSON.stringify(q), redirect: 'follow' }); const j = await r.json(); if (S.open && !j.ok && /Sai mã PIN/.test(j.err || '')) { S.open = false; S.pin = ''; S.d = null; setTimeout(() => login('Lớp vừa được đặt PIN. Nhập PIN để vào.'), 0); } return j; }
   catch (e) { return { ok: false, err: 'Không nối được máy chủ. Kiểm tra mạng rồi thử lại.', net: true }; }
 }
 async function load() {
@@ -97,7 +97,7 @@ function flags(D) {
 
 /* ---------- vỏ trang ---------- */
 function shell() {
-  $('#top').hidden = false;
+  $('#top').hidden = false; $('#logout').hidden = !!S.open;   // không PIN thì không có nút Thoát
   const ord = S.d ? S.d.orders.filter(o => o.st === 'cho').length : 0;
   const chm = S.d && S.v5 ? S.d.kids.filter(k => !k.tt && (k.cho || []).length).length : 0;
   $('#nav').innerHTML = TABS.map(([k, t]) => `<button type="button" data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${t}${k === 'sq' && ord ? `<span class="dot">${ord}</span>` : ''}${k === 'tk' && chm ? `<span class="dot">${chm}</span>` : ''}</button>`).join('');
@@ -119,7 +119,7 @@ function draw() {
 /* ---------- đăng nhập ---------- */
 function login(err) {
   $('#top').hidden = true; $('#banner').hidden = !DEMO; if (DEMO) $('#banner').textContent = 'Chế độ xem thử: PIN là 2468, dữ liệu giả lưu trên máy này.';
-  $('#main').innerHTML = `<div class="card login"><h1>Quản trị lớp Canopy</h1><p class="muted">Dành cho cô giáo. Nhập PIN của lớp (PIN nằm ở tab CaiDat của Google Sheet “Canopy 60 buổi – Quản lý học sinh và tiến độ”).</p>
+  $('#main').innerHTML = `<div class="card login"><h1>Quản trị lớp Canopy</h1><p class="muted">Dành cho cô giáo. Lớp này đang đặt PIN: nhập PIN ở tab CaiDat của Google Sheet “Canopy 60 buổi – Quản lý học sinh và tiến độ”. (Muốn không cần PIN, xoá trống ô pin của dòng sd trong tab đó.)</p>
     <form id="lf"><label class="f" for="pin">PIN lớp ${esc(LOPS[S.lop].ten)}</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" autofocus>
     <div class="err" id="lerr" role="alert">${esc(err || '')}</div><button class="btn" type="submit" style="width:100%">Vào quản trị</button></form></div>`;
   $('#lf').onsubmit = async e => { e.preventDefault(); S.pin = $('#pin').value.trim(); if (!S.pin) return; await enter(); };
@@ -475,4 +475,11 @@ function mock(q) {
 /* ---------- khởi động ---------- */
 S.pin = store.get('qtl-pin-' + S.lop);
 if (DEMO && !S.pin) { S.pin = '2468'; }
-S.pin ? enter() : login();
+/* Lớp không đặt PIN (ô pin ở tab CaiDat để trống): máy chủ cho vào thẳng. Có PIN thì hiện màn đăng nhập như cũ. */
+async function tryOpen() {
+  $('#main').innerHTML = '<p class="muted" style="padding:24px">Đang kết nối máy chủ…</p>';
+  const r = await load();
+  if (r.ok) { S.open = true; S.kid = ''; S.dd = null; S.sel = new Set(); return draw(); }
+  login(r.net ? r.err : '');
+}
+if (S.pin) enter(); else if (DEMO) login(); else tryOpen();

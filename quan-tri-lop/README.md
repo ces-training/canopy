@@ -4,7 +4,10 @@ Link: https://ces-training.github.io/canopy/quan-tri-lop/  (không đưa link n�
 Xem thử không cần máy chủ: thêm `?demo=1` (PIN 2468, dữ liệu giả lưu trên máy này).
 
 Dựng từ trang quản trị của Seedling (kho `hoc.mot.lan.duoc.hai.ngon.ngu`, thư mục `quan-tri-lop/`), chỉnh cho Canopy: một lớp, 60 buổi, 120 ngày web.
-Đăng nhập bằng **PIN của lớp** ở tab `CaiDat` của Google Sheet "Canopy 60 buổi – Quản lý học sinh và tiến độ" (dòng lớp `sd`). PIN chỉ nhớ trong tab trình duyệt đang mở, không nằm trên đường link và không có trong kho.
+**PIN lớp (tuỳ chọn, từ máy chủ bản 8):** ở tab `CaiDat` của Google Sheet "Canopy 60 buổi – Quản lý học sinh và tiến độ", ô `pin` của dòng `sd`:
+- **để trống** = không cần PIN: trang quản trị và Bảng của cô vào thẳng (chị Duyên chọn cách này 16/12 vì hay quên PIN). Khi đó **bất kỳ ai biết link web đều xem được** tên, tiến độ, ghi chú, PIN từng con và thưởng sao, duyệt quà;
+- **có số** = như cũ: nhập PIN để vào (PIN chỉ nhớ trong tab trình duyệt, không nằm trên đường link, không có trong kho). Lớp chưa có dòng trong `CaiDat` luôn bị từ chối.
+Muốn khoá lại: gõ một PIN vào ô `pin`, không cần sửa mã.
 
 ## Sáu mục
 | Mục | Làm gì |
@@ -21,7 +24,7 @@ Mỗi tuần 2 buổi lớp; **buổi n đi với 2 ngày web 2n-1 và 2n** (bu�
 `khung.js` (tên và nội dung từng buổi) **sinh từ `canopy-data.js`**: chạy ở gốc kho `node cong-cu/build_khung_quantri.js`, rồi đổi `?v=` trong `index.html`. Đừng sửa tay.
 
 ## Máy chủ
-Máy chủ **riêng của Canopy** (`apps-script/Code.gs`, link /exec ở `cong-cu/may_chu.txt`; `cong-cu/dong_goi.py` gắn link vào `app.js` cùng với web học). Cần bản 5 trở lên (hiện bản 7).
+Máy chủ **riêng của Canopy** (`apps-script/Code.gs`, link /exec ở `cong-cu/may_chu.txt`; `cong-cu/dong_goi.py` gắn link vào `app.js` cùng với web học). Cần bản 5 trở lên; PIN trống cần bản 8 (kiểm: mở `…/exec?action=ping` ra `"v":8`).
 Trên máy chủ, lớp Canopy mang **mã lớp `sd`** (cùng mã mà web học gửi, xem `LOP` trong `seedling-may-chu.js`); đây chỉ là tên mã, không liên quan lớp Seedling. Dòng `ls` trong tab `CaiDat` không dùng. Cô có thể đổi cột `ten_lop` của dòng `sd` thành "Canopy 60 buổi".
 Trang gọi máy chủ bằng POST nên PIN không nằm trên đường link. Chỉ ghi tên gọi ở lớp, không ghi họ tên đầy đủ hay thông tin liên hệ của con.
 

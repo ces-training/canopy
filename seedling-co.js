@@ -14,9 +14,9 @@ function coFrame(body) { document.body.classList.add('hub'); setActive('');
 async function coLoad() { const r = await api({ action: 'cls', pin: CO.pin }); if (!r.ok) { CO.data = null; return r; } CO.data = r; return r; }
 
 async function viewCo() {
-  if (!CO.pin) return coLogin();
+  if (!CO.pin && CO.can) return coLogin();
   coFrame('<p class="sx-demo">Đang tải lớp…</p>');
-  const r = await coLoad(); if (!r.ok) { if (!r.net) { CO.pin = ''; try { sessionStorage.removeItem('sdl-co-pin'); } catch (e) {} } return coLogin(r.err); }
+  const r = await coLoad(); if (!r.ok) { const hadPin = !!CO.pin; if (!r.net) { CO.pin = ''; CO.can = 1; try { sessionStorage.removeItem('sdl-co-pin'); } catch (e) {} } return coLogin(hadPin ? r.err : ''); }
   coDraw();
 }
 function coLogin(err) {

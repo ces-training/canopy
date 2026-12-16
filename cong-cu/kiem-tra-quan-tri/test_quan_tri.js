@@ -123,6 +123,38 @@ async function run(vp, tag) {
   ok(bad.length === 0, `[${tag}] không file 404${bad.length ? ': ' + bad.join(' | ') : ''}`);
   await br.close(); return posts.length;
 }
+
+// ---- Lớp KHÔNG đặt PIN (ô pin ở CaiDat để trống): trang quản trị và Bảng của cô vào thẳng
+async function khongPin() {
+  gas = makeServer(ROOT + '/apps-script/Code.gs'); gas.setup();
+  gas.setCell('CaiDat', 'lop', 'sd', 'pin', '');
+  ok(gas.get({ action: 'ping' }).v === 8, '[không PIN] máy chủ báo bản 8');
+  ok(gas.post(JSON.stringify({ action: 'qt_tai', lop: 'sd', pin: '' })).ok === true, '[không PIN] qt_tai không PIN: được');
+  ok(gas.post(JSON.stringify({ action: 'qt_tai', lop: 'khong-co', pin: '' })).ok === false, '[không PIN] lớp chưa có dòng trong CaiDat vẫn bị từ chối');
+  const br = await chromium.launch(); const ctx = await br.newContext({ viewport: { width: 1100, height: 800 } }); const page = await ctx.newPage(); const errs = [];
+  page.on('pageerror', e => errs.push(e.message)); page.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_FAILED|net::|404/.test(m.text())) errs.push(m.text()); });
+  await page.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
+  await page.route(/script\.google\.com/, async route => { const body = route.request().postData() || ''; const out = route.request().method() === 'POST' ? gas.post(body) : gas.get(Object.fromEntries(new URL(route.request().url()).searchParams)); route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(out) }); });
+  const base = 'http://localhost:' + PORT + '/';
+  await page.goto(base + 'quan-tri-lop/'); await page.waitForSelector('#nav button');
+  ok(!(await page.$('.login')), '[không PIN] trang quản trị vào thẳng, không hiện ô nhập PIN');
+  ok(await page.$eval('#logout', b => b.hidden), '[không PIN] không có nút Thoát');
+  await page.click('[data-tab=tk]'); await page.fill('#tkNew', 'An Nhiên'); await page.click('#tkAdd'); await page.waitForSelector('code.pin');
+  ok(gas.rows('HocSinh').length === 1, '[không PIN] tạo tài khoản con được khi không có PIN lớp');
+  // Bảng của cô trên web học
+  await page.goto(base + '#/co'); await page.waitForSelector('.coscr');
+  await page.waitForFunction(() => !!document.querySelector('.co-tabs, [data-ctab], .co-body .co-grid, #coGive, .co-body table, .co-body .kid') || !document.querySelector('.co-login'), null, { timeout: 8000 }).catch(() => {});
+  ok(!(await page.$('.co-login')), '[không PIN] Bảng của cô vào thẳng, không hiện ô PIN');
+  // bật PIN lại giữa chừng → trang quản trị phải đòi PIN
+  gas.setCell('CaiDat', 'lop', 'sd', 'pin', '2468');
+  await page.goto(base + 'quan-tri-lop/'); await page.waitForSelector('.login');
+  ok(true, '[có PIN lại] đặt PIN vào ô thì trang quản trị đòi PIN');
+  await page.goto(base + '#/co'); await page.waitForSelector('.co-login');
+  ok(!(await page.textContent('.co-login')).includes('Sai mã'), '[có PIN lại] Bảng của cô hiện ô PIN, không báo lỗi lúc mới vào');
+  await page.fill('#coPin', '2468'); await page.press('#coPin', 'Enter'); await page.waitForFunction(() => !document.querySelector('.co-login'), null, { timeout: 8000 });
+  ok(true, '[có PIN lại] nhập đúng PIN thì vào Bảng của cô');
+  ok(errs.length === 0, '[không PIN] không lỗi JS' + (errs.length ? ': ' + errs.join('|') : '')); await br.close();
+}
 async function demo() {
   const br = await chromium.launch(); const page = await (await br.newContext({ viewport: { width: 1100, height: 800 } })).newPage(); const errs = [];
   page.on('pageerror', e => errs.push(e.message)); await page.route(/fonts\./, r => r.abort()); await page.route(/script\.google\.com/, r => { errs.push('GỌI MÁY CHỦ TRONG DEMO'); r.abort(); });
@@ -137,5 +169,6 @@ async function demo() {
   await run({ width: 1280, height: 900 }, 'may-tinh');
   await run({ width: 390, height: 844 }, 'dien-thoai');
   await demo();
+  await khongPin();
   srv.close(); console.log(fails ? `\n${fails} LỖI` : '\nTẤT CẢ ĐẠT'); process.exit(fails ? 1 : 0);
 })().catch(e => { console.error(e); process.exit(2); });

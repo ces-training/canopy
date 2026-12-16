@@ -66,17 +66,19 @@ function run_(fn) {
   return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
 }
 
+/* bản 8 (16/12/2026): ô pin của lớp ở tab CaiDat để trống thì Bảng của cô và trang quản trị vào thẳng, không cần PIN. LƯU Ý: khi đó bất kỳ ai biết link web đều xem được tên, tiến độ, ghi chú, PIN từng con và thưởng sao, duyệt quà. Muốn khoá lại thì gõ một PIN vào ô đó.
 /* bản 7 (14/12/2026): web Canopy dùng chung mã con, PIN, máy của lớp nhưng lưu tiến độ ở dòng riêng "MÃ.cp" của tab TienDo,
    để không đè tiến độ Little Seed / Seedling. Lệnh không có kho thì vẫn như cũ. */
 function tdId_(q) { const k = String(q.kho || '').replace(/[^a-z0-9]/gi, ''); return k ? String(q.id) + '.' + k : String(q.id); }
 
 function handle_(q) {
   const lop = String(q.lop || '').trim();
-  const pinOk = () => { const p = pinOf_(lop); return !!p && String(q.pin || '').trim() === p; };
+  // bản 8: ô pin của dòng lớp ở tab CaiDat để TRỐNG = lớp không đặt PIN (cô vào thẳng). Có PIN thì phải khớp như cũ. Lớp chưa có dòng trong CaiDat luôn bị từ chối.
+  const pinOk = () => { const c = rows_('CaiDat').find(x => x.lop === lop); if (!c) return false; const p = String(c.pin == null ? '' : c.pin).trim(); return !p || String(q.pin || '').trim() === p; };
   const needPin = () => (pinOk() ? null : { ok: false, err: lop ? 'Sai mã PIN' : 'Thiếu mã lớp' });
 
   switch (q.action) {
-    case 'ping': return { ok: true, v: 7 };   // bản 7: thêm kho tiến độ riêng (q.kho) cho web Canopy
+    case 'ping': return { ok: true, v: 8 };   // bản 8: PIN lớp có thể để trống; bản 7: kho tiến độ riêng (q.kho) cho web Canopy
 
     /* ---------- Góc vinh danh (công khai) ---------- */
     case 'video': {
