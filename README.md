@@ -16,6 +16,9 @@ giữ bố cục, các dạng bài, Hộp ôn, nghỉ mắt, Phép thuật lời
   Web nằm ở tên miền `ces-training.github.io`, khác tên miền Seedling, nên đoạn "mang sao sang từ Seedling" trong `canopy-noi.js` / `canopy-sau.js`
   không tìm thấy dữ liệu để mang (không có gì được chép sang); con bắt đầu từ 0 sao.
 
+## Trang quản trị lớp của cô
+`quan-tri-lop/` (https://ces-training.github.io/canopy/quan-tri-lop/): điểm danh 60 buổi, tiến độ web, ghi chú, tài khoản + PIN + thẻ QR của các con, thưởng sao, duyệt quà, tài nguyên. Nối vào máy chủ Canopy ở trên (mã lớp `sd`). Xem `quan-tri-lop/README.md`.
+
 ## Bản đồ
 Mở khoá (ngày 1–4) · Chặng 1: Unit 1–4 (5–36) + Ôn chặng 1 (37–40) · Chặng 2: Unit 5–8 (41–72) + Ôn chặng 2 (73–76) ·
 Chặng 3: Unit 9–12 (77–108) · Cuối khoá (109–112) · Lễ hội (113–120, nghe hiểu).

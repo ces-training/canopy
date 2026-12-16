@@ -89,6 +89,14 @@ if os.path.exists(_mc):
     assert _n == 1, 'không thấy SDL_API trong seedling-may-chu.js'
     put('seedling-may-chu.js', _t)
 
+    # trang quản trị lớp của cô (quan-tri-lop/app.js) gọi cùng máy chủ /exec
+    _qt = os.path.join(ROOT, 'quan-tri-lop', 'app.js')
+    if os.path.exists(_qt):
+        _q = open(_qt, encoding='utf8').read()
+        _q, _n = re.subn(r"const API = '[^']*';", lambda m: "const API = '" + _url + "';", _q, count=1)
+        assert _n == 1, 'không thấy const API trong quan-tri-lop/app.js'
+        put('quan-tri-lop/app.js', _q)
+
 # index.html: dữ liệu Canopy + lớp Canopy
 ix = open(os.path.join(ROOT, 'index.html'), encoding='utf8').read()
 ix = re.sub(r'<script src="seedling-data\.js[^"]*"></script>', '<script src="canopy-data.js?v=CPV"></script>', ix)
