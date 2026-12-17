@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Listen · 听一听 · Canopy</title>
+<style>
+:root{--red:#E3262E;--red-d:#B8141C;--cream:#FFFBF0;--yel:#FFC72C;--ink:#3A2A1A;--mut:#7A6A58}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:430px;margin:0 auto;padding:22px 18px 40px;text-align:center}
+.tag{display:inline-block;background:var(--red);color:#fff;font-weight:800;border-radius:8px;padding:3px 12px;font-size:14px;letter-spacing:.3px}
+h1{font-size:26px;margin:14px 0 2px}
+.sub{color:var(--mut);margin:0 0 22px}
+.play{width:168px;height:168px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:64px;line-height:1;box-shadow:0 8px 0 var(--red-d);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.play:active{transform:translateY(5px);box-shadow:0 3px 0 var(--red-d)}
+.bar{height:12px;border-radius:6px;background:#EBDDB8;margin:26px 6px 8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel)}
+.time{color:var(--mut);font-size:14px}
+.row{display:flex;gap:10px;justify-content:center;margin-top:18px}
+.row button{border:2px solid var(--red);background:#fff;color:var(--red-d);font-weight:700;border-radius:12px;padding:10px 16px;font-size:16px}
+.row button.on{background:var(--red);color:#fff}
+.list a{display:block;margin:8px 0;padding:12px;border:2px solid #EBDDB8;border-radius:12px;color:var(--ink);text-decoration:none;background:#fff;font-weight:600}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">CANOPY</span>
+  <h1 id="h">Listen · 听一听</h1>
+  <p class="sub" id="s">Press the red button. 请按红色按钮。</p>
+  <div id="player" class="hide">
+    <button class="play" id="p" aria-label="Play / Pause">▶</button>
+    <div class="bar"><i id="b"></i></div>
+    <div class="time" id="t">0:00</div>
+    <div class="row">
+      <button id="slow">0.8×</button><button id="norm" class="on">1×</button><button id="again">↺</button>
+    </div>
+  </div>
+  <div id="list" class="list hide"></div>
+  <audio id="a" preload="auto"></audio>
+</main>
+<script>
+(function () {
+  var TR = {
+    'u1-tu': 'Unit 1 · all words', 'u1-b3-tu': 'Session 3 · Days of the week', 'u1-b4-tu': 'Session 4 · Months', 'u1-b5-tu': "Session 5 · O'clock",
+    'u1-b6-tu': 'Session 6 · Review', 'u1-b5-nghe': 'Session 5 · Listen and write (Starters)', 'u1-b5-yct': 'Session 5 · 听一听 (YCT 2)',
+    'u1-b6-noi': 'Session 6 · 听，说 (YCT 口试)', 'u1-check': 'Check-up 1 · Unit 1'
+  };
+  var q = new URLSearchParams(location.search), code = (q.get('t') || '').toLowerCase();
+  var $ = function (i) { return document.getElementById(i); };
+  if (!/^[a-z0-9-]+$/.test(code) || !TR[code]) {
+    $('s').textContent = 'Choose a track.';
+    var L = $('list'); L.className = 'list';
+    Object.keys(TR).forEach(function (k) { var a = document.createElement('a'); a.href = '?t=' + k; a.textContent = TR[k]; L.appendChild(a); });
+    return;
+  }
+  $('h').textContent = TR[code]; $('player').className = '';
+  var a = $('a'); a.src = 't/' + code + '.mp3';
+  function fmt(x) { x = Math.floor(x || 0); return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
+  $('p').onclick = function () { if (a.paused) a.play(); else a.pause(); };
+  a.onplay = function () { $('p').textContent = '❚❚'; };
+  a.onpause = function () { $('p').textContent = '▶'; };
+  a.onended = function () { $('p').textContent = '▶'; $('b').style.width = '0'; };
+  a.ontimeupdate = function () { $('b').style.width = (a.duration ? 100 * a.currentTime / a.duration : 0) + '%'; $('t').textContent = fmt(a.currentTime) + ' / ' + fmt(a.duration); };
+  $('slow').onclick = function () { a.playbackRate = 0.8; $('slow').className = 'on'; $('norm').className = ''; };
+  $('norm').onclick = function () { a.playbackRate = 1; $('norm').className = 'on'; $('slow').className = ''; };
+  $('again').onclick = function () { a.currentTime = 0; a.play(); };
+})();
+</script>
+</body>
+</html>
