@@ -158,14 +158,15 @@ def b3_en():
                       ["It's Saturday! It's the ", '{}', ". No lessons today! I play on the ", '{}',
                        " and find ", '{}', " in the sand. On ", '{}', ", I play by the ", '{}', "."]))
     e5 = ex(5, 'Write about you.',
-            '<div class="sent" style="margin-bottom:.4mm">What day is it today? It\'s</div>' + wrow('', 'blank', w=170, h=11.2) +
-            '<div class="sent" style="margin:.8mm 0 .4mm">My favourite day is</div>' + wrow('', 'blank', w=170, h=11.2), flex=True)
+            narrow('<div class="sent" style="margin-bottom:.4mm">What day is it today? It\'s</div>' + wrow('', 'blank', w=170, h=11.2) +
+                   '<div class="sent" style="margin:.8mm 0 .4mm">My favourite day is</div>' + wrow('', 'blank', w=170, h=11.2)),
+            flex=True, deco=sticker('bong', 37))
     return page(e1 + e2 + e3 + e4 + e5, 'Days of the week', 'Monday – Sunday · weekend · beach · pool', 3, qr_html=q, foot='Session 3 · English')
 
 def b3_zh():
     q = qr('u1-b3-tu', 'Listen', '听一听')
     e1 = ex(1, '描一描，写一写。', zh_trace([('星', 'xīng', ''), ('期', 'qī', ''), ('天', 'tiān', '')]),
-            sub='Miáo yi miáo, xiě yi xiě. · Trace and write.')
+            sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('xiaomei', 40))
     e2 = ex(2, '连一连。', zh_match([DAYPIC['Monday'], DAYPIC['Wednesday'], DAYPIC['Friday'], DAYPIC['Saturday']],
                                 [('星期五', 'xīngqīwǔ'), ('星期一', 'xīngqīyī'), ('星期六', 'xīngqīliù'), ('星期三', 'xīngqīsān')], 14),
             sub='Lián yi lián. · Match.')
@@ -200,14 +201,14 @@ def b4_en():
                       ["Look at the ", '{}', "! It's Monday now. What ", '{}', " is it? It's ", '{}', ". How many months in a ", '{}', "? ", '{}', " months!"]),
             sub='')
     e5 = ex(5, 'Write about you.',
-            '<div class="sent" style="margin-bottom:1mm">My birthday is in</div>' + wrow('', 'blank', w=170, h=11) +
-            '<div class="draw" style="height:20mm;margin-top:1.4mm">Draw your birthday.</div>', flex=True)
+            narrow('<div class="sent" style="margin-bottom:1mm">My birthday is in</div>' + wrow('', 'blank', w=170, h=11) +
+                   '<div class="draw" style="height:17mm;margin-top:1.4mm">Draw your birthday.</div>'), flex=True, deco=sticker('leo', 33))
     return page(e1 + e2 + e3 + e4 + e5, 'Months of the year', 'January · March · June · October · December', 4, qr_html=q, foot='Session 4 · English')
 
 def b4_zh():
     q = qr('u1-b4-tu', 'Listen', '听一听')
     e1 = ex(1, '描一描，写一写。', zh_trace([('月', 'yuè', ''), ('年', 'nián', ''), ('日', 'rì', '')]),
-            sub='Miáo yi miáo, xiě yi xiě. · Trace and write.')
+            sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('anna', 40))
     e2 = ex(2, '连一连。', zh_match([TU('january'), TU('june'), TU('october')],
                                 [('十月', 'shíyuè'), ('一月', 'yīyuè'), ('六月', 'liùyuè')], 14),
             sub='Lián yi lián. · Match.')
@@ -258,7 +259,7 @@ def b5_en():
 
 def b5_zh():
     q = qr('u1-b5-tu', 'Listen', '听一听')
-    e1 = ex(1, '描一描，写一写。', zh_trace([('点', 'diǎn', ''), ('钟', 'zhōng', '')]), sub='Miáo yi miáo, xiě yi xiě. · Trace and write.')
+    e1 = ex(1, '描一描，写一写。', zh_trace([('点', 'diǎn', ''), ('钟', 'zhōng', '')]), sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('leo', 34))
     e2 = ex(2, '连一连。', zh_match([TU('seven_o_clock'), TU('twelve_o_clock'), TU('two_o_clock')],
                                 [('两点', 'liǎng diǎn'), ('七点', 'qī diǎn'), ('十二点', 'shí\'èr diǎn')], 14),
             sub='Lián yi lián. · Match.')
@@ -298,14 +299,14 @@ def b6_en():
                   f'<div class="c r" style="min-height:9mm"><span class="dot"></span><div class="sent">{E(aa)}</div></div>')
     e3 = ex(3, 'Read and match.', f'<div class="match" style="column-gap:26mm">{mrows}</div>')
     e4 = ex(4, 'Write about you.',
-            '<div class="sent">What day is it today? It\'s</div>' + wrow('', 'blank', w=170, h=11) +
-            '<div class="sent">What month is it? It\'s</div>' + wrow('', 'blank', w=170, h=11) +
-            '<div class="sent">What time is it? It\'s</div>' + wrow('', 'blank', w=170, h=11), flex=True)
+            narrow('<div class="sent">What day is it today? It\'s</div>' + wrow('', 'blank', w=170, h=11) +
+                   '<div class="sent">What month is it? It\'s</div>' + wrow('', 'blank', w=170, h=11) +
+                   '<div class="sent">What time is it? It\'s</div>' + wrow('', 'blank', w=170, h=11)), flex=True, deco=sticker('xiaomei', 44))
     return page(e1 + e2 + e3 + e4, 'Review · Time & Date 1', 'days · months · time', 6, qr_html=q, foot='Session 6 · English')
 
 def b6_zh():
     q = qr('u1-b6-tu', 'Listen', '听一听')
-    e1 = ex(1, '描一描，写一写。', zh_trace([('几', 'jǐ', ''), ('今', 'jīn', ''), ('在', 'zài', '')]), sub='Miáo yi miáo, xiě yi xiě. · Trace and write.')
+    e1 = ex(1, '描一描，写一写。', zh_trace([('几', 'jǐ', ''), ('今', 'jīn', ''), ('在', 'zài', '')]), sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('bong', 40))
     qa = [('今天星期几？', 'Jīntiān xīngqī jǐ?', '今天星期一。', 'Jīntiān xīngqīyī.'),
           ('现在是几月？', 'Xiànzài shì jǐ yuè?', '现在是十月。', 'Xiànzài shì shí yuè.'),
           ('现在几点？', 'Xiànzài jǐ diǎn?', '现在七点。', 'Xiànzài qī diǎn.'),
@@ -341,6 +342,9 @@ def cover():
             f'<div style="margin-top:8mm;font:400 13pt Andika;display:flex;flex-direction:column;gap:5mm;width:130mm">'
             f'<div style="display:flex;gap:3mm;align-items:flex-end">My name: <i style="flex:1;border-bottom:.4mm solid #666;height:7mm"></i></div>'
             f'<div style="display:flex;gap:3mm;align-items:flex-end">My class: <i style="flex:1;border-bottom:.4mm solid #666;height:7mm"></i></div></div>'
+            f'<div style="position:absolute;left:0;right:0;bottom:19mm;display:flex;justify-content:center;align-items:flex-end;gap:6mm">'
+            + ''.join(f'<img class="stk" src="{ROOT_REL}/{KIDS[k]}" style="height:{h}mm;width:auto;filter:drop-shadow(0 .5mm .8mm rgba(0,0,0,.2))">'
+                      for k, h in [('thay', 62), ('leo', 56), ('xiaomei', 54), ('anna', 54), ('bong', 56)]) + '</div>'
             f'<div style="margin-top:auto;font:400 8pt Andika;color:#aaa">Sample pages · Sessions 3–6</div></div>')
 
 def opener():
@@ -358,7 +362,8 @@ def opener():
              ("I can read and write about the days, months and time.", "我会读，也会写。", "Wǒ huì dú, yě huì xiě.")]
     cd = ''.join(f'<div class="item" style="margin-bottom:2.2mm">{EMPTY}<div><div style="font:400 11pt Andika">{E(a)}</div>'
                  f'<div class="zhx" style="font:500 10pt Noto Sans CJK SC">{b}</div><div class="py">{c}</div></div></div>'.replace('class="tkb"', 'class="tkb" style="width:8mm;height:8mm;flex:none"') for a, b, c in cando)
-    body = (ex('★', 'Unit 1 · I can…', cd, sub='Tick the box when you can do it.') +
+    body = (ex('★', 'Unit 1 · I can…', cd, sub='Tick the box when you can do it.',
+               deco=f'<img class="pic" src="{ROOT_REL}/tai-nguyen/canh/u1/w_kids_c.webp" style="position:absolute;right:4mm;top:11mm;width:56mm;height:43mm;border-radius:3mm;border:.8mm solid #FFC72C">') +
             ex('♪', 'My words', f'<div class="g4" style="grid-template-columns:repeat(4,1fr);gap:3mm 2mm">{cells}</div>',
                qr_html=qr('u1-tu', 'Listen', '听一听', 'all words'), flex=True))
     return page(body, 'Time & Date 1', '时间和日期（一）· Unit 1', 1, qr_html='', foot='Unit opener')

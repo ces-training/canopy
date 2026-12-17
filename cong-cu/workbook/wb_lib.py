@@ -112,10 +112,23 @@ def qr_url(code):
     return NGHE_URL + code
 
 # ---------- khung trang ----------
-def ex(n, title, body, sub='', qr_html='', cls='', flex=False):
+KIDS = {'leo': 'tai-nguyen/nhan-vat/kids_leo_a.webp', 'xiaomei': 'tai-nguyen/nhan-vat/kids_xiaomei_a.webp',
+        'anna': 'tai-nguyen/nhan-vat/kids_anna_a.webp', 'bong': 'tai-nguyen/nhan-vat/kids_bong_a.webp',
+        'thay': 'tai-nguyen/cp/nhan-vat/thay_nam_a.webp'}
+def sticker(who, h=40, right=6, bottom=1.5, flip=False):
+    """Nhân vật có sẵn (nền trong suốt) đặt tuyệt đối trong khung bài, không đẩy bố cục."""
+    p = pic_path(KIDS[who])
+    fl = 'transform:scaleX(-1);' if flip else ''
+    return (f'<img class="stk" src="{ROOT_REL}/{p}" style="position:absolute;right:{right}mm;bottom:{bottom}mm;height:{h}mm;width:auto;{fl}'
+            f'filter:drop-shadow(0 .5mm .7mm rgba(0,0,0,.18))">')
+
+def narrow(html_, mm=128):
+    return f'<div style="max-width:{mm}mm">{html_}</div>'
+
+def ex(n, title, body, sub='', qr_html='', cls='', flex=False, deco=''):
     sub_h = f'<em>{sub}</em>' if sub else ''
     return (f'<section class="ex {cls}{" flex" if flex else ""}"><div class="eh"><span class="n">{n}</span>'
-            f'<div class="t">{title}{sub_h}</div>{qr_html}</div>{body}</section>')
+            f'<div class="t">{title}{sub_h}</div>{qr_html}</div>{body}{deco}</section>')
 
 def page(body, title, sub, no, tag='Canopy · Unit 1', zh=False, qr_html='', foot='', cream=False, name=True):
     zc = ' zh' if zh else ''
