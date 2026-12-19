@@ -23045,5 +23045,55 @@
 "text": "Đây là dạng đề Starters Nghe, phần ba. Con nghe, rồi chọn đúng tranh.",
 "kind": "vi",
 "ngay": []
+},
+{
+"id": "zh_aec96c0748",
+"lang": "zh",
+"text": "Leo，你好！这是我的朋友Bông。",
+"kind": "bai",
+"ngay": [
+1
+],
+"ghi_chu": "thay zh_a9a1e92827 (Xiaomei -> Leo, 18/12/2026)"
+},
+{
+"id": "zh_136c737bd2",
+"lang": "zh",
+"text": "星期一？老师好！大家好！星期二，我去见我的朋友Leo。",
+"kind": "bai",
+"ngay": [
+5
+],
+"ghi_chu": "thay zh_03657bf739 (Xiaomei -> Leo, 18/12/2026)"
+},
+{
+"id": "zh_ef701f15c2",
+"lang": "zh",
+"text": "太好了！星期天见，Leo！",
+"kind": "bai",
+"ngay": [
+6
+],
+"ghi_chu": "thay zh_4a2ec13e42 (Xiaomei -> Leo, 18/12/2026)"
+},
+{
+"id": "zh_5be6001395",
+"lang": "zh",
+"text": "周末，Bông和Leo在游泳池边玩。星期天，他们去看猴子。太好了！",
+"kind": "bai",
+"ngay": [
+10
+],
+"ghi_chu": "thay zh_7dcf129443 (Xiaomei -> Leo, 18/12/2026)"
+},
+{
+"id": "zh_60f7fe2916",
+"lang": "zh",
+"text": "Leo，告诉我今天几月几号。",
+"kind": "bai",
+"ngay": [
+14
+],
+"ghi_chu": "thay zh_d92a29ae6a (Xiaomei -> Leo, 18/12/2026)"
 }
 ]
