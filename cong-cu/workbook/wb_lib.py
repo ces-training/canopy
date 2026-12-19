@@ -75,41 +75,36 @@ def hz(ch):
         HANZI[ch] = json.load(open(os.path.join(HERE, 'hanzi', ch + '.json'), encoding='utf-8'))
     return HANZI[ch]
 
-# 12 màu theo thứ tự cầu vồng (đỏ -> tím); chữ ít nét lấy cách quãng cho dễ phân biệt
-STROKE_COL = ['#e53935', '#f4511e', '#fb8c00', '#e0a800', '#7cb342', '#2e9e62',
-              '#00897b', '#0288d1', '#1e5bd8', '#4a3fc4', '#8e24aa', '#c2185b']
+STEP_OLD = '#2b2b2b'   # các nét đã viết
+STEP_NEW = '#d6262e'   # nét mới (highlight)
 
-def stroke_colors(n):
-    if n <= 1:
-        return [STROKE_COL[0]]
-    return [STROKE_COL[round(i * (len(STROKE_COL) - 1) / (n - 1))] for i in range(n)]
+def n_strokes(ch):
+    return len(hz(ch)['strokes'])
 
-def stroke_legend():
-    """Thanh chú giải: nét đầu tiên (đỏ) -> nét cuối (tím)."""
-    stops = ','.join(STROKE_COL)
-    return ('<div class="slg"><span>1st stroke</span>'
-            f'<i style="background:linear-gradient(90deg,{stops})"></i><span>last stroke</span></div>')
-
-def tzg(ch, mode='blank', size=17):
-    """mode: model (mỗi nét một màu theo thứ tự viết), trace (xám nhạt để tô), blank (ô trống)"""
+def tzg(ch, mode='blank', size=17, k=None):
+    """mode: model (cả chữ, nét đen), step (k nét đầu: nét thứ k tô đỏ, các nét trước đen),
+    trace (xám nhạt để tô), blank (ô trống)"""
     g = [f'<svg viewBox="0 0 100 100" style="width:{size}mm;height:{size}mm;flex:none" xmlns="http://www.w3.org/2000/svg">',
          '<rect x=".6" y=".6" width="98.8" height="98.8" fill="#fff" stroke="#c0392b" stroke-width="1.1"/>',
          '<line x1="50" y1="1" x2="50" y2="99" stroke="#e9a0a0" stroke-width=".7" stroke-dasharray="3 2.4"/>',
          '<line x1="1" y1="50" x2="99" y2="50" stroke="#e9a0a0" stroke-width=".7" stroke-dasharray="3 2.4"/>',
          '<line x1="1" y1="1" x2="99" y2="99" stroke="#f1c4c4" stroke-width=".5" stroke-dasharray="2 2.6"/>',
          '<line x1="99" y1="1" x2="1" y2="99" stroke="#f1c4c4" stroke-width=".5" stroke-dasharray="2 2.6"/>']
-    if mode in ('model', 'trace') and ch:
+    if mode in ('model', 'trace', 'step') and ch:
         d = hz(ch)
-        if mode == 'model':
-            cols = stroke_colors(len(d['strokes']))
-            paths = ''.join(f'<path d="{p}" fill="{c}"/>' for p, c in zip(d['strokes'], cols))
-            fill = '#222'
+        if mode == 'step':
+            paths = ''.join(f'<path d="{p}" fill="{STEP_NEW if i == k - 1 else STEP_OLD}"/>' for i, p in enumerate(d['strokes'][:k]))
+            fill = STEP_OLD
         else:
             paths = ''.join(f'<path d="{p}"/>' for p in d['strokes'])
-            fill = '#d2d2d2'
+            fill = '#222' if mode == 'model' else '#d2d2d2'
         g.append(f'<g transform="translate(5.5 5.5) scale(0.0879)"><g transform="scale(1,-1) translate(0,-900)" fill="{fill}">{paths}</g></g>')
     g.append('</svg>')
     return ''.join(g)
+
+def tzg_steps(ch, size=9.5):
+    """Một dòng hiện từng nét của chữ: ô k có k nét đầu, nét thứ k tô đỏ."""
+    return ''.join(tzg(ch, 'step', size, k) for k in range(1, n_strokes(ch) + 1))
 
 def tzg_row(ch, n_trace=2, n_blank=3, size=17):
     return tzg(ch, 'model', size) + ''.join(tzg(ch, 'trace', size) for _ in range(n_trace)) + ''.join(tzg(ch, 'blank', size) for _ in range(n_blank))

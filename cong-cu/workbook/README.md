@@ -33,4 +33,5 @@ Dựng workbook in A4 cho con từ dữ liệu web Canopy, không gọi API tr�
 - Khoá Gemini chỉ đọc từ biến môi trường `GEMINI_API_KEY`, không bao giờ ghi vào tệp. `ve.py` nạp công cụ gọi API từ kho Seedling (`canopy-dot1/tools`).
 
 ## Ô mẫu chữ Hán (田字格)
-- Ô mẫu đầu mỗi hàng tô **mỗi nét một màu theo thứ tự viết** (đỏ = nét đầu → tím/hồng = nét cuối, 12 màu `STROKE_COL` trong `wb_lib.py`; chữ ít nét lấy cách quãng). Không đánh số nét (số nhỏ đè lên chữ, khó nhìn). Có thanh chú giải "1st stroke → last stroke" phía trên mỗi bài tô (`stroke_legend()`). Thứ tự nét lấy từ `hanzi/*.json` (hanzi-writer-data).
+- Mỗi chữ có **một dòng hiện từng nét**: ô thứ k vẽ k nét đầu, các nét đã viết màu đen, nét mới viết tô đỏ (`tzg(..., 'step', k)`, `tzg_steps()` trong `wb_lib.py`, màu `STEP_OLD`/`STEP_NEW`). Dưới đó là hàng viết: ô mẫu cả chữ (đen), 2 ô xám để tô, 3 ô trống. Không đánh số nét, không tô cầu vồng (chị đã chọn kiểu từng nét một). Thứ tự nét lấy từ `hanzi/*.json` (hanzi-writer-data).
+- Chữ 12 nét (期) cần 12 ô: ô nét cỡ 8 mm, ô viết 13 mm; các trang Trung buổi 3–6 đã thu nhỏ tranh và khoảng cách để vừa 1 tờ A4 (`.page.zh{gap:2mm}`).

@@ -86,11 +86,12 @@ def speech(text, zh=False, small=''):
 
 # ---------- phiếu tiếng Trung ----------
 def zh_trace(chars):
-    """chars: [(字, pinyin, nghĩa-Anh)]"""
-    rows = stroke_legend()
+    """chars: [(字, pinyin, nghĩa-Anh)]. Mỗi chữ: một dòng hiện từng nét (nét mới tô đỏ) + hàng ô viết."""
+    rows = ''
     for ch, py, mean in chars:
         rows += (f'<div class="tz"><div class="cl"><div class="big">{ch}</div><div class="py">{py}</div></div>'
-                 f'<div style="display:flex;gap:1.3mm">{tzg_row(ch, 2, 3, 15.5)}</div></div>')
+                 f'<div class="tzc"><div class="steps">{tzg_steps(ch, 8)}</div>'
+                 f'<div style="display:flex;gap:1.3mm">{tzg_row(ch, 2, 3, 13)}</div></div></div>')
     return rows
 
 def zh_match(left, right, picw=11):
@@ -103,7 +104,7 @@ def zh_match(left, right, picw=11):
                   f'<div class="c r"><span class="dot"></span><div><div class="zhx" style="font:500 13pt Noto Sans CJK SC">{zh}</div><div class="py">{py}</div></div></div>')
     return f'<div class="match">{cells}</div>'
 
-def zh_circle(items, picw=12):
+def zh_circle(items, picw=10):
     """items=[(pic,(zhA,pyA),(zhB,pyB))]: khoanh câu đúng với tranh."""
     cells = ''
     for i, (pic, a, b) in enumerate(items, 1):
@@ -126,7 +127,7 @@ def zh_tick(items, picw=12, example=None):
         cells += (f'<div class="item">{img(pic, picw)}<div style="flex:1">{lab}<span class="zhx" style="font:500 11.5pt Noto Sans CJK SC">{zh}</span><div class="py">{py}</div></div>{box}</div>')
     return f'<div class="g2">{cells}</div>'
 
-def zh_write(items, picw=11):
+def zh_write(items, picw=10):
     """items=[(pic, trước, sau, pyCâu)] – ô trống ở giữa để viết số."""
     cells = ''
     for i, (pic, pre, post, py) in enumerate(items, 1):
@@ -147,7 +148,7 @@ def b3_zh():
     e1 = ex(1, '描一描，写一写。', zh_trace([('星', 'xīng', ''), ('期', 'qī', ''), ('天', 'tiān', '')]),
             sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('xiaomei', 40))
     e2 = ex(2, '连一连。', zh_match([DAYPIC['Monday'], DAYPIC['Wednesday'], DAYPIC['Friday'], DAYPIC['Saturday']],
-                                [('星期五', 'xīngqīwǔ'), ('星期一', 'xīngqīyī'), ('星期六', 'xīngqīliù'), ('星期三', 'xīngqīsān')], 14),
+                                [('星期五', 'xīngqīwǔ'), ('星期一', 'xīngqīyī'), ('星期六', 'xīngqīliù'), ('星期三', 'xīngqīsān')], 11),
             sub='Lián yi lián. · Match.')
     e3 = ex(3, '看图，选一选。', zh_circle([
         (DAYPIC['Tuesday'], ('今天星期二。', 'Jīntiān xīngqī\'èr.'), ('今天星期三。', 'Jīntiān xīngqīsān.')),
@@ -170,7 +171,7 @@ def b4_zh():
     e1 = ex(1, '描一描，写一写。', zh_trace([('月', 'yuè', ''), ('年', 'nián', ''), ('日', 'rì', '')]),
             sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('anna', 40))
     e2 = ex(2, '连一连。', zh_match([TU('january'), TU('june'), TU('october')],
-                                [('十月', 'shíyuè'), ('一月', 'yīyuè'), ('六月', 'liùyuè')], 14),
+                                [('十月', 'shíyuè'), ('一月', 'yīyuè'), ('六月', 'liùyuè')], 11),
             sub='Lián yi lián. · Match.')
     e3 = ex(3, '看图，选一选。', zh_circle([
         (TU('december'), ('现在是十二月。', 'Xiànzài shì shí\'èr yuè.'), ('现在是一月。', 'Xiànzài shì yī yuè.')),
@@ -192,17 +193,17 @@ def b5_zh():
     q = qr('u1-b5-tu', 'Listen', '听一听')
     e1 = ex(1, '描一描，写一写。', zh_trace([('点', 'diǎn', ''), ('钟', 'zhōng', '')]), sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('leo', 34))
     e2 = ex(2, '连一连。', zh_match([TU('seven_o_clock'), TU('twelve_o_clock'), TU('two_o_clock')],
-                                [('两点', 'liǎng diǎn'), ('七点', 'qī diǎn'), ('十二点', 'shí\'èr diǎn')], 14),
+                                [('两点', 'liǎng diǎn'), ('七点', 'qī diǎn'), ('十二点', 'shí\'èr diǎn')], 11),
             sub='Lián yi lián. · Match.')
     e3 = ex(3, '听一听，对的画 ✓，错的画 ✗。',
             zh_tick([(TU('twelve_o_clock'), '十二点', 'shí\'èr diǎn', True), (TU('two_o_clock'), '一点钟', 'yì diǎn zhōng', False),
                      (TU('seven_o_clock'), '两点', 'liǎng diǎn', False), (TU('one_o_clock'), '一点钟', 'yì diǎn zhōng', True),
-                     (DAYPIC['Tuesday'], '星期三', 'xīngqīsān', False)], 12, example=(TU('seven_o_clock'), '七点', 'qī diǎn', True)),
+                     (DAYPIC['Tuesday'], '星期三', 'xīngqīsān', False)], 10, example=(TU('seven_o_clock'), '七点', 'qī diǎn', True)),
             sub='Tīng yi tīng, duì de huà ✓, cuò de huà ✗. · Listen. Tick ✓ or cross ✗.',
             qr_html=qr('u1-b5-yct', 'Listen', '听一听', 'YCT 2'))
     e4 = ex(4, '写一写。', zh_write([(TU('seven_o_clock'), '现在', '点。', 'Xiànzài … diǎn.'),
                                       (TU('twelve_o_clock'), '现在', '点。', 'Xiànzài … diǎn.'),
-                                      (TU('one_o_clock'), '现在', '点。', 'Xiànzài … diǎn.')], 16),
+                                      (TU('one_o_clock'), '现在', '点。', 'Xiànzài … diǎn.')], 10),
             sub='Xiě yi xiě. · Write 七 十二 一 in the box.')
     e5 = ex(5, '说一说。', zh_speak([('现在几点？', 'Xiànzài jǐ diǎn?'), ('现在＿＿点。', 'Xiànzài … diǎn.')]),
             sub='Shuō yi shuō. · Ask and answer with your partner.', flex=True)
@@ -220,17 +221,17 @@ def b6_zh():
     mrows = ''
     for i, q_ in enumerate(qa):
         a_ = qa[order[i]]
-        mrows += (f'<div class="c" style="min-height:11mm;justify-content:flex-end"><div style="text-align:right"><div class="zhx" style="font:500 12pt Noto Sans CJK SC">{q_[0]}</div><div class="py">{q_[1]}</div></div><span class="dot"></span></div>'
-                  f'<div class="c r" style="min-height:11mm"><span class="dot"></span><div><div class="zhx" style="font:500 12pt Noto Sans CJK SC">{a_[2]}</div><div class="py">{a_[3]}</div></div></div>')
+        mrows += (f'<div class="c" style="min-height:9.5mm;justify-content:flex-end"><div style="text-align:right"><div class="zhx" style="font:500 12pt Noto Sans CJK SC">{q_[0]}</div><div class="py">{q_[1]}</div></div><span class="dot"></span></div>'
+                  f'<div class="c r" style="min-height:9.5mm"><span class="dot"></span><div><div class="zhx" style="font:500 12pt Noto Sans CJK SC">{a_[2]}</div><div class="py">{a_[3]}</div></div></div>')
     e2 = ex(2, '连一连。', f'<div class="match" style="column-gap:26mm">{mrows}</div>', sub='Lián yi lián. · Match the question and the answer.')
     e3 = ex(3, '看图，对的画 ✓，错的画 ✗。',
             zh_tick([(DAYPIC['Friday'], '今天星期五。', 'Jīntiān xīngqīwǔ.', True), (TU('two_o_clock'), '现在七点。', 'Xiànzài qī diǎn.', False),
                      (TU('december'), '现在是十二月。', 'Xiànzài shì shí\'èr yuè.', True), (TU('look_at_the_calendar'), '你看钟。', 'Nǐ kàn zhōng.', False)],
-                    12, example=(TU('one_o_clock'), '现在不是两点，是一点。', 'Xiànzài bú shì liǎng diǎn, shì yì diǎn.', True)),
+                    10, example=(TU('one_o_clock'), '现在不是两点，是一点。', 'Xiànzài bú shì liǎng diǎn, shì yì diǎn.', True)),
             sub='Kàn tú, duì de huà ✓, cuò de huà ✗. · Look and read. Tick ✓ or cross ✗.')
     pics = [(DAYPIC['Saturday'], '今天星期六。', 'Jīntiān xīngqīliù.'), (TU('two_o_clock'), '现在两点。', 'Xiànzài liǎng diǎn.'),
             (TU('look_at_the_calendar'), '你看日历。', 'Nǐ kàn rìlì.'), (TU('june'), '我的生日是六月。', 'Wǒ de shēngrì shì liùyuè.')]
-    cells = ''.join(f'<div class="it-c" style="align-items:stretch;text-align:center"><div style="height:27mm;display:flex;align-items:center;justify-content:center">{img(p, 17 if os.path.basename(p).split(".")[0] in STRIPS else 26)}</div><div class="zhx" style="font:500 11pt Noto Sans CJK SC">{z}</div><div class="py">{py}</div></div>' for p, z, py in pics)
+    cells = ''.join(f'<div class="it-c" style="align-items:stretch;text-align:center"><div style="height:24mm;display:flex;align-items:center;justify-content:center">{img(p, 15 if os.path.basename(p).split(".")[0] in STRIPS else 23)}</div><div class="zhx" style="font:500 11pt Noto Sans CJK SC">{z}</div><div class="py">{py}</div></div>' for p, z, py in pics)
     e4 = ex(4, '看图，听一听，说一说。', f'<div class="g4">{cells}</div>',
             sub='Kàn tú, tīng yi tīng, shuō yi shuō. · Look, listen and say.', qr_html=qr('u1-b6-noi', 'Listen', '听一听', '口试 1'), flex=True)
     return page(e1 + e2 + e3 + e4, '复习 · Review', 'fùxí · 星期 · 月 · 点', 6, zh=True, qr_html=q, foot='Session 6 · 中文')
