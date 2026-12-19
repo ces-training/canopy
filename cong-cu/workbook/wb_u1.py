@@ -404,8 +404,40 @@ def check_key():
             '<h3>Stars</h3><table><tr><td>14–16</td><td>★★★</td></tr><tr><td>10–13</td><td>★★</td></tr><tr><td>0–9</td><td>★ (practise and try again)</td></tr></table></div>')
     return page(body, 'Partner key', 'Check-up 1 · Unit 1', '✓', foot='Cut or fold – for your partner only')
 
+
+# ===================== Trang truyện tranh (mỗi buổi 1 trang) =====================
+STORY_DIR = 'cong-cu/workbook/story'
+STORY_T = json.load(open(os.path.join(HERE, 'story', 'story_text.json'), encoding='utf-8'))
+# buổi -> [(ô tranh, cảnh truyện web 'ngày.cảnh')]; chữ lấy từ web, đã thay Xiaomei -> Leo theo lời Anh
+STORY = {3: [('A1', '5.1'), ('A2', '5.2'), ('A4', '6.1'), ('A6', '6.3')],
+         4: [('A9', '7.1'), ('B3', '7.4'), ('B4', '7.5'), ('R5', '8.2')],
+         5: [('R3', '9.1'), ('R2', '9.2'), ('R4', '9.3'), ('C3', '9.4')],
+         6: [('R1', '12.2'), ('R5', '12.3'), ('R7', '12.7'), ('R4', '12.8')]}
+STORY_TITLE = {3: ('Monday Morning · The Weekend', '星期一的早晨 · 周末'), 4: ('Twelve Months · Look at the Calendar', '十二个月 · 看日历'),
+               5: ('Tick-Tock', '嘀嗒嘀嗒'), 6: ('What Day Is It?', '今天星期几？')}
+
+def story_page(sess):
+    panels = ''
+    for i, (cell, key) in enumerate(STORY[sess], 1):
+        t = STORY_T[key]
+        panels += (f'<div class="sp"><span class="spn">{i}</span>'
+                   f'<img class="spi" src="{ROOT_REL}/{pic_path(f"{STORY_DIR}/{cell}.webp")}">'
+                   f'<div class="spe">{E(t["en"])}</div><div class="spz zhx">{E(t["zh"])}</div><div class="py">{E(t["py"])}</div></div>')
+    en_t, zh_t = STORY_TITLE[sess]
+    css = ('<style>.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:5mm 5mm;flex:none}'
+           '.sp{position:relative;border:.4mm solid var(--line);border-radius:3mm;background:#fff;padding:2.4mm 2.4mm 2.2mm;display:flex;flex-direction:column;align-items:center;gap:1.2mm}'
+           '.spi{width:82mm;height:82mm;object-fit:cover;border-radius:2.2mm;border:.7mm solid var(--yel)}'
+           '.spn{position:absolute;left:1.6mm;top:1.6mm;z-index:2;width:7mm;height:7mm;border-radius:50%;background:var(--red);color:#fff;font:800 11pt "Baloo 2";display:flex;align-items:center;justify-content:center}'
+           '.spe{font:700 11.2pt Andika;line-height:1.2;text-align:left;width:100%;min-height:10mm}'
+           '.spz{font-weight:500;font-size:11pt;line-height:1.25;width:100%;text-align:left}'
+           '.sp .py{width:100%;text-align:left;min-height:7mm}</style>')
+    bar = ('<div class="ex" style="display:flex;align-items:center;gap:3mm;background:var(--yel-s);border-color:var(--yel)">'
+           '<div style="font:700 10.5pt Andika">Point and say. Then tell the story to a friend.</div>'
+           '<div class="zhx" style="font:500 10pt Noto Sans CJK SC;margin-left:auto;text-align:right">指一指，说一说。<div class="py">Zhǐ yi zhǐ, shuō yi shuō.</div></div></div>')
+    return page(css + f'<div class="sgrid">{panels}</div>' + bar, 'Story time', f'{en_t} · {zh_t}', sess, foot=f'Session {sess} · Story', cream=False)
+
 def pages_con():
-    return [cover(), opener(), b3_en(), b3_zh(), b4_en(), b4_zh(), b5_en(), b5_zh(), b6_en(), b6_zh(), check_up(), check_key()]
+    return [cover(), opener(), story_page(3), b3_en(), b3_zh(), story_page(4), b4_en(), b4_zh(), story_page(5), b5_en(), b5_zh(), story_page(6), b6_en(), b6_zh(), check_up(), check_key()]
 
 if __name__ == '__main__':
     open(os.path.join(OUT, 'wb_u1_con.html'), 'w', encoding='utf-8').write(doc(''.join(pages_con()), 'Canopy Workbook Unit 1 (sample)'))

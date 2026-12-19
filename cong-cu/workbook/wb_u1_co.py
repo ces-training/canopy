@@ -18,7 +18,7 @@ def p_guide():
     body = (
         '<div class="vi"><h2>Workbook Canopy · Unit 1 · BẢN MẪU cho cô duyệt</h2>'
         '<div class="note">Bản của cô, không phát cho con. Trang của con không có chữ tiếng Việt: lời dặn bằng tiếng Anh (trang Anh) và tiếng Trung kèm pinyin (trang Trung).</div>'
-        '<h3>Khuôn mỗi buổi: 2 trang A4 (trang Anh, trang Trung)</h3>'
+        '<h3>Khuôn mỗi buổi: 3 trang A4 (trang truyện tranh, trang Anh, trang Trung)</h3>'
         + t([['3', 'Ngày 5–6', 'Thứ trong tuần: Monday–Sunday, weekend, beach, pool', '星期 · 星 期 天'],
              ['4', 'Ngày 7–8', 'Tháng, lịch: January, March, June, October, December, month, year, calendar', '月 · 月 年 日'],
              ['5', 'Ngày 9–10', 'Giờ chẵn: seven / twelve / one / two o\'clock, what time · luyện đề Starters Nghe 2, YCT2 Nghe 1', '点 · 点 钟'],
@@ -30,6 +30,7 @@ def p_guide():
         '<li><b>Look and read, tick ✓ ✗ (Đọc–Viết P1)</b> buổi 3, 4 · <b>yes / no (Đọc–Viết P2)</b> buổi 5, 6 · <b>Điền từ trong khung (Đọc–Viết P4)</b> buổi 3, 4.</li>'
         '<li><b>Listen and write a number (Nghe P2):</b> buổi 5, đáp án chỉ là số (đúng luật đề Starters).</li>'
         '<li>Trang Trung: 描红 trong ô 田字格 có số thứ tự nét, 连一连, 看图选一选, 写数字, 说一说; buổi 5 có 听一听 ✓ ✗ (YCT2 Nghe P1); buổi 6 có 看图 听 说 (YCT 口试 P1).</li>'
+        '<li><b>Story time (trang truyện tranh, đầu mỗi buổi):</b> 4 tranh cảnh có câu Anh, câu Trung và pinyin lấy đúng từ truyện trên web (ngày 5–6, 7–8, 9–10, 11–12). Cho con chỉ tranh, đọc theo cô, rồi kể lại cho bạn nghe. ''Trong lời Trung, bạn trai là <b>Leo</b> (khớp lời Anh); web sẽ được đổi theo (cô đã chọn tên Leo ngày 18/12).</li>'
         '<li>Cuối unit: <b>Check-up 1</b> (8 mục, đôi bạn chấm chéo 0–2, tổng /16, sao) + trang đáp án cho bạn chấm.</li></ul>'
         '<h3>Mã QR → trang nghe (dùng lại giọng đã có, không tốn khoá)</h3>'
         + f'<table><tr><th>Mã</th><th>Nội dung</th><th>Địa chỉ</th></tr>{qrs}</table>'

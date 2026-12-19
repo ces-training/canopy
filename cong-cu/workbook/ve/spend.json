@@ -1,0 +1,17 @@
+[
+ {
+  "t": "19/12 13:55",
+  "what": "lưới A thử giá thường",
+  "usd_uoc_tinh": 0.101
+ },
+ {
+  "t": "19/12 14:00",
+  "what": "lô B C",
+  "usd_uoc_tinh": 0.1
+ },
+ {
+  "t": "19/12 14:05",
+  "what": "lô R",
+  "usd_uoc_tinh": 0.05
+ }
+]
