@@ -142,27 +142,6 @@ def zh_speak(pairs):
     return f'<div style="display:flex;gap:3mm">{b}</div>'
 
 # ===================== BUỔI 3 =====================
-def b3_en():
-    q = qr('u1-b3-tu', 'Listen', '听一听')
-    e1 = ex(1, 'Look and write.', write_items([(DAYPIC['Monday'], 'Monday'), (DAYPIC['Wednesday'], 'Wednesday'),
-                                                (DAYPIC['Friday'], 'Friday'), (DAYPIC['Sunday'], 'Sunday')]),
-            sub='Trace the word. Then write it.')
-    e2 = ex(2, 'Look at the letters. Write the words.',
-            unscramble((TU('pool'), 'pool'), [(TU('beach'), 'beach'), (TU('shell'), 'shell'), (TU('weekend'), 'weekend')], 18))
-    e3 = ex(3, 'Look and read. Put a tick (✓) or a cross (✗) in the box.',
-            tick_items((DAYPIC['Tuesday'], "It's Tuesday.", True),
-                       [(TU('beach'), "It's a beach.", True), (TU('pool'), "It's a shell.", False),
-                        (TU('weekend'), "It's the weekend.", True)], 18))
-    e4 = ex(4, 'Read the story. Choose a word from the box.',
-            fill_gaps(['weekend', 'beach', 'shells', 'Sunday', 'pool', 'Monday'],
-                      ["It's Saturday! It's the ", '{}', ". No lessons today! I play on the ", '{}',
-                       " and find ", '{}', " in the sand. On ", '{}', ", I play by the ", '{}', "."]))
-    e5 = ex(5, 'Write about you.',
-            narrow('<div class="sent" style="margin-bottom:.4mm">What day is it today? It\'s</div>' + wrow('', 'blank', w=170, h=11.2) +
-                   '<div class="sent" style="margin:.8mm 0 .4mm">My favourite day is</div>' + wrow('', 'blank', w=170, h=11.2)),
-            flex=True, deco=sticker('bong', 37))
-    return page(e1 + e2 + e3 + e4 + e5, 'Days of the week', 'Monday – Sunday · weekend · beach · pool', 3, qr_html=q, foot='Session 3 · English')
-
 def b3_zh():
     q = qr('u1-b3-tu', 'Listen', '听一听')
     e1 = ex(1, '描一描，写一写。', zh_trace([('星', 'xīng', ''), ('期', 'qī', ''), ('天', 'tiān', '')]),
@@ -186,25 +165,6 @@ def b3_zh():
     return page(e1 + e2 + e3 + e4 + e5, '星期 · Days of the week', 'xīngqī · 星期一 … 星期天', 3, zh=True, qr_html=q, foot='Session 3 · 中文')
 
 # ===================== BUỔI 4 =====================
-def b4_en():
-    q = qr('u1-b4-tu', 'Listen', '听一听')
-    e1 = ex(1, 'Look and write.', write_items([(TU('january'), 'January'), (TU('march'), 'March'), (TU('june'), 'June'),
-                                                (TU('october'), 'October')], 8.6), sub='Trace the word. Then write it.')
-    e2 = ex(2, 'Look at the letters. Write the words.',
-            unscramble((TU('clock'), 'clock'), [(TU('calendar'), 'calendar'), (TU('month'), 'month'), (TU('year'), 'year')], 18, seed0=20))
-    e3 = ex(3, 'Look and read. Put a tick (✓) or a cross (✗) in the box.',
-            tick_items((TU('june'), "It's June.", True),
-                       [(TU('clock'), "It's a clock.", True), (TU('calendar'), "It's a clock.", False),
-                        (TU('october'), "It's March.", False)], 18))
-    e4 = ex(4, 'Read the story. Choose a word from the box.',
-            fill_gaps(['calendar', 'month', 'October', 'year', 'twelve', 'clock'],
-                      ["Look at the ", '{}', "! It's Monday now. What ", '{}', " is it? It's ", '{}', ". How many months in a ", '{}', "? ", '{}', " months!"]),
-            sub='')
-    e5 = ex(5, 'Write about you.',
-            narrow('<div class="sent" style="margin-bottom:1mm">My birthday is in</div>' + wrow('', 'blank', w=170, h=11) +
-                   '<div class="draw" style="height:17mm;margin-top:1.4mm">Draw your birthday.</div>'), flex=True, deco=sticker('leo', 33))
-    return page(e1 + e2 + e3 + e4 + e5, 'Months of the year', 'January · March · June · October · December', 4, qr_html=q, foot='Session 4 · English')
-
 def b4_zh():
     q = qr('u1-b4-tu', 'Listen', '听一听')
     e1 = ex(1, '描一描，写一写。', zh_trace([('月', 'yuè', ''), ('年', 'nián', ''), ('日', 'rì', '')]),
@@ -228,35 +188,6 @@ def b4_zh():
     return page(e1 + e2 + e3 + e4 + e5, '月 · Months of the year', 'yuè · 一月 … 十二月', 4, zh=True, qr_html=q, foot='Session 4 · 中文')
 
 # ===================== BUỔI 5 =====================
-def b5_en():
-    q = qr('u1-b5-tu', 'Listen', '听一听')
-    e1 = ex(1, 'Look and write.', write_items([(TU('seven_o_clock'), "seven o'clock"), (TU('twelve_o_clock'), "twelve o'clock"),
-                                                (TU('one_o_clock'), "one o'clock"), (TU('two_o_clock'), "two o'clock")], 7.6, 22),
-            sub='Trace the words. Then write them.')
-    # Starters Nghe phần 2: nghe và viết số
-    rows = ''
-    items = [('ex', TU('what_time'), "It's", "o'clock.", '7'), ('i', TU('what_time'), 'Now it\'s', "o'clock.", ''),
-             ('i', 'tai-nguyen/tranh/cake.webp', 'Cake time: at', "o'clock.", ''), ('i', TU('clock'), "It's not two o'clock. It's", "o'clock.", ''),
-             ('i', TU('year'), 'A year has', 'months.', ''), ('i', TU('time'), 'Wait', 'minutes.', '')]
-    k = 0
-    for kind, pic, pre, post, ans in items:
-        if kind == 'ex':
-            lab = '<span class="exm">example</span>'; blank = f'<span class="gap s" style="min-width:11mm;text-align:center;font:700 11pt Andika;color:#0b6e6a">{ans}</span>'
-        else:
-            k += 1; lab = f'<b style="font:800 10pt Baloo 2;color:#B8141C;margin-right:1mm">{k}</b>'; blank = '<span class="gap s" style="min-width:11mm"></span>'
-        rows += f'<div class="item">{img(pic, 17)}<div class="sent">{lab}{E(pre)} {blank} {E(post)}</div></div>'
-    e2 = ex(2, 'Listen and write a number.', f'<div class="g2">{rows}</div>',
-            sub='There is one example. You hear each one two times.', qr_html=qr('u1-b5-nghe', 'Listen', '听一听', 'Part 2'))
-    e3 = ex(3, 'Look and read. Write yes or no.',
-            yesno_items((TU('twelve_o_clock'), "It's twelve o'clock.", True),
-                        [(TU('seven_o_clock'), "It's seven o'clock.", True), (TU('two_o_clock'), "It's one o'clock.", False),
-                         (TU('one_o_clock'), "It's one o'clock.", True)], 18))
-    hands = ''
-    for t in ["seven o'clock", "one o'clock", "two o'clock"]:
-        hands += f'<div class="it-c">{clock_blank(25)}<div class="sent" style="font-size:10pt">It\'s {t}.</div></div>'
-    e4 = ex(4, 'Read and draw the hands.', f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:3mm">{hands}</div>', flex=True)
-    return page(e1 + e2 + e3 + e4, "What time is it?", "o'clock · what time · minutes", 5, qr_html=q, foot='Session 5 · English')
-
 def b5_zh():
     q = qr('u1-b5-tu', 'Listen', '听一听')
     e1 = ex(1, '描一描，写一写。', zh_trace([('点', 'diǎn', ''), ('钟', 'zhōng', '')]), sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('leo', 34))
@@ -278,32 +209,6 @@ def b5_zh():
     return page(e1 + e2 + e3 + e4 + e5, '点 · What time is it?', 'diǎn · 七点 · 十二点 · 两点', 5, zh=True, qr_html=q, foot='Session 5 · 中文')
 
 # ===================== BUỔI 6 =====================
-def b6_en():
-    q = qr('u1-b6-tu', 'Listen', '听一听')
-    e1 = ex(1, 'Look at the letters. Write the words.',
-            unscramble((TU('year'), 'year'), [(TU('weekend'), 'weekend'), (TU('calendar'), 'calendar'), (TU('minutes'), 'minutes')], 18, seed0=40),
-            sub='Starters · Reading & Writing · Part 3')
-    e2 = ex(2, 'Look and read. Write yes or no.',
-            yesno_items((TU('calendar'), 'She is looking at a calendar.', True),
-                        [(TU('seven_o_clock'), "It's seven o'clock.", True), (TU('two_o_clock'), "It's one o'clock.", False),
-                         (TU('june'), "It's June.", True), (TU('look_at_the_calendar'), 'The boy is looking at a clock.', False),
-                         (TU('friday'), "It's Friday.", True)], 18),
-            sub='Starters · Reading & Writing · Part 2')
-    qa = [("What day is it today?", "It's Monday."), ("What month is it?", "It's October."),
-          ("What time is it?", "It's seven o'clock."), ("How many months?", "Twelve months!")]
-    ans_order = [2, 0, 3, 1]  # thứ tự cột phải đã xếp lẫn
-    mrows = ''
-    for i, (qq, _) in enumerate(qa):
-        aa = qa[ans_order[i]][1]
-        mrows += (f'<div class="c" style="min-height:9mm;justify-content:flex-end"><div class="sent">{E(qq)}</div><span class="dot"></span></div>'
-                  f'<div class="c r" style="min-height:9mm"><span class="dot"></span><div class="sent">{E(aa)}</div></div>')
-    e3 = ex(3, 'Read and match.', f'<div class="match" style="column-gap:26mm">{mrows}</div>')
-    e4 = ex(4, 'Write about you.',
-            narrow('<div class="sent">What day is it today? It\'s</div>' + wrow('', 'blank', w=170, h=11) +
-                   '<div class="sent">What month is it? It\'s</div>' + wrow('', 'blank', w=170, h=11) +
-                   '<div class="sent">What time is it? It\'s</div>' + wrow('', 'blank', w=170, h=11)), flex=True, deco=sticker('xiaomei', 44))
-    return page(e1 + e2 + e3 + e4, 'Review · Time & Date 1', 'days · months · time', 6, qr_html=q, foot='Session 6 · English')
-
 def b6_zh():
     q = qr('u1-b6-tu', 'Listen', '听一听')
     e1 = ex(1, '描一描，写一写。', zh_trace([('几', 'jǐ', ''), ('今', 'jīn', ''), ('在', 'zài', '')]), sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('bong', 40))
@@ -332,19 +237,19 @@ def b6_zh():
 
 # ===================== Bìa, mở unit, Check-up =====================
 def cover():
-    return (f'<div class="page cream" style="align-items:center;justify-content:flex-start;text-align:center;gap:6mm;padding-top:16mm">'
+    return (f'<div class="page cream" style="align-items:center;justify-content:flex-start;text-align:center;gap:4.5mm;padding-top:15mm">'
             f'<div style="font:800 15pt Baloo 2;color:#B8141C;letter-spacing:2pt">ANH – TRUNG – KIDS</div>'
             f'<div style="font:800 54pt Baloo 2;color:#E3262E;line-height:1">Canopy</div>'
             f'<div style="font:800 24pt Baloo 2;color:#3A2A1A;margin-top:-4mm">Workbook</div>'
-            f'<img class="pic" style="width:176mm;height:98mm;object-fit:cover;border-radius:5mm;border:1.2mm solid #FFC72C" src="{ROOT_REL}/tai-nguyen/trang/the_gioi_canopy.webp">'
+            f'<img class="pic" style="width:176mm;height:90mm;object-fit:cover;border-radius:5mm;border:1.2mm solid #FFC72C" src="{ROOT_REL}/tai-nguyen/trang/the_gioi_canopy.webp">'
             f'<div style="font:700 20pt Baloo 2;background:#FFC72C;border-radius:4mm;padding:2mm 8mm">Unit 1 · Time &amp; Date 1</div>'
             f'<div style="font:500 16pt \'Noto Sans CJK SC\'">时间和日期（一）</div>'
-            f'<div style="margin-top:8mm;font:400 13pt Andika;display:flex;flex-direction:column;gap:5mm;width:130mm">'
+            f'<div style="margin-top:4mm;font:400 13pt Andika;display:flex;flex-direction:column;gap:4mm;width:130mm">'
             f'<div style="display:flex;gap:3mm;align-items:flex-end">My name: <i style="flex:1;border-bottom:.4mm solid #666;height:7mm"></i></div>'
             f'<div style="display:flex;gap:3mm;align-items:flex-end">My class: <i style="flex:1;border-bottom:.4mm solid #666;height:7mm"></i></div></div>'
-            f'<div style="position:absolute;left:0;right:0;bottom:19mm;display:flex;justify-content:center;align-items:flex-end;gap:6mm">'
+            f'<div style="position:absolute;left:0;right:0;bottom:16mm;display:flex;justify-content:center;align-items:flex-end;gap:6mm">'
             + ''.join(f'<img class="stk" src="{ROOT_REL}/{KIDS[k]}" style="height:{h}mm;width:auto;filter:drop-shadow(0 .5mm .8mm rgba(0,0,0,.2))">'
-                      for k, h in [('thay', 62), ('leo', 56), ('xiaomei', 54), ('anna', 54), ('bong', 56)]) + '</div>'
+                      for k, h in [('thay', 56), ('leo', 50), ('xiaomei', 48), ('anna', 48), ('bong', 50)]) + '</div>'
             f'<div style="margin-top:auto;font:400 8pt Andika;color:#aaa">Sample pages · Sessions 3–6</div></div>')
 
 def opener():
@@ -405,39 +310,13 @@ def check_key():
     return page(body, 'Partner key', 'Check-up 1 · Unit 1', '✓', foot='Cut or fold – for your partner only')
 
 
-# ===================== Trang truyện tranh (mỗi buổi 1 trang) =====================
-STORY_DIR = 'cong-cu/workbook/story'
-STORY_T = json.load(open(os.path.join(HERE, 'story', 'story_text.json'), encoding='utf-8'))
-# buổi -> [(ô tranh, cảnh truyện web 'ngày.cảnh')]; chữ lấy từ web, đã thay Xiaomei -> Leo theo lời Anh
-STORY = {3: [('A1', '5.1'), ('A2', '5.2'), ('A4', '6.1'), ('A6', '6.3')],
-         4: [('A9', '7.1'), ('B3', '7.4'), ('B4', '7.5'), ('R5', '8.2')],
-         5: [('R3', '9.1'), ('R2', '9.2'), ('R4', '9.3'), ('C3', '9.4')],
-         6: [('R1', '12.2'), ('R5', '12.3'), ('R7', '12.7'), ('R4', '12.8')]}
-STORY_TITLE = {3: ('Monday Morning · The Weekend', '星期一的早晨 · 周末'), 4: ('Twelve Months · Look at the Calendar', '十二个月 · 看日历'),
-               5: ('Tick-Tock', '嘀嗒嘀嗒'), 6: ('What Day Is It?', '今天星期几？')}
-
-def story_page(sess):
-    panels = ''
-    for i, (cell, key) in enumerate(STORY[sess], 1):
-        t = STORY_T[key]
-        panels += (f'<div class="sp"><span class="spn">{i}</span>'
-                   f'<img class="spi" src="{ROOT_REL}/{pic_path(f"{STORY_DIR}/{cell}.webp")}">'
-                   f'<div class="spe">{E(t["en"])}</div><div class="spz zhx">{E(t["zh"])}</div><div class="py">{E(t["py"])}</div></div>')
-    en_t, zh_t = STORY_TITLE[sess]
-    css = ('<style>.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:5mm 5mm;flex:none}'
-           '.sp{position:relative;border:.4mm solid var(--line);border-radius:3mm;background:#fff;padding:2.4mm 2.4mm 2.2mm;display:flex;flex-direction:column;align-items:center;gap:1.2mm}'
-           '.spi{width:82mm;height:82mm;object-fit:cover;border-radius:2.2mm;border:.7mm solid var(--yel)}'
-           '.spn{position:absolute;left:1.6mm;top:1.6mm;z-index:2;width:7mm;height:7mm;border-radius:50%;background:var(--red);color:#fff;font:800 11pt "Baloo 2";display:flex;align-items:center;justify-content:center}'
-           '.spe{font:700 11.2pt Andika;line-height:1.2;text-align:left;width:100%;min-height:10mm}'
-           '.spz{font-weight:500;font-size:11pt;line-height:1.25;width:100%;text-align:left}'
-           '.sp .py{width:100%;text-align:left;min-height:7mm}</style>')
-    bar = ('<div class="ex" style="display:flex;align-items:center;gap:3mm;background:var(--yel-s);border-color:var(--yel)">'
-           '<div style="font:700 10.5pt Andika">Point and say. Then tell the story to a friend.</div>'
-           '<div class="zhx" style="font:500 10pt Noto Sans CJK SC;margin-left:auto;text-align:right">指一指，说一说。<div class="py">Zhǐ yi zhǐ, shuō yi shuō.</div></div></div>')
-    return page(css + f'<div class="sgrid">{panels}</div>' + bar, 'Story time', f'{en_t} · {zh_t}', sess, foot=f'Session {sess} · Story', cream=False)
-
 def pages_con():
-    return [cover(), opener(), story_page(3), b3_en(), b3_zh(), story_page(4), b4_en(), b4_zh(), story_page(5), b5_en(), b5_zh(), story_page(6), b6_en(), b6_zh(), check_up(), check_key()]
+    """16 trang: bìa, mở unit, mỗi buổi 3 trang (Anh 1, Anh 2, Trung), Check-up và đáp án đôi bạn. Truyện nằm ở reader A5 riêng (wb_reader.py)."""
+    import wb_en
+    z = {3: b3_zh, 4: b4_zh, 5: b5_zh, 6: b6_zh}
+    pages = [cover(), opener()]
+    for sess in (3, 4, 5, 6): pages += wb_en.en_pages(sess) + [z[sess]()]
+    return pages + [check_up(), check_key()]
 
 if __name__ == '__main__':
     open(os.path.join(OUT, 'wb_u1_con.html'), 'w', encoding='utf-8').write(doc(''.join(pages_con()), 'Canopy Workbook Unit 1 (sample)'))
