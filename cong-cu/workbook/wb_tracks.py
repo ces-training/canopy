@@ -7,6 +7,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUTDIR = os.path.join(REPO, 'nghe', 't')
 CL = json.load(open(os.path.join(HERE, 'out', 'clips.json'), encoding='utf-8'))
+_EX = os.path.join(HERE, 'audio_zh', 'extra_clips.json')          # câu Trung mới đọc cho 2 trang Trung mỗi buổi (cùng giọng web)
+if os.path.exists(_EX):
+    for _t, _v in json.load(open(_EX, encoding='utf-8')).items(): CL['zh'].setdefault(_t, _v)
 SR = 24000
 MISSING = []
 
@@ -102,6 +105,30 @@ for i, t in enumerate(['今天星期六。', '现在两点。', '你看日历。
     TR['u1-b6-noi'] += [('d', i), zh(t), G(4.0), zh(t), G(3.0)]
 # ---- Check-up 1: chính tả đôi bạn ----
 TR['u1-check'] = ([('d', 1), en('Saturday'), G(0.8), en('Saturday'), G(6.0), ('d', 2), en('October'), G(0.8), en('October'), G(6.0)])
+
+# ---- băng mới cho 2 trang Trung mỗi buổi: dữ liệu ở wb_zh.py (nghe: ding + 2 lần; nói: nghe-nói theo; trả lời: câu hỏi 2 lần) ----
+def _zh_tracks():
+    import wb_zh
+    for code, sp in wb_zh.audio_specs().items():
+        if sp['kind'] == 'listen':
+            ops = [('d', 2)]
+            for t in sp['ex']: ops += [zh(t), G(0.7)]
+            ops.append(G(2.5))
+            for n, parts in enumerate(sp['items'], 1):
+                ops.append(('d', n))
+                for rep in range(2):
+                    for t in parts: ops += [zh(t), G(0.7 if len(parts) > 1 else 0.4)]
+                    ops.append(G(1.2))
+                ops.append(G(sp['pause']))
+            ops += [('d', 1), G(0.3)]
+        elif sp['kind'] == 'repeat':
+            ops = []
+            for i, t in enumerate(sp['items'], 1): ops += [('d', i), zh(t), G(4.0), zh(t), G(3.0)]
+        else:                                             # answer: câu hỏi, nghỉ cho con trả lời, hỏi lại
+            ops = []
+            for i, t in enumerate(sp['items'], 1): ops += [('d', i), zh(t), G(6.0), zh(t), G(3.0)]
+        TR[code] = ops
+_zh_tracks()
 
 if __name__ == '__main__':
     only = sys.argv[1:]
