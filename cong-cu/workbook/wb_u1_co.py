@@ -20,8 +20,8 @@ def QRS():
         ('u1-b5-tu', 'Buổi 5: giờ chẵn'), ('u1-b6-tu', 'Buổi 6: hỏi – đáp ôn unit'), ('u1-b5-nghe', 'Starters · Nghe phần 2 (nghe, viết số): bài 2 buổi 5'),
         ('u1-b5-yct', 'YCT 2 · Nghe phần 1 (đúng ✓ sai ✗): trang Trung buổi 5'), ('u1-b6-noi', 'YCT 口试 phần 1 (nghe, nói theo): trang Trung buổi 6'),
         ('u1-check', 'Check-up 1: chính tả đôi bạn'),
-        ('u1-r-all', 'SÁCH ĐỌC · bìa: cả 8 truyện, có tiếng "ding" khi lật tranh'), ('u1-r-all-plain', 'SÁCH ĐỌC · cả 8 truyện, không có tiếng ding, để nghe liền một mạch'),
-        ('u1-r1 … u1-r8b', 'SÁCH ĐỌC · mỗi trang truyện một mã (r3, r7, r8 mỗi truyện 2 trang nên có mã a và b)')])
+        ('u1-r-all', 'SÁCH ĐỌC · bìa: cả 7 truyện, có tiếng "ding" khi lật tranh'), ('u1-r-all-plain', 'SÁCH ĐỌC · cả 7 truyện, không có tiếng ding, để nghe liền một mạch'),
+        ('u1-r1 … u1-r7b', 'SÁCH ĐỌC · mỗi trang truyện một mã (truyện 3 và 7 dài 2 trang nên có mã a và b)')])
 
 def p_guide():
     import wb_en
@@ -29,7 +29,7 @@ def p_guide():
         '<div class="vi"><h2>Workbook Canopy · Unit 1 · BẢN MẪU (đã làm lại 19/12)</h2>'
         '<div class="note">Bản của cô, không phát cho con. Trang của con không có chữ tiếng Việt: lời dặn bằng tiếng Anh (trang Anh) và tiếng Trung kèm pinyin (trang Trung).</div>'
         '<h3>Bộ học liệu Unit 1 gồm 3 phần</h3><ul>'
-        '<li><b>Sách đọc (Reader) A5, 16 trang:</b> đủ 8 truyện của web (ngày 5–12) theo đúng thứ tự, đủ cảnh, mỗi cảnh một hàng: tranh, câu Anh, câu Trung, pinyin; mã QR trên bìa và ở từng trang truyện. Không còn cắt truyện ra khỏi workbook.</li>'
+        '<li><b>Sách đọc (Reader) A5, 16 trang:</b> 7 truyện của web (ngày 5–10 và 12) theo đúng thứ tự, đủ cảnh, mỗi cảnh một hàng: tranh, câu Anh, câu Trung, pinyin; mã QR trên bìa và ở từng trang truyện. Truyện 7 (ngày 12) là truyện ôn, đã gộp ngày 11 vì ngày 11 nằm trọn trong ngày 12. Thêm trang từ vựng, trang vẽ và kể, trang kể lại, nhật ký đọc.</li>'
         '<li><b>Workbook A4, 16 trang cho con:</b> bìa, trang mở unit, 4 buổi × (2 trang Anh + 1 trang Trung), Check-up 1 và trang đáp án cho bạn chấm.</li>'
         '<li><b>Bản của cô (file này):</b> hướng dẫn, đáp án Anh – Trung, lời nghe.</li></ul>'
         '<h3>Khuôn mỗi buổi: 2 trang Anh + 1 trang Trung</h3>'
@@ -106,7 +106,7 @@ def p_script():
         '<div class="note">Địa chỉ nghe: ' + E(qr_url('<mã>')) + '. Track ghép từ giọng đã duyệt của web Canopy (Anh: Despina, Trung: giọng đã nghe kiểm). Trang nghe nằm ở thư mục nghe/ của kho canopy và chỉ chạy khi web đã đẩy lên Pages.</div>'
         '<h3>u1-b5-nghe · Starters Nghe phần 2 (mỗi câu phát 2 lần, trả lời bằng số)</h3>'
         + t([['Ví dụ', "It's seven o'clock. → 7"], ['1', "It's two o'clock now. → 2"], ['2', "At twelve o'clock, we have some cake. → 12"],
-             ['3', "It's not two o'clock. It's one o'clock. → 1"], ['4', 'How many months? Twelve months! → 12'], ['5', "Five minutes, Bông! At twelve o'clock, we have some cake. → 5 (số 12 là mồi nhiễu)"]])
+             ['3', "It's not two o'clock. It's one o'clock. → 1"], ['4', 'How many months? Twelve months! → 12'], ['5', "Seven o'clock? Oh no! Five minutes, Bông! Time for school! → 5 (số 7 là mồi nhiễu)"]])
         + '<h3>u1-b5-yct · YCT 2 Nghe phần 1</h3>'
         + t([['Ví dụ', '七点 ✓'], ['1', '十二点'], ['2', '一点钟'], ['3', '两点'], ['4', '一点钟'], ['5', '星期三']])
         + '<h3>u1-b6-noi · 口试 phần 1</h3>' + t([['1–4', '今天星期六。 现在两点。 你看日历。 我的生日是六月。 (mỗi câu: nghe, nghỉ 4 giây để con nói theo, nghe lại)']])

@@ -49,3 +49,18 @@
 .rhd .tt span i{font:400 7.4pt 'Andika';font-style:normal;color:var(--mut);margin-left:1.6mm}
 .rgrid .tile span i{display:block;font:400 7pt 'Andika';font-style:normal;color:var(--mut);margin-top:.3mm}
 .log .tp{font:400 6.8pt 'Andika';color:var(--mut);line-height:1.1}
+
+/* trang từ vựng và trang vẽ */
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4mm;flex:1;min-height:0}
+.wc{border:.35mm solid var(--line);border-radius:3mm;background:#fff;padding:1.6mm;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0}
+.wc .wp{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.wc .wp img{max-width:100%;max-height:100%;object-fit:contain;border-radius:2mm}
+.wc b{font:700 9.2pt Andika;line-height:1.1;margin-top:1mm}
+.wc span{font:500 9.6pt 'Noto Sans CJK SC'}
+.wc i{font:400 7pt Andika;font-style:normal;color:var(--mut)}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:3mm 4mm;flex:1;min-height:0}
+.df{position:relative;display:flex;flex-direction:column;gap:1.6mm;min-height:0}
+.df .dbox{flex:1;min-height:0;border:.5mm dashed #cdbf95;border-radius:3mm;background:#fffdf5}
+.df .dn{position:absolute;left:-1.5mm;top:-1.5mm;z-index:2;width:6.4mm;height:6.4mm;border-radius:50%;background:var(--red);color:#fff;font:800 9pt 'Baloo 2';display:flex;align-items:center;justify-content:center}
+.rgrid .tile .own{flex:none;width:31mm;height:31mm;border:.5mm dashed #cdbf95;border-radius:2mm;background:#fffdf5}
+.wgrid,.dgrid{margin-bottom:7mm}

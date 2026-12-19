@@ -90,7 +90,7 @@ TR['u1-b5-nghe'] = ([('d', 2), en("It's seven o'clock."), G(3.0)] +
                     listening_item(2, [en("At twelve o'clock, we have some cake.")]) +
                     listening_item(3, [en("It's not two o'clock. It's one o'clock.")]) +
                     listening_item(4, [en('How many months?'), G(0.5), en('Twelve months!')]) +
-                    listening_item(5, [en("Five minutes, Bông! At twelve o'clock, we have some cake.")]) + [('d', 1), G(0.3)])
+                    listening_item(5, [en("Seven o'clock? Oh no! Five minutes, Bông! Time for school!")]) + [('d', 1), G(0.3)])
 # ---- YCT 2 Nghe phần 1: nghe, đúng ✓ sai ✗ (mỗi câu nghe 2 lần) ----
 TR['u1-b5-yct'] = ([('d', 2), zh('七点'), G(3.0)] +
                    listening_item(1, [zh('十二点')], pause=4.0) + listening_item(2, [zh('一点钟')], pause=4.0) +

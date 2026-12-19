@@ -1,10 +1,11 @@
-// Xuất 8 truyện Unit 1 (ngày web 5–12) NGUYÊN VẸN, đủ cảnh, theo thứ tự, cho reader A5: node dump_reader.js story/reader_u1.json
-// Ngày 10 và 11 có bản Anh và bản Trung tách riêng: ghép theo cảnh Anh; bản Trung của ngày 10 tách câu theo dấu chấm.
+// Xuất 7 truyện Unit 1 (ngày web 5–10 và 12) NGUYÊN VẸN, đủ cảnh, theo thứ tự, cho reader A5: node dump_reader.js story/reader_u1.json
+// Ngày 11 không in: đó là bản ôn ngắn của ngày 8–9 và nằm trọn trong ngày 12 (chị Duyên chọn 19/12/2026).
+// Ngày 10 có bản Anh và bản Trung tách riêng: ghép theo cảnh Anh; bản Trung của ngày 10 tách câu theo dấu chấm.
 global.window = {};
 require('../../canopy-data.js');
 const SD = window.SD, out = [];
 const AU = SD.aumap || {};   // giọng có trong bảng chữ→file dù cảnh để trống a_zh/a_en
-for (const d of [5, 6, 7, 8, 9, 10, 11, 12]) {
+for (const d of [5, 6, 7, 8, 9, 10, 12]) {
   const s = SD.days[d].steps.find(x => x.type === 'truyen');
   let panels;
   if (s.scenes) panels = s.scenes.map(x => ({ img: x.img, en: x.en, zh: x.zh, py: x.py, a_en: x.a_en, a_zh: x.a_zh }));
@@ -19,10 +20,7 @@ for (const d of [5, 6, 7, 8, 9, 10, 11, 12]) {
     panels = [{ img: E[0].img, en: E[0].en, zh: cz0[0] + '。', py: cp0[0], a_en: E[0].a_en, a_zh: Z[0].a_zh },
               { img: E[1].img, en: E[1].en, zh: cz0[1] + '。' + cz1[0] + '。', py: cp0[1] + ' ' + cp1[0], a_en: E[1].a_en, a_zh: '' },
               { img: E[2].img, en: E[2].en, zh: cz1[1] + '。' + cz1[2], py: cp1.slice(1).join(' '), a_en: E[2].a_en, a_zh: Z[1].a_zh }];
-  } else {   // ngày 11: cảnh Anh i ↔ cảnh Trung i+1 (cảnh Trung 0 là dòng tiêu đề thừa "今天星期几？—")
-    const E = s.scenes_en, Z = s.scenes_zh;
-    panels = E.map((e, i) => ({ img: e.img, en: e.en, zh: Z[i + 1].zh, py: Z[i + 1].py, a_en: e.a_en, a_zh: Z[i + 1].a_zh }));
-  }
+  } else throw new Error('ngày ' + d + ' không có scenes');
   for (const p of panels) {   // bù giọng thiếu từ bảng chữ→file (trừ ô 2 của ngày 10: giọng dùng chung với ô 3)
     if (!p.a_zh && p.zh && AU['zh:' + p.zh]) p.a_zh = AU['zh:' + p.zh];
     if (!p.a_en && p.en && AU['en:' + p.en]) p.a_en = AU['en:' + p.en];

@@ -17,8 +17,9 @@ Dựng workbook in A4 cho con từ dữ liệu web Canopy, không gọi API tr�
 - Trang cho con không có chữ Việt; chỉ bản của cô có tiếng Việt.
 
 ## Sách đọc (Reader) A5, tách riêng khỏi workbook
-- 8 truyện web nguyên vẹn (ngày 5–12), đủ cảnh, theo thứ tự: `node dump_reader.js story/reader_u1.json` → `python3 wb_reader.py` (→ `out/wb_reader_u1.html`) → `python3 wb_render.py out/wb_reader_u1.html out/Canopy_Reader_U1.pdf A5 .rp`.
-- `python3 wb_reader.py tracks` dựng 13 track nghe (`nghe/t/u1-r*.mp3`: ding, câu Anh, câu Trung); `python3 wb_reader.py titles` in tên track cho `nghe/index.html`.
+- 7 truyện web nguyên vẹn (ngày 5–10 và 12; ngày 11 là bản ôn nằm trọn trong ngày 12 nên không in), đủ cảnh, theo thứ tự: `node dump_reader.js story/reader_u1.json` → `python3 wb_reader.py` (→ `out/wb_reader_u1.html`) → `python3 wb_render.py out/wb_reader_u1.html out/Canopy_Reader_U1.pdf A5 .rp`.
+- `python3 wb_reader.py tracks` dựng 11 track nghe (`nghe/t/u1-r*.mp3`: ding, câu Anh, câu Trung); `python3 wb_reader.py titles` in tên track cho `nghe/index.html`.
+- Trang bổ trợ: từ vựng (12 thẻ có pinyin), vẽ và kể, kể lại, nhật ký đọc. Mọi dòng chữ Trung đều có pinyin (`TITLE_PY`, hàm `zhp`).
 - Giao diện: `reader.css`. Tranh cảnh dùng chung với web (`tai-nguyen/canh/u1/sc_*.webp`).
 
 ## Bài tiếng Anh (2 trang mỗi buổi)

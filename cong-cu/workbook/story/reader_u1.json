@@ -76,10 +76,10 @@
   "panels": [
    {
     "img": "tai-nguyen/canh/u1/sc_A9.webp",
-    "en": "Let's count the months! January, March, June, October, December…",
+    "en": "Let's count the months! January, February, March… December.",
     "zh": "我们数一数！一月、二月、三月……十二月。",
     "py": "Wǒmen shǔ yi shǔ! Yīyuè, èryuè, sānyuè… shí'èryuè.",
-    "a_en": "tai-nguyen/cp/giong/en_48441a083d.mp3",
+    "a_en": "tai-nguyen/cp/giong/en_007b2f92b1.mp3",
     "a_zh": "tai-nguyen/cp/giong/zh_3554642bd1.mp3"
    },
    {
@@ -178,19 +178,19 @@
    },
    {
     "img": "tai-nguyen/canh/u1/sc_R4.webp",
-    "en": "Seven o'clock? Oh no!",
-    "zh": "七点？哎呀！",
-    "py": "Qī diǎn? Āiyā!",
-    "a_en": "tai-nguyen/cp/giong/en_f2f2752dc1.mp3",
-    "a_zh": "tai-nguyen/cp/giong/zh_54d82cd78c.mp3"
+    "en": "Seven o'clock? Oh no! Five minutes, Bông! Time for school!",
+    "zh": "七点？哎呀！还有五分钟，Bông！该去学校了！",
+    "py": "Qī diǎn? Āiyā! Hái yǒu wǔ fēnzhōng, Bông! Gāi qù xuéxiào le!",
+    "a_en": "tai-nguyen/cp/giong/en_fea41cd739.mp3",
+    "a_zh": "tai-nguyen/cp/giong/zh_eaf3260692.mp3"
    },
    {
     "img": "tai-nguyen/canh/u1/sc_C3.webp",
-    "en": "Five minutes, Bông! At twelve o'clock, we have some cake.",
-    "zh": "还有五分钟，Bông！十二点，我们吃蛋糕。",
-    "py": "Hái yǒu wǔ fēnzhōng, Bông! Shí'èr diǎn, wǒmen chī dàngāo.",
-    "a_en": "tai-nguyen/cp/giong/en_c2974fd3f7.mp3",
-    "a_zh": "tai-nguyen/cp/giong/zh_3e5279d46b.mp3"
+    "en": "At twelve o'clock, we have some cake.",
+    "zh": "十二点，我们吃蛋糕。",
+    "py": "Shí'èr diǎn, wǒmen chī dàngāo.",
+    "a_en": "tai-nguyen/cp/giong/en_c4abff4b60.mp3",
+    "a_zh": "tai-nguyen/cp/giong/zh_faa1c78dea.mp3"
    }
   ]
  },
@@ -222,61 +222,6 @@
     "py": "Xīngqītiān, tāmen qù kàn hóuzi. Tài hǎo le!",
     "a_en": "tai-nguyen/cp/giong/en_9b74f397f4.mp3",
     "a_zh": "tai-nguyen/cp/giong/zh_5be6001395.mp3"
-   }
-  ]
- },
- {
-  "day": 11,
-  "title": "What Day Is It?",
-  "title_zh": "",
-  "panels": [
-   {
-    "img": "tai-nguyen/canh/u1/sc_A1.webp",
-    "en": "What day is it today?",
-    "zh": "今天星期几？",
-    "py": "Jīntiān xīngqī jǐ?",
-    "a_en": "tai-nguyen/cp/giong/en_61885399a6.mp3",
-    "a_zh": "tai-nguyen/cp/giong/zh_85222f8cc3.mp3"
-   },
-   {
-    "img": "tai-nguyen/canh/u1/sc_R1.webp",
-    "en": "It's Sunday! No school!",
-    "zh": "今天星期天！",
-    "py": "Jīntiān xīngqītiān!",
-    "a_en": "tai-nguyen/cp/giong/en_a8f3c49fd7.mp3",
-    "a_zh": "tai-nguyen/cp/giong/zh_1ecd80d41a.mp3"
-   },
-   {
-    "img": "tai-nguyen/canh/u1/sc_R5.webp",
-    "en": "No, it's Monday. Look at the calendar.",
-    "zh": "不对，今天星期一。你看日历。",
-    "py": "Bú duì, jīntiān xīngqīyī. Nǐ kàn rìlì.",
-    "a_en": "tai-nguyen/cp/giong/en_01e6183d79.mp3",
-    "a_zh": "tai-nguyen/cp/giong/zh_83958d94ca.mp3"
-   },
-   {
-    "img": "tai-nguyen/canh/u1/sc_R3.webp",
-    "en": "What time is it?",
-    "zh": "现在几点？",
-    "py": "Xiànzài jǐ diǎn?",
-    "a_en": "tai-nguyen/giong/en_b702fb6fb6.mp3",
-    "a_zh": "tai-nguyen/giong/zh_bcadc78630_v2.mp3"
-   },
-   {
-    "img": "tai-nguyen/canh/u1/sc_R2.webp",
-    "en": "It's seven o'clock.",
-    "zh": "现在七点。",
-    "py": "Xiànzài qī diǎn.",
-    "a_en": "tai-nguyen/cp/giong/en_16d63d7c50.mp3",
-    "a_zh": "tai-nguyen/cp/giong/zh_b6418c83d7.mp3"
-   },
-   {
-    "img": "tai-nguyen/canh/u1/sc_R4.webp",
-    "en": "Oh no!",
-    "zh": "哎呀！",
-    "py": "Āiyā!",
-    "a_en": "tai-nguyen/giong/en_913bee0c9e.mp3",
-    "a_zh": "tai-nguyen/giong/zh_df8b8070da_v2.mp3"
    }
   ]
  },

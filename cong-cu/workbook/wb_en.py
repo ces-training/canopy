@@ -121,7 +121,7 @@ SESS = {
    ('qa', 'Look at the pictures and read the story. Write 1, 2 or 3 words.', dict(
        pics=[SC('R3'), SC('R2'), SC('C3')],
        story="Bông wakes up in her bed. \"What time is it, Mom?\" she asks. \"Look at the clock. It's seven o'clock,\" says Mom. \"Oh no!\" says Bông. "
-             "At twelve o'clock, the teacher and the children have a cake at school.",
+             "\"Five minutes, Bông! Time for school!\" says Mom. At twelve o'clock, the teacher and the children have some cake at school.",
        ex=("Who does Bông ask?", 'Mom'),
        items=[("What does Mom say to look at?", 'the clock'), ("What time is it?", "seven o'clock"), ("What does Bông say?", 'Oh no!'),
               ("What time do they have the cake?", "twelve o'clock"), ("Where do they have the cake?", 'at school')])),

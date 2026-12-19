@@ -5,13 +5,15 @@ Chạy được nhiều lần: chỗ nào đã sửa thì bỏ qua. canopy-data.
 1) pinyin 一月: yí yuè -> yīyuè (chị duyệt 17/12/2026, CC-CEDICT)
 2) 5 câu truyện tiếng Trung đang nói Xiaomei trong khi lời Anh nói Leo: đổi chữ, pinyin và giọng sang Leo (chị chọn 18/12/2026)
 2b) hình đại diện người nói Xiaomei -> Leo ở bản Trung của ngày 1, 3, 11, 13, 37 cho khớp bản Anh
-3) tranh cảnh Unit 1 (ngày 5–12) thay tranh nền chung ls_class.webp (chị duyệt 18/12/2026, trần 0,50 USD)"""
+3) tranh cảnh Unit 1 (ngày 5–12) thay tranh nền chung ls_class.webp (chị duyệt 18/12/2026, trần 0,50 USD)
+4) sửa nhẹ truyện ngày 9 (khung 3 thêm lý do "Oh no!", khung 4 chỉ còn câu bánh) và ngày 7 (khung 1 đếm đủ tháng cho khớp lời Trung), chị duyệt 19/12/2026;
+   giọng mới do cong-cu/lo-dot1/sua_ngay7_ngay9.py thu và ghép"""
 import json, os, hashlib, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, 'canopy-data.js')
 s = open(P, encoding='utf8').read(); i = s.index('window.SD=') + 10
 SD, n = json.JSONDecoder().raw_decode(s[i:]); head, tail = s[:i], s[i + n:]
-stat = {'yiyue': 0, 'ten_leo': 0, 'who_leo': 0, 'yi_thu': 0, 'tranh': 0}
+stat = {'yiyue': 0, 'ten_leo': 0, 'who_leo': 0, 'yi_thu': 0, 'tranh': 0, 'ngay9': 0, 'ngay7': 0}
 def fid(t): return 'zh_' + hashlib.md5(('zh:' + t).encode()).hexdigest()[:10]
 def has(p):
     if not os.path.exists(os.path.join(ROOT, p)): sys.exit('Thiếu file ' + p)
@@ -74,5 +76,44 @@ for d, spec in IMG.items():
         for x, c in zip(sc, cells):
             p = f'{DIR}{c}.webp'; has(p)
             if x['img'] != p: x['img'] = p; stat['tranh'] += 1
+# ---- 4) ngày 9 và ngày 7
+def fidl(l, t): return f"{l}_{hashlib.md5((l + ':' + t).encode()).hexdigest()[:10]}"
+G = 'tai-nguyen/cp/giong/'
+def gp(l, t): p = f'{G}{fidl(l, t)}.mp3'; has(p); return p
+def setv(o, **kw):
+    ch = 0
+    for k, v in kw.items():
+        if o.get(k) != v: o[k] = v; ch += 1
+    return ch
+D9_P3_EN, D9_P3_ZH = "Seven o'clock? Oh no! Five minutes, Bông! Time for school!", '七点？哎呀！还有五分钟，Bông！该去学校了！'
+D9_P4_EN, D9_P4_ZH = "At twelve o'clock, we have some cake.", '十二点，我们吃蛋糕。'
+D9_MOM_EN = 'Five minutes, Bông! Time for school!'
+D7_EN = "Let's count the months! January, February, March… December."
+OLD9 = "Five minutes, Bông! At twelve o'clock, we have some cake."
+OLD7 = "Let's count the months! January, March, June, October, December…"
+d9 = SD['days']['9']['steps']; t9 = [x for x in d9 if x['type'] == 'truyen'][0]; c9 = [x for x in d9 if x['type'] == 'cham' and any(OLD9 == q['say']['t'] or D9_MOM_EN == q['say']['t'] for q in x['qs'])][0]
+if t9['scenes'][2]['img'].endswith('sc_R4.webp') and t9['scenes'][3]['img'].endswith('sc_C3.webp'):
+    stat['ngay9'] += setv(t9['scenes'][2], en=D9_P3_EN, zh=D9_P3_ZH, py='Qī diǎn? Āiyā! Hái yǒu wǔ fēnzhōng, Bông! Gāi qù xuéxiào le!', a_en=gp('en', D9_P3_EN), a_zh=gp('zh', D9_P3_ZH))
+    stat['ngay9'] += setv(t9['scenes'][3], en=D9_P4_EN, zh=D9_P4_ZH, py="Shí'èr diǎn, wǒmen chī dàngāo.", a_en=f'{G}en_c4abff4b60.mp3', a_zh=f'{G}zh_faa1c78dea.mp3', who='nam')
+    has(f'{G}en_c4abff4b60.mp3'); has(f'{G}zh_faa1c78dea.mp3')
+else: sys.exit('ngày 9: thứ tự tranh cảnh không như dự kiến')
+for q in c9['qs']:
+    if q['say']['t'] in (OLD9, D9_MOM_EN): stat['ngay9'] += setv(q['say'], t=D9_MOM_EN, a=gp('en', D9_MOM_EN))
+d7 = SD['days']['7']['steps']
+t7 = [x for x in d7 if x['type'] == 'truyen'][0]['scenes'][0]
+if t7['en'] in (OLD7, D7_EN): stat['ngay7'] += setv(t7, en=D7_EN, a_en=gp('en', D7_EN))
+else: sys.exit('ngày 7: khung 1 không như dự kiến')
+for x in d7:
+    if x['type'] == 'cham':
+        for q in x['qs']:
+            if q['say']['t'] in (OLD7, D7_EN): stat['ngay7'] += setv(q['say'], t=D7_EN, a=gp('en', D7_EN))
+am = SD.get('aumap')
+if am is not None:
+    for k, v in {'en:' + D9_P3_EN: gp('en', D9_P3_EN), 'zh:' + D9_P3_ZH: gp('zh', D9_P3_ZH), 'en:' + D9_MOM_EN: gp('en', D9_MOM_EN),
+                 'en:' + D7_EN: gp('en', D7_EN)}.items():
+        if am.get(k) != v: am[k] = v
+    body = json.dumps({k: v for k, v in SD.items() if k != 'aumap'}, ensure_ascii=False)
+    for old in ('en:' + OLD9, 'zh:还有五分钟，Bông！十二点，我们吃蛋糕。', 'en:' + OLD7):        # bỏ khoá cũ nếu không còn chỗ nào dùng chữ này
+        if old in am and json.dumps(old[3:], ensure_ascii=False)[1:-1] not in body: am.pop(old); stat['ngay9'] += 1
 open(P, 'w', encoding='utf8').write(head + json.dumps(SD, ensure_ascii=False, separators=(',', ':')) + tail)
 print('đã áp:', stat)
