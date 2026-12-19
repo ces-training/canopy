@@ -106,6 +106,11 @@ def tzg_steps(ch, size=9.5):
     """Một dòng hiện từng nét của chữ: ô k có k nét đầu, nét thứ k tô đỏ."""
     return ''.join(tzg(ch, 'step', size, k) for k in range(1, n_strokes(ch) + 1))
 
+def stroke_guide(chars, size=7.2):
+    """Dải hướng dẫn nét cho các chữ cần viết: mỗi chữ một nhóm ô, ô thứ k có k nét đầu (nét mới đỏ)."""
+    grp = ''.join(f'<div class="sg">{tzg_steps(c, size)}</div>' for c in chars)
+    return f'<div class="sguide"><span>How to write</span>{grp}</div>'
+
 def tzg_row(ch, n_trace=2, n_blank=3, size=17):
     return tzg(ch, 'model', size) + ''.join(tzg(ch, 'trace', size) for _ in range(n_trace)) + ''.join(tzg(ch, 'blank', size) for _ in range(n_blank))
 

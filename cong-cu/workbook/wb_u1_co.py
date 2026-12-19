@@ -46,7 +46,7 @@ def p_guide():
         '<h3>Trang Trung (1 trang mỗi buổi, không đổi)</h3><ul>'
         '<li>描红 trong ô 田字格: mỗi chữ có một dòng hiện từng nét (ô thứ k có k nét đầu, nét mới viết tô đỏ, các nét trước màu đen), rồi ô mẫu cả chữ, 2 ô xám để tô theo, 3 ô trống, 连一连, 看图选一选, 写数字, 说一说; buổi 5 có 听一听 ✓ ✗ (YCT2 Nghe P1); buổi 6 có 看图 听 说 (YCT 口试 P1).</li>'
         '<li>Cuối unit: <b>Check-up 1</b> (8 mục, đôi bạn chấm chéo 0–2, tổng /16, sao) và trang đáp án cho bạn chấm.</li>'
-        '<li>Chữ Hán tập viết ở Unit 1: 星 期 天 月 年 日 点 钟 几 今 在. Thứ tự nét lấy từ dữ liệu hanzi-writer-data (giấy phép Arphic Public License, chép kèm trong cong-cu/workbook/hanzi/).</li></ul>'
+        '<li>Chữ Hán tập viết ở Unit 1: 星 期 天 月 年 日 点 钟 几 今 在; số viết ở bài 写一写 (buổi 3–5) và Check-up: 一 二 三 四 五 六 七 十. Mọi chỗ viết chữ Hán đều dùng cùng một kiểu hiện nét: dòng từng nét (ô thứ k có k nét đầu, nét mới tô đỏ) ở bài 描一描，写一写, dải "How to write" ở bài 写一写 buổi 3–5 (cho đúng các số trong đề, không lộ đáp án từng câu), và dòng từng nét cạnh đáp án 三 七 六 ở trang đáp án đôi bạn để bạn chấm (đề Check-up không có dải này để không lộ đáp án). Thứ tự nét lấy từ dữ liệu hanzi-writer-data (giấy phép Arphic Public License, chép kèm trong cong-cu/workbook/hanzi/).</li></ul>'
         '</div>')
     return page(body, 'Hướng dẫn cô', 'Workbook Canopy · Unit 1 · bản mẫu', 'Cô', foot='Bản của cô – không phát cho con', name=False)
 

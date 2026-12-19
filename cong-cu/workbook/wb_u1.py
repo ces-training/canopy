@@ -90,8 +90,8 @@ def zh_trace(chars):
     rows = ''
     for ch, py, mean in chars:
         rows += (f'<div class="tz"><div class="cl"><div class="big">{ch}</div><div class="py">{py}</div></div>'
-                 f'<div class="tzc"><div class="steps">{tzg_steps(ch, 8)}</div>'
-                 f'<div style="display:flex;gap:1.3mm">{tzg_row(ch, 2, 3, 13)}</div></div></div>')
+                 f'<div class="tzc"><div class="steps">{tzg_steps(ch, 7.6)}</div>'
+                 f'<div style="display:flex;gap:1.3mm">{tzg_row(ch, 2, 3, 12.5)}</div></div></div>')
     return rows
 
 def zh_match(left, right, picw=11):
@@ -104,7 +104,7 @@ def zh_match(left, right, picw=11):
                   f'<div class="c r"><span class="dot"></span><div><div class="zhx" style="font:500 13pt Noto Sans CJK SC">{zh}</div><div class="py">{py}</div></div></div>')
     return f'<div class="match">{cells}</div>'
 
-def zh_circle(items, picw=10):
+def zh_circle(items, picw=9):
     """items=[(pic,(zhA,pyA),(zhB,pyB))]: khoanh câu đúng với tranh."""
     cells = ''
     for i, (pic, a, b) in enumerate(items, 1):
@@ -127,15 +127,15 @@ def zh_tick(items, picw=12, example=None):
         cells += (f'<div class="item">{img(pic, picw)}<div style="flex:1">{lab}<span class="zhx" style="font:500 11.5pt Noto Sans CJK SC">{zh}</span><div class="py">{py}</div></div>{box}</div>')
     return f'<div class="g2">{cells}</div>'
 
-def zh_write(items, picw=10):
-    """items=[(pic, trước, sau, pyCâu)] – ô trống ở giữa để viết số."""
+def zh_write(items, picw=9, guide=''):
+    """items=[(pic, trước, sau, pyCâu)] – ô trống ở giữa để viết số. guide: các chữ cần viết -> dải từng nét."""
     cells = ''
     for i, (pic, pre, post, py) in enumerate(items, 1):
         cells += (f'<div class="it-c" style="align-items:flex-start"><div style="display:flex;gap:2mm;align-items:center">'
                   f'<b style="font:800 10pt Baloo 2;color:#B8141C">{i}</b>{img(pic, picw)}</div>'
                   f'<div class="zhx" style="font:500 12pt Noto Sans CJK SC;white-space:nowrap">{pre}<span style="display:inline-block;width:9mm;height:9mm;border:.35mm solid #c0392b;vertical-align:middle;margin:0 .6mm;background:#fff"></span>{post}</div>'
                   f'<div class="py">{py}</div></div>')
-    return f'<div style="display:grid;grid-template-columns:repeat({len(items)},1fr);gap:3mm">{cells}</div>'
+    return (stroke_guide(guide) if guide else '') + f'<div style="display:grid;grid-template-columns:repeat({len(items)},1fr);gap:3mm">{cells}</div>'
 
 def zh_speak(pairs):
     """pairs=[(zh, py)] khung bong bóng nói."""
@@ -148,7 +148,7 @@ def b3_zh():
     e1 = ex(1, '描一描，写一写。', zh_trace([('星', 'xīng', ''), ('期', 'qī', ''), ('天', 'tiān', '')]),
             sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('xiaomei', 40))
     e2 = ex(2, '连一连。', zh_match([DAYPIC['Monday'], DAYPIC['Wednesday'], DAYPIC['Friday'], DAYPIC['Saturday']],
-                                [('星期五', 'xīngqīwǔ'), ('星期一', 'xīngqīyī'), ('星期六', 'xīngqīliù'), ('星期三', 'xīngqīsān')], 11),
+                                [('星期五', 'xīngqīwǔ'), ('星期一', 'xīngqīyī'), ('星期六', 'xīngqīliù'), ('星期三', 'xīngqīsān')], 9),
             sub='Lián yi lián. · Match.')
     e3 = ex(3, '看图，选一选。', zh_circle([
         (DAYPIC['Tuesday'], ('今天星期二。', 'Jīntiān xīngqī\'èr.'), ('今天星期三。', 'Jīntiān xīngqīsān.')),
@@ -159,7 +159,7 @@ def b3_zh():
         (DAYPIC['Tuesday'], '今天星期', '。', 'Jīntiān xīngqī…'),
         (DAYPIC['Thursday'], '今天星期', '。', 'Jīntiān xīngqī…'),
         (DAYPIC['Friday'], '今天星期', '。', 'Jīntiān xīngqī…'),
-        (DAYPIC['Saturday'], '今天星期', '。', 'Jīntiān xīngqī…')]),
+        (DAYPIC['Saturday'], '今天星期', '。', 'Jīntiān xīngqī…')], guide='二三四五六'),
         sub='Xiě yi xiě. · Write 二 三 四 五 六 in the box.')
     e5 = ex(5, '说一说。', zh_speak([('今天星期几？', 'Jīntiān xīngqī jǐ?'), ('今天星期＿＿。', 'Jīntiān xīngqī …')]),
             sub='Shuō yi shuō. · Ask and answer with your partner.', flex=True)
@@ -171,7 +171,7 @@ def b4_zh():
     e1 = ex(1, '描一描，写一写。', zh_trace([('月', 'yuè', ''), ('年', 'nián', ''), ('日', 'rì', '')]),
             sub='Miáo yi miáo, xiě yi xiě. · Trace and write.', deco=sticker('anna', 40))
     e2 = ex(2, '连一连。', zh_match([TU('january'), TU('june'), TU('october')],
-                                [('十月', 'shíyuè'), ('一月', 'yīyuè'), ('六月', 'liùyuè')], 11),
+                                [('十月', 'shíyuè'), ('一月', 'yīyuè'), ('六月', 'liùyuè')], 9),
             sub='Lián yi lián. · Match.')
     e3 = ex(3, '看图，选一选。', zh_circle([
         (TU('december'), ('现在是十二月。', 'Xiànzài shì shí\'èr yuè.'), ('现在是一月。', 'Xiànzài shì yī yuè.')),
@@ -182,7 +182,7 @@ def b4_zh():
         (TU('january'), '现在是', '月。', 'Xiànzài shì … yuè.'),
         (TU('march'), '现在是', '月。', 'Xiànzài shì … yuè.'),
         (TU('june'), '现在是', '月。', 'Xiànzài shì … yuè.'),
-        (TU('october'), '现在是', '月。', 'Xiànzài shì … yuè.')]),
+        (TU('october'), '现在是', '月。', 'Xiànzài shì … yuè.')], guide='一三六十'),
         sub='Xiě yi xiě. · Write 一 三 六 十 in the box.')
     e5 = ex(5, '说一说。', zh_speak([('现在是几月？', 'Xiànzài shì jǐ yuè?'), ('我的生日是＿＿月。', 'Wǒ de shēngrì shì … yuè.')]),
             sub='Shuō yi shuō. · Ask and answer with your partner.', flex=True)
@@ -203,7 +203,7 @@ def b5_zh():
             qr_html=qr('u1-b5-yct', 'Listen', '听一听', 'YCT 2'))
     e4 = ex(4, '写一写。', zh_write([(TU('seven_o_clock'), '现在', '点。', 'Xiànzài … diǎn.'),
                                       (TU('twelve_o_clock'), '现在', '点。', 'Xiànzài … diǎn.'),
-                                      (TU('one_o_clock'), '现在', '点。', 'Xiànzài … diǎn.')], 10),
+                                      (TU('one_o_clock'), '现在', '点。', 'Xiànzài … diǎn.')], 10, guide='七十二一'),
             sub='Xiě yi xiě. · Write 七 十二 一 in the box.')
     e5 = ex(5, '说一说。', zh_speak([('现在几点？', 'Xiànzài jǐ diǎn?'), ('现在＿＿点。', 'Xiànzài … diǎn.')]),
             sub='Shuō yi shuō. · Ask and answer with your partner.', flex=True)
@@ -299,12 +299,14 @@ def check_up():
     return page(body, 'Check-up 1 · Unit 1', 'Time & Date 1 · 时间和日期（一）', '✓', qr_html=qr('u1-check', 'Listen', '听一听', 'Check-up'), foot='Check-up')
 
 def check_key():
+    def stp(c):
+        return f'<div style="display:flex;gap:.7mm;margin-top:1.2mm;align-items:center">{tzg_steps(c, 8)}<span style="font:600 7pt Andika;color:#8a7a66;margin-left:2mm">check the strokes: the red stroke is the new one</span></div>'
     body = ('<div class="vi"><h2>Partner key · Check-up 1 · Unit 1</h2>'
             '<table><tr><th>#</th><th>Answer</th></tr>'
             '<tr><td>1</td><td class="key">Saturday</td></tr><tr><td>2</td><td class="key">October</td></tr>'
             '<tr><td>3</td><td class="key">two (It\'s two o\'clock.)</td></tr><tr><td>4</td><td class="key">Friday</td></tr>'
-            '<tr><td>5</td><td class="key">三 (今天星期三。)</td></tr><tr><td>6</td><td class="key">七 (现在七点。)</td></tr>'
-            '<tr><td>7</td><td class="key">六 (现在是六月。)</td></tr><tr><td>8</td><td class="key">现在是十月。 Xiànzài shì shíyuè.</td></tr></table>'
+            f'<tr><td>5</td><td class="key">三 (今天星期三。){stp("三")}</td></tr><tr><td>6</td><td class="key">七 (现在七点。){stp("七")}</td></tr>'
+            f'<tr><td>7</td><td class="key">六 (现在是六月。){stp("六")}</td></tr><tr><td>8</td><td class="key">现在是十月。 Xiànzài shì shíyuè.</td></tr></table>'
             '<h3>Score each answer</h3><table><tr><td><b>2</b></td><td>All correct (spelling too)</td></tr>'
             '<tr><td><b>1</b></td><td>Nearly correct – one small mistake</td></tr><tr><td><b>0</b></td><td>Not yet – try again next time</td></tr></table>'
             '<h3>Stars</h3><table><tr><td>14–16</td><td>★★★</td></tr><tr><td>10–13</td><td>★★</td></tr><tr><td>0–9</td><td>★ (practise and try again)</td></tr></table></div>')
