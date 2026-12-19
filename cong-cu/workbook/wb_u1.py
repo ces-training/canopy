@@ -87,7 +87,7 @@ def speech(text, zh=False, small=''):
 # ---------- phiếu tiếng Trung ----------
 def zh_trace(chars):
     """chars: [(字, pinyin, nghĩa-Anh)]"""
-    rows = ''
+    rows = stroke_legend()
     for ch, py, mean in chars:
         rows += (f'<div class="tz"><div class="cl"><div class="big">{ch}</div><div class="py">{py}</div></div>'
                  f'<div style="display:flex;gap:1.3mm">{tzg_row(ch, 2, 3, 15.5)}</div></div>')

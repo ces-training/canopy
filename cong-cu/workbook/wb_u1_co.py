@@ -44,7 +44,7 @@ def p_guide():
         '<li><b>Look and write</b> (buổi 3, 4, 5): tô chữ mờ, rồi tự viết lại cho từ đã học. Buổi 5 có <b>Listen and write a number (Nghe P2)</b>.</li>'
         '<li>Mỗi bài có 1 câu mẫu (nhãn <i>example</i>). Hình dạng và lời dặn giống đề thi để con quen đề.</li></ul>'
         '<h3>Trang Trung (1 trang mỗi buổi, không đổi)</h3><ul>'
-        '<li>描红 trong ô 田字格 có số thứ tự nét, 连一连, 看图选一选, 写数字, 说一说; buổi 5 có 听一听 ✓ ✗ (YCT2 Nghe P1); buổi 6 có 看图 听 说 (YCT 口试 P1).</li>'
+        '<li>描红 trong ô 田字格: ô mẫu tô mỗi nét một màu theo thứ tự viết (đỏ = nét đầu, tím = nét cuối, có thanh chú giải màu), 连一连, 看图选一选, 写数字, 说一说; buổi 5 có 听一听 ✓ ✗ (YCT2 Nghe P1); buổi 6 có 看图 听 说 (YCT 口试 P1).</li>'
         '<li>Cuối unit: <b>Check-up 1</b> (8 mục, đôi bạn chấm chéo 0–2, tổng /16, sao) và trang đáp án cho bạn chấm.</li>'
         '<li>Chữ Hán tập viết ở Unit 1: 星 期 天 月 年 日 点 钟 几 今 在. Thứ tự nét lấy từ dữ liệu hanzi-writer-data (giấy phép Arphic Public License, chép kèm trong cong-cu/workbook/hanzi/).</li></ul>'
         '</div>')

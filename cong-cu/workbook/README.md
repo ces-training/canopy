@@ -31,3 +31,6 @@ Dựng workbook in A4 cho con từ dữ liệu web Canopy, không gọi API tr�
 ## Tranh cảnh truyện (vẽ AI)
 - Tranh vẽ bằng lưới 3×3 (Gemini `gemini-3.1-flash-image`, 2K, gửi lô): `ve/grids.py` (câu lệnh lưới A, B, C và lưới vẽ lại R), `ve/ve.py` (gửi, lấy, cắt ô), `ve/prep.py` (ô → webp), `ve/fix_r.py` (vẽ kim đồng hồ 7:00 và xoá chữ bằng phần mềm), `ve/spend.json` (sổ chi).
 - Khoá Gemini chỉ đọc từ biến môi trường `GEMINI_API_KEY`, không bao giờ ghi vào tệp. `ve.py` nạp công cụ gọi API từ kho Seedling (`canopy-dot1/tools`).
+
+## Ô mẫu chữ Hán (田字格)
+- Ô mẫu đầu mỗi hàng tô **mỗi nét một màu theo thứ tự viết** (đỏ = nét đầu → tím/hồng = nét cuối, 12 màu `STROKE_COL` trong `wb_lib.py`; chữ ít nét lấy cách quãng). Không đánh số nét (số nhỏ đè lên chữ, khó nhìn). Có thanh chú giải "1st stroke → last stroke" phía trên mỗi bài tô (`stroke_legend()`). Thứ tự nét lấy từ `hanzi/*.json` (hanzi-writer-data).
