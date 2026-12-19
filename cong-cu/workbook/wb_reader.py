@@ -15,6 +15,13 @@ TOTAL = len(R)
 
 # ---- tên truyện: bản Trung của ngày 11 để trống trong dữ liệu web nên bổ sung; ngày 12 viết dấu ngoặc đủ rộng
 TITLE_ZH = {11: '今天星期几？', 12: '今天星期几？（二）'}
+# pinyin của tên truyện (đối chiếu CC-CEDICT + pypinyin 19/12): 早上 zao3 shang5, 日子 ri4 zi5, 滴答 di1 da1, 星期 xing1 qi1
+TITLE_PY = {5: 'Xīngqīyī de zǎoshang', 6: 'Zhōumò', 7: "Shí'èr gè yuè", 8: 'Kàn rìlì', 9: 'Dīdā dīdā', 10: 'Shàngxué de rìzi',
+            11: 'Jīntiān xīngqī jǐ?', 12: 'Jīntiān xīngqī jǐ? (èr)'}
+def zhp(zh, py):
+    """Chữ Trung kèm pinyin cùng một dòng (dùng ở tiêu đề trang)."""
+    return f'{E(zh)}<i>{E(py)}</i>'
+
 # ---- chia trang: (số thứ tự truyện, [các đoạn cảnh]) – không cắt hay gộp truyện nào
 SPLIT = {5: [(0, 3)], 6: [(0, 4)], 7: [(0, 3), (3, 5)], 8: [(0, 4)], 9: [(0, 4)], 10: [(0, 3)], 11: [(0, 3), (3, 6)], 12: [(0, 4), (4, 8)]}
 # ---- giọng Trung của ngày 10 gộp 2 câu trong một file: cắt ở quãng nghỉ giữa "玩。" và "星期天" (4,9 giây)
@@ -45,9 +52,9 @@ def zh_audio(day, i, p):
     return [p['a_zh']]
 
 # ---------- trang ----------
-def rhd(sn, title, title_zh, code, part, nparts):
+def rhd(sn, title, title_zh, code, part, nparts, title_py=''):
     pg = f' · page {part + 1}/{nparts}' if nparts > 1 else ''
-    return (f'<div class="rhd"><span class="sn">{sn}</span><div class="tt"><b>{E(title)}</b><span>{E(title_zh)}</span>'
+    return (f'<div class="rhd"><span class="sn">{sn}</span><div class="tt"><b>{E(title)}</b><span>{zhp(title_zh, title_py)}</span>'
             f'<small>Story {sn} of {TOTAL}{pg}</small></div>{qr(code, "Listen", "听一听")}</div>')
 
 def rft(left, no):
@@ -72,11 +79,11 @@ def story_pages(start_no):
             rows = ''.join(srow(i + 1, s['panels'][i], b - a) for i in range(a, b))
             extra = ''
             if day == 7 and pi == 1:        # trang chỉ có 2 cảnh: thêm ô luyện hỏi đáp về tháng
-                extra = ('<div class="rbox"><h4>Your turn!  说一说。</h4>'
+                extra = ('<div class="rbox"><h4>Your turn!  说一说。 <span style="font:400 7.4pt Andika;color:var(--mut)">Shuō yi shuō.</span></h4>'
                          '<div class="l">What month is it now?</div><div class="lz">现在是几月？</div>'
                          '<div class="py" style="font-size:7.6pt">Xiànzài shì jǐ yuè?</div>'
                          '<div style="display:flex;align-items:flex-end;gap:2mm;margin-top:2.2mm"><div class="l" style="margin:0 0 1mm">It\'s</div><div style="flex:1">' + wrow('', 'blank', w=108, h=11) + '</div></div></div>')
-            body = rhd(k, s['title'], tz, code_of(day, pi, len(parts)), pi, len(parts)) + f'<div class="rows">{rows}</div>' + extra + rft(f'Canopy Reader · Unit 1 · Story {k}', no)
+            body = rhd(k, s['title'], tz, code_of(day, pi, len(parts)), pi, len(parts), TITLE_PY[day]) + f'<div class="rows">{rows}</div>' + extra + rft(f'Canopy Reader · Unit 1 · Story {k}', no)
             pages.append(f'<div class="rp">{body}</div>'); no += 1
     return pages
 
@@ -87,9 +94,10 @@ def cover():
             '<div style="font:800 11pt Baloo 2;color:#B8141C;letter-spacing:1.6pt">ANH – TRUNG – KIDS</div>'
             '<div style="font:800 40pt Baloo 2;color:#E3262E;line-height:1">Canopy</div>'
             '<div style="font:800 21pt Baloo 2;color:#3A2A1A;margin-top:-3mm">Reader</div>'
-            f'<img class="pic" style="width:132mm;height:62mm;object-fit:cover;border-radius:4mm;border:1mm solid #FFC72C" src="{ROOT_REL}/{pic_path("tai-nguyen/trang/the_gioi_canopy.webp")}">'
+            f'<img class="pic" style="width:132mm;height:57mm;object-fit:cover;border-radius:4mm;border:1mm solid #FFC72C" src="{ROOT_REL}/{pic_path("tai-nguyen/trang/the_gioi_canopy.webp")}">'
             '<div style="font:700 15pt Baloo 2;background:#FFC72C;border-radius:3mm;padding:1.4mm 6mm">Unit 1 · Time &amp; Date 1</div>'
             '<div style="font:500 12.5pt \'Noto Sans CJK SC\'">时间和日期（一） · 八个故事</div>'
+            '<div class="py" style="font-size:8.4pt;margin-top:-2mm">Shíjiān hé rìqī (yī) · bā gè gùshi</div>'
             '<div style="display:flex;gap:4mm;align-items:flex-end;justify-content:center;width:132mm">' + side('bong', 52) +
             '<div class="cqr">' + qr('u1-r-all', 'Listen to all the stories', '听所有的故事') + '</div>' + side('leo', 51) + '</div>'
             '<div style="font:400 11pt Andika;display:flex;gap:3mm;align-items:flex-end;width:104mm;margin-top:auto;margin-bottom:2mm">My name: <i style="flex:1;border-bottom:.35mm solid #666;height:6mm"></i></div>'
@@ -106,28 +114,28 @@ def howto(no):
     cast = ('<div class="rbox" style="background:#fff;border-style:solid;border-color:var(--line);display:flex;gap:6mm;align-items:flex-end;justify-content:center;padding-top:3mm">'
             + ''.join(f'<div style="text-align:center"><img src="{ROOT_REL}/{KIDS[k]}" style="height:44mm;width:auto"><div style="font:700 12pt Baloo 2">{n}</div></div>' for k, n in [('bong', 'Bông'), ('leo', 'Leo')]) +
             '</div>')
-    body = (f'<div class="rhd"><span class="sn">★</span><div class="tt"><b>How to read</b><span>怎么读</span><small>Canopy Reader · Unit 1</small></div></div>'
+    body = (f'<div class="rhd"><span class="sn">★</span><div class="tt"><b>How to read</b><span>{zhp('怎么读', 'Zěnme dú')}</span><small>Canopy Reader · Unit 1</small></div></div>'
             f'<div class="rows" style="gap:2.4mm">{st}</div>{ding}{cast}' + rft('Canopy Reader · Unit 1', no))
     return f'<div class="rp">{body}</div>'
 
 def retell(no):
     tiles = ''.join(f'<div class="tile"><img src="{ROOT_REL}/{pic_path(s["panels"][0]["img"])}"><div><b>{k}. {E(s["title"])}</b>'
-                    f'<span>{E(s["title_zh"] or TITLE_ZH[s["day"]])}</span></div></div>' for k, s in enumerate(R, 1))
+                    f'<span>{E(s["title_zh"] or TITLE_ZH[s["day"]])}<i>{E(TITLE_PY[s["day"]])}</i></span></div></div>' for k, s in enumerate(R, 1))
     bar = ('<div class="rbox" style="display:flex;align-items:center;gap:3mm;padding:2mm 3.4mm"><div><div class="l" style="margin:0">Choose a story. Tell it to a friend.</div>'
            '<div class="lz" style="margin:0">选一个故事，讲给朋友听。</div><div class="py" style="font-size:7.4pt">Xuǎn yí gè gùshi, jiǎng gěi péngyou tīng.</div></div></div>')
-    body = (f'<div class="rhd"><span class="sn">★</span><div class="tt"><b>My stories</b><span>我的故事</span><small>Canopy Reader · Unit 1</small></div></div>'
+    body = (f'<div class="rhd"><span class="sn">★</span><div class="tt"><b>My stories</b><span>{zhp('我的故事', 'Wǒ de gùshi')}</span><small>Canopy Reader · Unit 1</small></div></div>'
             f'{bar}<div class="rgrid">{tiles}</div>' + rft('Canopy Reader · Unit 1', no))
     return f'<div class="rp">{body}</div>'
 
 def readlog(no):
     hdr = ('<tr><th></th><th></th><th>Listen<small>听 tīng</small></th><th>Read<small>读 dú</small></th><th>Tell it<small>讲故事 jiǎng gùshi</small></th></tr>')
-    rows = ''.join(f'<tr><td><b style="font:800 12pt Baloo 2;color:#E3262E">{k}</b></td><td><div class="tn">{E(s["title"])}</div><div class="tz">{E(s["title_zh"] or TITLE_ZH[s["day"]])}</div></td>'
+    rows = ''.join(f'<tr><td><b style="font:800 12pt Baloo 2;color:#E3262E">{k}</b></td><td><div class="tn">{E(s["title"])}</div><div class="tz">{E(s["title_zh"] or TITLE_ZH[s["day"]])}</div><div class="tp">{E(TITLE_PY[s["day"]])}</div></td>'
                    + ''.join(f'<td style="width:15mm">{EMPTY}</td>'.replace('class="tkb"', 'class="tkb"') for _ in range(3)) + '</tr>' for k, s in enumerate(R, 1))
     stars = ('<div class="rbox" style="display:flex;align-items:center;gap:3mm"><div><div class="l" style="margin:0">Colour a star for each story you can tell.</div>'
              '<div class="lz" style="margin:0">会讲的故事，涂一颗星。</div><div class="py" style="font-size:7.4pt">Huì jiǎng de gùshi, tú yì kē xīng.</div></div>'
              '<div style="margin-left:auto;display:flex;gap:1mm;flex-wrap:nowrap;width:60mm;justify-content:flex-end">'
              + ''.join('<svg viewBox="0 0 24 24" style="width:6mm;height:6mm"><path d="M12 2l3 7 7.5.6-5.7 4.9 1.8 7.4L12 17.9 5.4 21.9l1.8-7.4L1.5 9.6 9 9z" fill="#fff" stroke="#c9a227" stroke-width="1.2"/></svg>' for _ in range(8)) + '</div></div>')
-    body = (f'<div class="rhd"><span class="sn">✓</span><div class="tt"><b>My reading log</b><span>我的阅读记录</span><small>Canopy Reader · Unit 1</small></div></div>'
+    body = (f'<div class="rhd"><span class="sn">✓</span><div class="tt"><b>My reading log</b><span>{zhp('我的阅读记录', 'Wǒ de yuèdú jìlù')}</span><small>Canopy Reader · Unit 1</small></div></div>'
             f'<table class="log">{hdr}{rows}</table>{stars}' + rft('Canopy Reader · Unit 1', no))
     return f'<div class="rp">{body}</div>'
 

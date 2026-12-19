@@ -102,11 +102,12 @@ def tzg_row(ch, n_trace=2, n_blank=3, size=17):
     return tzg(ch, 'model', size) + ''.join(tzg(ch, 'trace', size) for _ in range(n_trace)) + ''.join(tzg(ch, 'blank', size) for _ in range(n_blank))
 
 # ---------- QR ----------
+QR_PY = {'听一听': 'tīng yi tīng', '听所有的故事': 'tīng suǒyǒu de gùshi'}
 def qr(code, label_top='Listen', label_zh='听一听', small=None):
     url = NGHE_URL + code
     q = segno.make(url, error='m', micro=False)
     svg = q.svg_inline(scale=1, border=1, dark='#222222', light='#ffffff', omitsize=True)
-    return (f'<div class="qr">{svg}<span>{E(label_top)}<small>{E(label_zh)}{" · " + E(small) if small else ""}</small></span></div>')
+    return (f'<div class="qr">{svg}<span>{E(label_top)}<small>{E(label_zh)}{(" " + E(QR_PY[label_zh])) if label_zh in QR_PY else ""}{" · " + E(small) if small else ""}</small></span></div>')
 
 def qr_url(code):
     return NGHE_URL + code

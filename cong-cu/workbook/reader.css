@@ -44,3 +44,8 @@
 .rgrid .tile img{display:block;flex:none;width:31mm;height:31mm;object-fit:cover;border-radius:2mm;border:.5mm solid var(--yel)}
 .rgrid .tile b{display:block;font:700 9.4pt Andika;line-height:1.15}
 .rgrid .tile span{display:block;font:500 8.6pt 'Noto Sans CJK SC';margin-top:.6mm}
+
+/* pinyin cùng dòng với chữ Trung ở tiêu đề; dòng riêng ở thẻ và nhật ký đọc */
+.rhd .tt span i{font:400 7.4pt 'Andika';font-style:normal;color:var(--mut);margin-left:1.6mm}
+.rgrid .tile span i{display:block;font:400 7pt 'Andika';font-style:normal;color:var(--mut);margin-top:.3mm}
+.log .tp{font:400 6.8pt 'Andika';color:var(--mut);line-height:1.1}
