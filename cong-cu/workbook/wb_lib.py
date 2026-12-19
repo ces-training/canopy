@@ -138,5 +138,7 @@ def page(body, title, sub, no, tag='Canopy · Unit 1', zh=False, qr_html='', foo
             f'<div class="ft"><span>Canopy Workbook · Unit 1 · Time &amp; Date 1</span><span>{E(foot)}</span></div></div>')
 
 def doc(pages_html, title='Canopy Workbook', css='../wb.css'):
+    # "Baloo 2" có chữ số nên viết không ngoặc trong font:… là sai cú pháp, trình duyệt bỏ cả dòng; thêm nháy cho mọi chỗ còn thiếu
+    pages_html = re.sub(r"(?<!['\"])Baloo 2(?!['\"])", "'Baloo 2'", pages_html)
     return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{E(title)}</title>'
             f'<link rel="stylesheet" href="{css}"></head><body>{pages_html}</body></html>')

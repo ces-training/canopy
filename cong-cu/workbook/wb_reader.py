@@ -1,0 +1,195 @@
+"""Reader A5 Canopy Unit 1: 8 truyện web (ngày 5–12) in NGUYÊN VẸN, đủ cảnh, đúng thứ tự, mỗi trang có mã QR nghe.
+Chạy (trong thư mục này):
+    node dump_reader.js story/reader_u1.json      # lấy truyện từ canopy-data.js
+    python3 wb_reader.py                          # → out/wb_reader_u1.html
+    python3 wb_reader.py tracks                   # → nghe/t/u1-r*.mp3 (ghép từ giọng đã có, không tốn khoá)
+    python3 wb_render.py out/wb_reader_u1.html out/Canopy_Reader_U1.pdf A5 .rp
+Trang cho con không có chữ Việt. Không gọi mạng, không dùng khoá."""
+import json, os, re, subprocess, sys
+from wb_lib import *
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
+R = json.load(open(os.path.join(HERE, 'story', 'reader_u1.json'), encoding='utf-8'))
+TOTAL = len(R)
+
+# ---- tên truyện: bản Trung của ngày 11 để trống trong dữ liệu web nên bổ sung; ngày 12 viết dấu ngoặc đủ rộng
+TITLE_ZH = {11: '今天星期几？', 12: '今天星期几？（二）'}
+# ---- chia trang: (số thứ tự truyện, [các đoạn cảnh]) – không cắt hay gộp truyện nào
+SPLIT = {5: [(0, 3)], 6: [(0, 4)], 7: [(0, 3), (3, 5)], 8: [(0, 4)], 9: [(0, 4)], 10: [(0, 3)], 11: [(0, 3), (3, 6)], 12: [(0, 4), (4, 8)]}
+# ---- giọng Trung của ngày 10 gộp 2 câu trong một file: cắt ở quãng nghỉ giữa "玩。" và "星期天" (4,9 giây)
+D10 = os.path.join(HERE, 'out', 'd10')
+D10_SRC0 = 'tai-nguyen/cp/giong/zh_58f14994e9.mp3'   # 星期一到星期五，Bông去学校。星期六，星期天，Bông不去学校。  → cắt ở 3,25 s
+D10_SRC1 = 'tai-nguyen/cp/giong/zh_5be6001395.mp3'   # 周末，Bông和Leo在游泳池边玩。星期天，他们去看猴子。太好了！ → cắt ở 4,9 s
+def cut_d10():
+    os.makedirs(D10, exist_ok=True)
+    for src, t, n1, n2 in ((D10_SRC0, 3.25, 'z0A', 'z0B'), (D10_SRC1, 4.9, 'z1A', 'z1B')):
+        f = os.path.join(REPO, src)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f, '-t', str(t), '-c:a', 'libmp3lame', '-b:a', '48k', os.path.join(D10, n1 + '.mp3')], check=True)
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f, '-ss', str(t), '-c:a', 'libmp3lame', '-b:a', '48k', os.path.join(D10, n2 + '.mp3')], check=True)
+
+def tidy_py(t):
+    """Chấm câu trong dòng pinyin: bỏ khoảng trắng trước dấu, đổi dấu CJK sang dấu Latin."""
+    t = re.sub(r'\s+([！。，？、；：])', r'\1', t)
+    for a, b in {'！': '!', '。': '.', '，': ',', '？': '?', '、': ',', '；': ';', '：': ':', '（': '(', '）': ')'}.items():
+        t = t.replace(a, b)
+    return t.strip()
+
+def code_of(day, part, nparts):
+    return f'u1-r{day - 4}' + ('ab'[part] if nparts > 1 else '')
+
+def zh_audio(day, i, p):
+    """Danh sách file giọng Trung của cảnh i (ngày 10: ba cảnh dùng các đoạn đã cắt theo câu, khớp với lời trên trang)."""
+    if day == 10:
+        return [[os.path.join(D10, 'z0A.mp3')], [os.path.join(D10, 'z0B.mp3'), os.path.join(D10, 'z1A.mp3')], [os.path.join(D10, 'z1B.mp3')]][i]
+    return [p['a_zh']]
+
+# ---------- trang ----------
+def rhd(sn, title, title_zh, code, part, nparts):
+    pg = f' · page {part + 1}/{nparts}' if nparts > 1 else ''
+    return (f'<div class="rhd"><span class="sn">{sn}</span><div class="tt"><b>{E(title)}</b><span>{E(title_zh)}</span>'
+            f'<small>Story {sn} of {TOTAL}{pg}</small></div>{qr(code, "Listen", "听一听")}</div>')
+
+def rft(left, no):
+    return f'<div class="rft"><span>{E(left)}</span><span>{no}</span></div>'
+
+def srow(i, p, n):
+    big = n <= 3
+    pic = 52 if big else 37.5
+    en_sz, zh_sz, py_sz = (12.4, 12, 8.4) if big else (10.9, 10.4, 7.6)
+    return (f'<div class="srow"><span class="sc">{i}</span>'
+            f'<img class="pi" style="width:{pic}mm;height:{pic}mm" src="{ROOT_REL}/{pic_path(p["img"])}">'
+            f'<div class="tx" style="--pyz:{py_sz}pt"><div class="en" style="font-size:{en_sz}pt">{E(p["en"])}</div>'
+            f'<div class="zh" style="font-size:{zh_sz}pt">{E(p["zh"])}</div><div class="py">{E(tidy_py(p["py"]))}</div></div></div>')
+
+def story_pages(start_no):
+    pages = []; no = start_no
+    for k, s in enumerate(R, 1):
+        day = s['day']; parts = SPLIT[day]
+        tz = s['title_zh'] or TITLE_ZH[day]
+        if day == 12: tz = TITLE_ZH[12]
+        for pi, (a, b) in enumerate(parts):
+            rows = ''.join(srow(i + 1, s['panels'][i], b - a) for i in range(a, b))
+            extra = ''
+            if day == 7 and pi == 1:        # trang chỉ có 2 cảnh: thêm ô luyện hỏi đáp về tháng
+                extra = ('<div class="rbox"><h4>Your turn!  说一说。</h4>'
+                         '<div class="l">What month is it now?</div><div class="lz">现在是几月？</div>'
+                         '<div class="py" style="font-size:7.6pt">Xiànzài shì jǐ yuè?</div>'
+                         '<div style="display:flex;align-items:flex-end;gap:2mm;margin-top:2.2mm"><div class="l" style="margin:0 0 1mm">It\'s</div><div style="flex:1">' + wrow('', 'blank', w=108, h=11) + '</div></div></div>')
+            body = rhd(k, s['title'], tz, code_of(day, pi, len(parts)), pi, len(parts)) + f'<div class="rows">{rows}</div>' + extra + rft(f'Canopy Reader · Unit 1 · Story {k}', no)
+            pages.append(f'<div class="rp">{body}</div>'); no += 1
+    return pages
+
+def cover():
+    side = lambda k, h: f'<img src="{ROOT_REL}/{KIDS[k]}" style="height:{h}mm;width:auto;filter:drop-shadow(0 .4mm .6mm rgba(0,0,0,.2))">'
+    return ('<style>.cqr .qr svg{width:30mm;height:30mm}.cqr .qr{flex-direction:column;gap:1.4mm;font:700 10pt "Baloo 2";text-align:center}.cqr .qr span{text-align:center}</style>'
+            '<div class="rp cream" style="align-items:center;text-align:center;gap:3mm;padding-top:11mm">'
+            '<div style="font:800 11pt Baloo 2;color:#B8141C;letter-spacing:1.6pt">ANH – TRUNG – KIDS</div>'
+            '<div style="font:800 40pt Baloo 2;color:#E3262E;line-height:1">Canopy</div>'
+            '<div style="font:800 21pt Baloo 2;color:#3A2A1A;margin-top:-3mm">Reader</div>'
+            f'<img class="pic" style="width:132mm;height:62mm;object-fit:cover;border-radius:4mm;border:1mm solid #FFC72C" src="{ROOT_REL}/{pic_path("tai-nguyen/trang/the_gioi_canopy.webp")}">'
+            '<div style="font:700 15pt Baloo 2;background:#FFC72C;border-radius:3mm;padding:1.4mm 6mm">Unit 1 · Time &amp; Date 1</div>'
+            '<div style="font:500 12.5pt \'Noto Sans CJK SC\'">时间和日期（一） · 八个故事</div>'
+            '<div style="display:flex;gap:4mm;align-items:flex-end;justify-content:center;width:132mm">' + side('bong', 52) +
+            '<div class="cqr">' + qr('u1-r-all', 'Listen to all the stories', '听所有的故事') + '</div>' + side('leo', 51) + '</div>'
+            '<div style="font:400 11pt Andika;display:flex;gap:3mm;align-items:flex-end;width:104mm;margin-top:auto;margin-bottom:2mm">My name: <i style="flex:1;border-bottom:.35mm solid #666;height:6mm"></i></div>'
+            '</div>')
+
+def howto(no):
+    steps = [('1', 'Look at the picture.', '看一看。', 'Kàn yi kàn.'),
+             ('2', 'Scan the code and listen.', '扫一扫，听一听。', 'Sǎo yi sǎo, tīng yi tīng.'),
+             ('3', 'Read the story.', '读一读。', 'Dú yi dú.'),
+             ('4', 'Tell the story to a friend.', '讲故事。', 'Jiǎng gùshi.')]
+    st = ''.join(f'<div class="step"><span class="n">{n}</span><div><div class="e">{E(e)}</div><div class="z">{z}</div><div class="p">{p}</div></div></div>' for n, e, z, p in steps)
+    ding = ('<div class="rbox" style="display:flex;align-items:center;gap:3mm"><span style="font:800 17pt Baloo 2;color:#B8141C">Ding!</span>'
+            '<div><div class="l" style="margin:0">Next picture.</div><div class="lz" style="margin:0">叮！下一幅图。</div><div class="py" style="font-size:7.6pt">Dīng! Xià yì fú tú.</div></div></div>')
+    cast = ('<div class="rbox" style="background:#fff;border-style:solid;border-color:var(--line);display:flex;gap:6mm;align-items:flex-end;justify-content:center;padding-top:3mm">'
+            + ''.join(f'<div style="text-align:center"><img src="{ROOT_REL}/{KIDS[k]}" style="height:44mm;width:auto"><div style="font:700 12pt Baloo 2">{n}</div></div>' for k, n in [('bong', 'Bông'), ('leo', 'Leo')]) +
+            '</div>')
+    body = (f'<div class="rhd"><span class="sn">★</span><div class="tt"><b>How to read</b><span>怎么读</span><small>Canopy Reader · Unit 1</small></div></div>'
+            f'<div class="rows" style="gap:2.4mm">{st}</div>{ding}{cast}' + rft('Canopy Reader · Unit 1', no))
+    return f'<div class="rp">{body}</div>'
+
+def retell(no):
+    tiles = ''.join(f'<div class="tile"><img src="{ROOT_REL}/{pic_path(s["panels"][0]["img"])}"><div><b>{k}. {E(s["title"])}</b>'
+                    f'<span>{E(s["title_zh"] or TITLE_ZH[s["day"]])}</span></div></div>' for k, s in enumerate(R, 1))
+    bar = ('<div class="rbox" style="display:flex;align-items:center;gap:3mm;padding:2mm 3.4mm"><div><div class="l" style="margin:0">Choose a story. Tell it to a friend.</div>'
+           '<div class="lz" style="margin:0">选一个故事，讲给朋友听。</div><div class="py" style="font-size:7.4pt">Xuǎn yí gè gùshi, jiǎng gěi péngyou tīng.</div></div></div>')
+    body = (f'<div class="rhd"><span class="sn">★</span><div class="tt"><b>My stories</b><span>我的故事</span><small>Canopy Reader · Unit 1</small></div></div>'
+            f'{bar}<div class="rgrid">{tiles}</div>' + rft('Canopy Reader · Unit 1', no))
+    return f'<div class="rp">{body}</div>'
+
+def readlog(no):
+    hdr = ('<tr><th></th><th></th><th>Listen<small>听 tīng</small></th><th>Read<small>读 dú</small></th><th>Tell it<small>讲故事 jiǎng gùshi</small></th></tr>')
+    rows = ''.join(f'<tr><td><b style="font:800 12pt Baloo 2;color:#E3262E">{k}</b></td><td><div class="tn">{E(s["title"])}</div><div class="tz">{E(s["title_zh"] or TITLE_ZH[s["day"]])}</div></td>'
+                   + ''.join(f'<td style="width:15mm">{EMPTY}</td>'.replace('class="tkb"', 'class="tkb"') for _ in range(3)) + '</tr>' for k, s in enumerate(R, 1))
+    stars = ('<div class="rbox" style="display:flex;align-items:center;gap:3mm"><div><div class="l" style="margin:0">Colour a star for each story you can tell.</div>'
+             '<div class="lz" style="margin:0">会讲的故事，涂一颗星。</div><div class="py" style="font-size:7.4pt">Huì jiǎng de gùshi, tú yì kē xīng.</div></div>'
+             '<div style="margin-left:auto;display:flex;gap:1mm;flex-wrap:nowrap;width:60mm;justify-content:flex-end">'
+             + ''.join('<svg viewBox="0 0 24 24" style="width:6mm;height:6mm"><path d="M12 2l3 7 7.5.6-5.7 4.9 1.8 7.4L12 17.9 5.4 21.9l1.8-7.4L1.5 9.6 9 9z" fill="#fff" stroke="#c9a227" stroke-width="1.2"/></svg>' for _ in range(8)) + '</div></div>')
+    body = (f'<div class="rhd"><span class="sn">✓</span><div class="tt"><b>My reading log</b><span>我的阅读记录</span><small>Canopy Reader · Unit 1</small></div></div>'
+            f'<table class="log">{hdr}{rows}</table>{stars}' + rft('Canopy Reader · Unit 1', no))
+    return f'<div class="rp">{body}</div>'
+
+def back(no):
+    return ('<div class="rp cream" style="align-items:center;justify-content:center;text-align:center;gap:5mm">'
+            f'<img class="pic" style="width:118mm;height:118mm;object-fit:cover;border-radius:5mm;border:1mm solid #FFC72C" src="{ROOT_REL}/{pic_path("tai-nguyen/canh/u1/w_kids_c.webp")}">'
+            '<div style="font:800 26pt Baloo 2;color:#E3262E">Well done!</div><div style="font:500 16pt \'Noto Sans CJK SC\'">你真棒！</div>'
+            '<div class="py" style="font-size:9pt">Nǐ zhēn bàng!</div>'
+            '<div style="font:400 8pt Andika;color:#999;margin-top:6mm">Canopy Reader · Unit 1 · Time &amp; Date 1 · Anh – Trung – Kids</div></div>')
+
+def pages():
+    sp = story_pages(3)                    # trang 3.. là trang truyện
+    n = 3 + len(sp)
+    return [cover(), howto(2)] + sp + [retell(n), readlog(n + 1), back(n + 2)]
+
+# ---------- track nghe ----------
+def page_ops(S, day, a, b, ding_each=True):
+    from wb_tracks import G
+    ops = []
+    for i in range(a, b):
+        p = S['panels'][i]
+        if ding_each: ops.append(('d', 1))
+        ops += [('c', p['a_en']), G(0.5)]
+        for j, zf in enumerate(zh_audio(day, i, p)):
+            ops += ([G(0.2)] if j else []) + [('c', zf)]
+        ops.append(G(1.3))
+    return ops
+
+def make_tracks():
+    from wb_tracks import build, G
+    cut_d10()
+    allops = []; plain = []
+    for k, s in enumerate(R, 1):
+        day = s['day']; parts = SPLIT[day]
+        for pi, (a, b) in enumerate(parts):
+            code = code_of(day, pi, len(parts))
+            out, dur = build(code, page_ops(s, day, a, b))
+            print(f'{code:10s} {dur:5.1f}s {os.path.getsize(out) / 1024:5.0f} KB')
+            allops += page_ops(s, day, a, b) + [G(0.9)]
+            plain += page_ops(s, day, a, b, ding_each=False) + [G(0.9)]
+    out, dur = build('u1-r-all', allops)
+    print(f'u1-r-all   {dur:5.1f}s {os.path.getsize(out) / 1024:5.0f} KB')
+    out, dur = build('u1-r-all-plain', plain)
+    print(f'u1-r-all-plain {dur:5.1f}s {os.path.getsize(out) / 1024:5.0f} KB')
+
+def track_titles():
+    t = {}
+    for k, s in enumerate(R, 1):
+        parts = SPLIT[s['day']]
+        for pi in range(len(parts)):
+            t[code_of(s['day'], pi, len(parts))] = f'Reader · Story {k} · {s["title"]}' + (f' · page {pi + 1}/{len(parts)}' if len(parts) > 1 else '')
+    t['u1-r-all'] = 'Reader · all 8 stories (with ding)'
+    t['u1-r-all-plain'] = 'Reader · all 8 stories (plain)'
+    return t
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'tracks':
+        make_tracks()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'titles':
+        print(json.dumps(track_titles(), ensure_ascii=False, indent=1))
+    else:
+        cut_d10()
+        pg = pages()
+        open(os.path.join(OUT, 'wb_reader_u1.html'), 'w', encoding='utf-8').write(doc(''.join(pg), 'Canopy Reader Unit 1', css='../reader.css'))
+        print('đã ghi out/wb_reader_u1.html,', len(pg), 'trang')
