@@ -169,3 +169,51 @@ svg.row{display:block;width:100%;height:auto}
 .vi{font-family:'BVP','Andika','Noto Sans CJK SC',sans-serif}
 .vi h2,.vi h3{font-family:'Baloo 2','BVP','Noto Sans CJK SC',sans-serif}
 .page .ft span{font-family:'Andika','Noto Sans CJK SC',sans-serif}
+
+/* ---- trang BRIDGE 英中桥: chuyển ngữ Anh ↔ Trung, 3 mức (từ – cụm từ – câu), nghe và đọc ---- */
+.lvl{display:inline-flex;align-items:center;gap:1mm;font:800 7.6pt 'Baloo 2';color:#fff;border-radius:1.6mm;padding:.2mm 2mm .2mm 1mm;margin-right:2mm;vertical-align:1px;line-height:1.25}
+.lvl b{display:inline-flex;align-items:center;justify-content:center;width:3.8mm;height:3.8mm;border-radius:50%;background:#fff;font:800 7.6pt 'Baloo 2';line-height:1}
+.lvl i{font:400 6.4pt 'Andika','Noto Sans CJK SC';font-style:normal;opacity:.95}
+.lvl.w{background:#1FA5A0}.lvl.w b{color:#1FA5A0}
+.lvl.p{background:#C9971B}.lvl.p b{color:#C9971B}
+.lvl.s{background:#E3262E}.lvl.s b{color:#E3262E}
+.dir{display:inline-block;margin-left:2.4mm;font:800 7.6pt 'Baloo 2','Noto Sans CJK SC';color:var(--red-d);background:#FFF1D6;border:.3mm solid #E9C46A;border-radius:1.4mm;padding:0 1.8mm;vertical-align:1px;line-height:1.35}
+.dir i{font-style:normal;margin:0 .6mm}
+.bk{display:grid;gap:1.4mm 1.8mm;margin-bottom:1.5mm}
+.bc{display:flex;align-items:center;gap:1.3mm;border:.3mm solid #b9a77f;border-radius:1.8mm;padding:.5mm 1.6mm .5mm 1.2mm;background:#fff;min-height:8.2mm}
+.bc>b{flex:none;font:800 9.5pt 'Baloo 2';color:var(--red-d);width:3.4mm;text-align:center;line-height:1}
+.bc.exa{border-color:var(--teal);background:#EAF8F7}
+.bt{line-height:1.15;min-width:0}
+.bt .en{line-height:1.15}
+.arow{display:flex;align-items:center;gap:0;justify-content:space-between}
+.ar{display:inline-flex;align-items:center;gap:1.2mm}
+.rg{display:grid;gap:1.4mm 3mm}
+.rc{display:flex;align-items:center;gap:1.4mm}
+.rc .bt{flex:1}
+.smg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.6mm 5mm}
+.sm{display:flex;align-items:center;gap:1.6mm}
+.sm .st{flex:1;min-width:0}
+.sm .se{font:400 9.6pt 'Andika';line-height:1.2;display:flex;gap:1.2mm;align-items:baseline}
+.sm .sz{display:flex;gap:1.2mm;align-items:center;margin-top:.4mm}
+.sm i{flex:none;font:800 5.6pt 'Baloo 2','Noto Sans CJK SC';font-style:normal;color:#fff;background:#8a7a66;border-radius:.8mm;padding:0 .9mm;line-height:1.35}
+.sm .sz i{background:var(--red-d)}
+.sm .tk svg{width:6.4mm;height:6.4mm}
+.page.br{padding:7mm 12mm 6mm;gap:1.6mm}
+.page.br .hd{padding-bottom:1.2mm}
+.page.br .hd .no{width:9.5mm;height:9.5mm;font-size:15pt}
+.page.br .ex{padding:1.1mm 3mm 1.3mm}
+.page.br .eh{margin-bottom:.8mm}
+.page.br .eh .t small{font:400 6.8pt 'Andika','Noto Sans CJK SC';color:var(--mut);margin-left:1.6mm}
+.page.br .eh .t{white-space:nowrap}
+.page.br .qr svg{width:10.5mm;height:10.5mm}
+.page.br .bk{margin-bottom:1.2mm}
+.page.br .bc{min-height:7.4mm;padding:.3mm 1.2mm .3mm 1mm;gap:1mm}
+.page.br .rg{gap:1mm 3mm}
+.page.br .ab{width:6.6mm;height:6.6mm}
+.lvl.g{background:#7B5EA7}
+.page.br .lvl{padding:.2mm 2.2mm}
+.page.br .bc.w .bt .en{font-size:8.6pt}
+
+.page.br .rg.g .py{font-size:7pt}
+.page.br .rg.g .exm{font-size:6pt;padding:0 .8mm;margin-right:0}
+.page.br .rg.g .rc{gap:1mm}

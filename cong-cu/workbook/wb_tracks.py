@@ -130,6 +130,24 @@ def _zh_tracks():
         TR[code] = ops
 _zh_tracks()
 
+# ---- băng nghe của trang Bridge (英中桥): mỗi dòng chỉ một ngôn ngữ; dữ liệu ở wb_br.py ----
+def _br_tracks():
+    import wb_br
+    for code, sp in wb_br.audio_specs().items():
+        say = en if sp['lang'] == 'en' else zh
+        ops = [('d', 2)]
+        for t in sp['ex']: ops += [say(t), G(0.7)]
+        ops.append(G(2.5))
+        for n, parts in enumerate(sp['items'], 1):
+            ops.append(('d', n))
+            for rep in range(2):
+                for t in parts: ops += [say(t), G(0.4)]
+                ops.append(G(1.2))
+            ops.append(G(sp['pause']))
+        ops += [('d', 1), G(0.3)]
+        TR[code] = ops
+_br_tracks()
+
 if __name__ == '__main__':
     only = sys.argv[1:]
     tot = 0

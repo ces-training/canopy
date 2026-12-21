@@ -158,10 +158,10 @@ def check_key():
 
 
 def pages_con():
-    """20 trang: bìa, mở unit, mỗi buổi 4 trang (Anh 1, Anh 2, Trung 听说, Trung 读写), Check-up và đáp án đôi bạn. Truyện nằm ở reader A5 riêng (wb_reader.py)."""
-    import wb_en, wb_zh_pages
+    """24 trang: bìa, mở unit, mỗi buổi 5 trang (Anh 1, Anh 2, Bridge 英中桥, Trung 听说, Trung 读写), Check-up và đáp án đôi bạn. Truyện nằm ở reader A5 riêng (wb_reader.py)."""
+    import wb_en, wb_zh_pages, wb_br_pages
     pages = [cover(), opener()]
-    for sess in (3, 4, 5, 6): pages += wb_en.en_pages(sess) + wb_zh_pages.zh_pages(sess)
+    for sess in (3, 4, 5, 6): pages += wb_en.en_pages(sess) + wb_br_pages.br_pages(sess) + wb_zh_pages.zh_pages(sess)
     return pages + [check_up(), check_key()]
 
 if __name__ == '__main__':

@@ -297,6 +297,10 @@ def all_audio_lines():
             elif k == 'l_txt3': ls |= {e['ex'][0]} | {q for q, _, _ in e['items']}
             elif k == 'rep': ls |= set(e['items'])
             elif k == 'ans': ls |= {q for _, q, _ in e['items']}
+    try:                                   # các băng Bridge (nghe tiếng Trung) cũng cần giọng
+        import wb_br
+        ls |= set(wb_br.zh_lines())
+    except ImportError: pass
     return sorted(ls)
 
 # ---------------------------------------------------------------- kiểm tra chữ, pinyin
@@ -327,7 +331,7 @@ def zh_strings():
     return sorted(set(out))
 
 _TONE = {'a': 'aāáǎà', 'e': 'eēéěè', 'i': 'iīíǐì', 'o': 'oōóǒò', 'u': 'uūúǔù', 'ü': 'üǖǘǚǜ'}
-_EXC = set('一不个吗呢的了们么欢子')   # chữ được phép đổi thanh (biến điệu, thanh nhẹ)
+_EXC = set('一不个吗呢的了们么欢子上')   # chữ được phép đổi thanh (biến điệu, thanh nhẹ)
 def _base(s):
     import unicodedata
     out = ''
