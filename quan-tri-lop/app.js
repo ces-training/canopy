@@ -273,6 +273,7 @@ function vSq() {
 function builtIn() {
   const w = LOPS[S.lop].web, g = [];
   const A = (nhom, ten, href, gc) => g.push({ nhom, ten, url: href, ghi_chu: gc || '' });
+  A('Dạy trên lớp', 'Web dạy trên lớp online (cô chiếu lên Zoom)', w + 'day-online/', 'Mở buổi, chia sẻ màn hình, bấm phím → để đi tiếp. Đã có buổi 3–6 (Unit 1), các buổi khác đang làm');
   A('Dạy trên lớp', 'Bản đồ 120 ngày học (xem trước, mở hết ngày)', w + '?gv=1#/ban-do', 'Mỗi buổi lớp đi với 2 ngày web. Chọn unit, chọn ngày để xem từng bài, từng bước');
   A('Dạy trên lớp', 'Hộp ôn, Phòng đổi quà, Hành trình của con (xem trước)', w + '?gv=1#/hop-on', 'Kiểm tra phần ôn và đổi quà');
   A('Web của con', 'Web học Canopy (link vào học của học viên)', w, 'Gửi ba mẹ kèm ?con=MÃ: lấy link riêng từng bạn ở tab Tài khoản con hoặc Học sinh');
