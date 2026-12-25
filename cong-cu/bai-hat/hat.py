@@ -5,6 +5,7 @@ Khuôn (chị Duyên, 25/12/2026): gọi từ vựng (Anh 1 lần, Trung 2 lần
 - Giọng hát: giong/<mã>-en.mp3, -zh.mp3 (giọng chính) và -en-2, -zh-2 (giọng phụ lượt 2) do hat_may.py hát.
   Có người thật thu thì thay đúng các tệp đó: bắt đầu hát ở giây 0,6, theo nhịp của nền nhạc.
 Chạy: python3 -W ignore cong-cu/bai-hat/hat.py bai_u1_seven_days
+Sau đó chạy tieng.py <mã> nếu bài có phim hoạt hình (day-online/phim/<mã>.js).
 Ra: tai-nguyen/cp/bai-hat/<mã>.mp3 (có giọng), <mã>-nhac.mp3 (chỉ nhạc) và day-online/bai-hat.js (chữ chạy theo thời gian)."""
 import sys, os, json, subprocess, importlib, numpy as np, soundfile as sf
 DAY = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, DAY); os.chdir(os.path.join(DAY, '..', '..'))
@@ -73,7 +74,7 @@ def vang(x):
 os.makedirs('tai-nguyen/cp/bai-hat', exist_ok=True)
 hai = dict(co=tong + vang(giong) * 1.25, nhac=tong); dinh = max(abs(v).max() for v in hai.values())
 for k, v in hai.items():
-    f = f"tai-nguyen/cp/bai-hat/{BAI['ma']}{'' if k == 'co' else '-nhac'}.mp3"; sf.write('/tmp/h.wav', np.tanh(v / dinh * .9) * 1.15, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/h.wav', '-b:a', '72k', '-ac', '1', f], check=True); print(f, os.path.getsize(f) // 1024, 'KB')
+    f = f"tai-nguyen/cp/bai-hat/{BAI['ma']}{'' if k == 'co' else '-nhac'}.mp3"; sf.write('/tmp/h.wav', np.tanh(v / dinh * .9) * 1.15, SR); sf.write(f"/tmp/{BAI['ma']}-goc{'' if k == 'co' else '-nhac'}.wav", np.tanh(v / dinh * .9) * 1.15, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/h.wav', '-b:a', '72k', '-ac', '1', f], check=True); print(f, os.path.getsize(f) // 1024, 'KB')
 json.dump(TL, open('/tmp/tl.json', 'w'), ensure_ascii=False)
 open('day-online/bai-hat.js', 'w').write('/* sinh bởi cong-cu/bai-hat/hat.py, đừng sửa tay */\nwindow.HAT=' + json.dumps({BAI['ma']: dict(ten=BAI['ten'], dai=round(t, 2), tl=TL)}, ensure_ascii=False) + ';\n')
 print('dài', round(t, 1), 'giây;', len(TL), 'mốc')
