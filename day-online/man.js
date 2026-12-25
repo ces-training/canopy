@@ -134,7 +134,7 @@ const MAN = {
   /* hát, xem video: chỉ mở khi cô bấm; giao việc nghe trước */
   song: { n: () => 1, ve(s, k, st) {
     const d = `https://www.youtube.com/watch?v=${s.yt}`;
-    return `<div class="hat"><div class="man-v">${st.mo && !window.XEM ? `<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?rel=0&autoplay=1&playsinline=1" title="${esc(s.ten)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>` : `<button class="phat ${s.l}" ${window.XEM ? 'disabled' : 'data-phat="1"'}><span>▶</span><b class="${s.l}">${esc(s.ten)}</b></button>`}<a class="yt" href="${d}" target="_blank" rel="noopener">YouTube ↗</a></div>
+    return `<div class="hat"><div class="man-v">${st.mo && !window.XEM ? `<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?rel=0&autoplay=1&playsinline=1" title="${esc(s.ten)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>` : `<${window.XEM ? `a href="${d}" target="_blank" rel="noopener"` : 'button data-phat="1"'} class="phat ${s.l}"><span>▶</span><b class="${s.l}">${esc(s.ten)}</b>${window.XEM ? '<small>Bấm để mở bài hát trên YouTube (bản xem thử không phát trong trang được)</small>' : ''}</${window.XEM ? 'a' : 'button'}>`}<a class="yt" href="${d}" target="_blank" rel="noopener">YouTube ↗</a></div>
       <ol class="buoc">${s.viec.map(l => `<li><span class="b-ic">${l.ic}</span><div>${HAI(l, 'x1')}</div></li>`).join('')}</ol></div>`;
   }, gan(el, s, k, st) { const b = el.querySelector('[data-phat]'); if (b) b.onclick = () => dat({ st: { ...st, mo: 1 } }); } },
 
