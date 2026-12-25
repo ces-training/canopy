@@ -23,7 +23,7 @@ const m='January February March April May June July August September October Nov
 for(const x of zh)if(EX['zh:'+x])au['zh:'+x]=EX['zh:'+x];for(const x of en)if(EX['en:'+x])au['en:'+x]=EX['en:'+x];
 console.log(JSON.stringify({zh:[...zh],en:[...en],ch:[...ch],au,k:window.KHUNG.sd.map(b=>[b.n,b.u,b.vai,b.t,b.days])}));
 '''
-EXTRA = ['大家都有一颗星！', '开心', '累', '饿', '很好', '我很开心！', '我很累。', '我很饿。', '我很好！', '看老师！', '大声说', '用手指回答', '写一写', '打字', '站起来', '找一找', '听一听', '看一看', '和朋友说一说', '我们说了', '次', '今天', '现在',
+EXTRA = ['星期', '大家都有一颗星！', '开心', '累', '饿', '很好', '我很开心！', '我很累。', '我很饿。', '我很好！', '看老师！', '大声说', '用手指回答', '写一写', '打字', '站起来', '找一找', '听一听', '看一看', '和朋友说一说', '我们说了', '次', '今天', '现在',
          '你好', '热身', '发现', '玩一玩', '故事', '写字', '我来说', '再见']
 SO = '一 二 三 四 五 六 七 八 九 十 十一 十二'.split()
 EXTRA += [f'今天星期{x}。' for x in '一二三四五六天'] + [f'现在是{x}月。' for x in SO] + [f"现在{'两' if x == '二' else x}点。" for x in SO]

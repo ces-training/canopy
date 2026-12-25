@@ -26,6 +26,9 @@ Link: `day-online/` (danh sách buổi), `day-online/?b=3` (mở thẳng buổi 
 
 Bài hát, câu mẫu, câu chuyển ngữ lấy từ khung `canopy-a.json`. Trang `du:1` là trang dự phòng, mặc định ẩn, cô bật ở phím O.
 
+## Bài hát tự dựng (chị Duyên, 25/12/2026)
+Khuôn: gọi từ vựng (Anh 1 lần, Trung 2 lần) → hát tiếng Anh 2 lượt → hát tiếng Trung 2 lượt, **cùng một giai điệu và nền nhạc**. Không lấy nhạc của video YouTube (của người khác): dùng giai điệu dân gian hết bản quyền, nhạc nền tự tạo, lời của chương trình (cột baihat trong khung). Mẫu: `u1-seven-days` (giai điệu Oh My Darling, Clementine). Giọng hát hiện là giọng máy NHÁP, thay bằng giọng thật khi có. Dựng bằng `cong-cu/bai-hat/hat.py`.
+
 ## Phím
 → hoặc cách: tiếp · ← lùi · R gọi con ít nói nhất · T đếm giờ · D bút · B bảng trắng · F “Look at me!” · N gợi ý cho cô · O toàn buổi (bỏ trang, thêm trang của cô) · P ẩn/hiện pinyin · Z hoàn tác lượt nói. Bấm tên con = +1 lượt, giữ Shift = bớt.
 **Bảng của cô**: nút hai cửa sổ ở thanh dưới, mở cửa sổ riêng có lời gợi ý, giờ, trang sau; chỉ chia sẻ cửa sổ chính lên Zoom.

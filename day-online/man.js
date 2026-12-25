@@ -1,7 +1,8 @@
 /* Các loại trang của buổi dạy online. Mỗi loại: n(s) = số nhịp bấm “tiếp”, ve(s, k, st) = HTML, gan(el, s, k, st) = thao tác.
    Nguyên tắc: màn chỉ là nền; mọi thứ mở dần theo tay cô (phím →). Không tự đọc, không tự chạy. */
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const im = (p, c, alt) => `<img class="${c || ''}" src="${p.startsWith('data:') ? p : TN + p + '.webp'}" alt="${esc(alt || '')}" draggable="false">`;
+const duong = p => window.DL ? DL[p] || '' : TN + p;
+const im = (p, c, alt) => `<img class="${c || ''}" src="${p.startsWith('data:') ? p : duong(p + '.webp')}" alt="${esc(alt || '')}" draggable="false">`;
 const loa = (l, t) => window.AU && AU[l + ':' + t] ? `<button class="loa ${l}" data-au="${l}:${esc(t)}" aria-label="Nghe">${IC.loa}</button>` : '';
 const EN = (t, c) => t ? `<div class="en ${c || ''}">${loa('en', t)}<span>${esc(t)}</span></div>` : '';
 const ZH = (t, c) => t ? `<div class="zh ${c || ''}">${loa('zh', t)}<span>${esc(t)}${PY[t] ? `<i class="py">${esc(PY[t])}</i>` : ''}</span></div>` : '';
@@ -25,7 +26,7 @@ const chonTen = (x, on) => `<div class="ten-ds">${S.kids.map((k, i) => `<button 
 const chuTruyen = (s, bai) => s.sc || bai.truyen[s.ref];
 
 const MAN = {
-  cover: { n: () => 1, ve: s => `<div class="cover"><div class="c-anh">${im(s.img)}</div><div class="c-chu"><p class="unit">Unit ${BAI[S.b].u}</p>${EN(s.h.en, 'x4')}${ZH(s.h.zh, 'x3')}<div class="the-nho">${HAI(s.q, 'x1')}</div><button class="nut-hat" data-hat="1"><span>▶</span>Sing with me!<i>我们一起唱！</i></button></div></div>`, gan(el) { el.querySelector('[data-hat]').onclick = () => di(dung().findIndex(x => x.t === 'song')); } },
+  cover: { n: () => 1, ve: s => `<div class="cover"><div class="c-anh">${im(s.img)}</div><div class="c-chu"><p class="unit">Unit ${BAI[S.b].u}</p>${EN(s.h.en, 'x4')}${ZH(s.h.zh, 'x3')}<div class="the-nho">${HAI(s.q, 'x1')}</div><button class="nut-hat" data-hat="1"><span>▶</span>Sing with me!<i>我们一起唱！</i></button></div></div>`, gan(el) { el.querySelector('[data-hat]').onclick = () => di(dung().findIndex(x => x.t === 'bh' || x.t === 'song')); } },
 
   today: { n: s => s.show.length * 2, ve(s, k) {
     const t = homNay(), i = Math.min(s.show.length - 1, k >> 1), hien = k % 2 || k >= s.show.length * 2, w = s.show[i];
@@ -138,6 +139,10 @@ const MAN = {
       <ol class="buoc">${s.viec.map(l => `<li><span class="b-ic">${l.ic}</span><div>${HAI(l, 'x1')}</div></li>`).join('')}</ol></div>`;
   }, gan(el, s, k, st) { const b = el.querySelector('[data-phat]'); if (b) b.onclick = () => dat({ st: { ...st, mo: 1 } }); } },
 
+  /* bài hát tự dựng: gọi từ Anh – Trung → hát tiếng Anh → hát tiếng Trung, cùng một giai điệu (cong-cu/bai-hat/hat.py) */
+  bh: { n: () => 1, ve: s => `<div class="bh" data-bh="${s.ma}"><div class="bh-man"></div><div class="bh-nut"><button data-bhx="phat" class="bh-p" aria-label="Phát hoặc dừng">▶</button><button data-bhx="tu">Words 词语</button><button data-bhx="en" class="en">English</button><button data-bhx="zh" class="zh">中文</button><div class="bh-th"><i></i></div><button data-bhx="giong" class="bh-g">🎤 <span></span></button></div></div>`,
+    gan(el, s) { HATP.gan(el.querySelector('.bh'), s.ma); } },
+
   /* mẫu câu: khung có ô trống + thẻ thay; con nói trước, bấm tiếp hiện câu */
   mau: { n: s => s.items.length * 2, ve(s, k) {
     const i = Math.min(s.items.length - 1, k >> 1), x = s.items[i], mo = k % 2 || k >= s.items.length * 2;
@@ -179,3 +184,38 @@ const MAN = {
 
   own: { n: () => 1, ve: s => `<div class="rieng">${s.anh ? im(s.anh, 'tr') : ''}<div>${s.chu ? `<p class="chu-co">${esc(s.chu).replace(/\n/g, '<br>')}</p>` : ''}${s.link ? `<a class="nut" href="${esc(s.link)}" target="_blank" rel="noopener">▶ Open</a>` : ''}</div></div>` }
 };
+
+/* trình phát bài hát: tiếng nằm ngoài trang nên bấm tên con, bút… không làm bài hát ngắt */
+const HATP = (() => {
+  let a = null, ma = '', o = null, cu = '', giong = 1;
+  const H = () => HAT[ma], tep = () => duong('cp/bai-hat/' + ma + (giong ? '' : '-nhac') + '.mp3');
+  /* tải trọn tệp trước rồi mới phát: nhảy tới phần Anh, phần Trung luôn đúng chỗ, mạng chập chờn không ngắt giữa bài */
+  const KHO = {}; let cho = Promise.resolve();
+  function moi(t, xong) { const x = new Audio(), u = tep(); a = x; x.onpause = x.onended = nut; cho = (async () => { if (!KHO[u]) { try { KHO[u] = u.startsWith('data:') ? u : URL.createObjectURL(await (await fetch(u)).blob()); } catch (e) { KHO[u] = u; } } await new Promise(z => { x.onloadedmetadata = z; x.onerror = z; x.src = KHO[u]; }); if (t) x.currentTime = t; xong && xong(); })(); }
+  const gio = t => cho.then(() => { a.currentTime = t; });
+  const TUAN = NGAY_E.map((e, i) => [e.slice(0, 3), NGAY_Z[i]]);
+  /* chữ nào thuộc ngày nào, để ô ngày sáng đúng lúc hát */
+  function ngay(c, t) { const i = c.s.findIndex(x => t >= x[1] && t < x[2] + .05); if (i < 0) return -1; const B = c.l === 'en' ? [[0, 0, 1, 1, 2, 2, 3, 3], [4, 4, 5, 5, 5, -1, 6, 6], [], [-1, -1, -1, -1, -1, -1, 0, 0]] : [[0, 0, 0, 1, 2, 3, 4], [5, 5, 5, -1, 6, 6, 6], [], [-1, -1, -1, -1, -1, 0, 0, 0]]; const v = B[c.c][i]; return v == null ? -1 : v; }
+  function canh(t) {
+    const tl = H().tl; let i = 0; while (i < tl.length - 1 && tl[i + 1].t <= t + .02) i++; const c = tl[i], m = o.querySelector('.bh-man'), k = i + '';
+    if (k !== cu) {
+      cu = k;
+      if (c.k === 'ten' || c.k === 'het') m.innerHTML = `<div class="bh-ten">${im('canh/u1/sc_A7')}<div><p class="en x4">${esc(H().ten.en)}</p><p class="zh x3"><span>${esc(H().ten.zh)}<i class="py">yí ge xīngqī qī tiān</i></span></p>${c.k === 'het' ? '<p class="dem">Well done! 真棒！</p>' : ''}</div></div>`;
+      else if (c.k === 'tu') m.innerHTML = `<div class="bh-tu">${im(c.img)}<div><p class="en ${c.en.length > 12 ? 'x3' : 'x4'}" data-d="e"><span>${esc(c.en)}</span></p><p class="zh ${c.en.length > 12 ? 'x3' : 'x4'}" data-d="z"><span>${esc(c.zh)}<i class="py">${esc(PY[c.zh] || '')}</i></span></p></div></div>`;
+      else if (c.k === 'dem') m.innerHTML = `<div class="bh-dem ${c.l}">${im('nhan-vat/kids_' + (c.l === 'en' ? 'leo' : 'xiaomei') + '_a')}<p class="${c.l}">${c.l === 'en' ? 'Sing in English!' : '用中文唱！'}</p></div>`;
+      else { const sau = tl[i + 1]; m.innerHTML = `<div class="bh-hat ${c.l}"><div class="bh-tuan">${TUAN.map((x, j) => `<span data-n="${j}">${x[c.l === 'en' ? 0 : 1]}</span>`).join('')}</div><div class="bh-loi"><div class="bh-nv">${im('nhan-vat/kids_' + (c.l === 'en' ? 'leo' : 'xiaomei') + '_a')}</div><div><p class="bh-l">${c.s.map((x, j) => `<b data-s="${j}">${esc(x[0])}</b>`).join('')}</p>${c.py ? `<p class="bh-py">${esc(c.py)}</p>` : ''}<p class="bh-sau">${sau && sau.k === 'cau' && sau.c > c.c ? esc(sau.s.map(x => x[0]).join('')) : ''}</p></div></div><p class="bh-luot">${c.luot === 1 ? '👂 Listen 听一听' : '🎤 Sing together! 一起唱！'}</p></div>`; }
+    }
+    if (c.k === 'tu') { m.querySelector('[data-d=e]').classList.toggle('sang', t < c.z); m.querySelector('[data-d=z]').classList.toggle('sang', t >= c.z); }
+    if (c.k === 'cau') { c.s.forEach((x, j) => { const b = m.querySelector(`[data-s="${j}"]`); b.style.setProperty('--p', Math.max(0, Math.min(1, (t - x[1]) / (x[2] - x[1]))) * 100 + '%'); }); const n = ngay(c, t); m.querySelectorAll('[data-n]').forEach(e => e.classList.toggle('sang', +e.dataset.n === n)); }
+    o.querySelector('.bh-th i').style.width = t / H().dai * 100 + '%';
+  }
+  function nut() { if (!o) return; o.querySelector('.bh-p').textContent = a && !a.paused ? '❚❚' : '▶'; o.classList.toggle('chay', !!a && !a.paused); o.querySelector('.bh-g').classList.toggle('tat', !giong); o.querySelector('.bh-g span').textContent = giong ? 'on' : 'off'; }
+  function vong() { if (!a) return; if (!document.body.contains(o)) { const m = document.querySelector('.bh'); if (!m) { a.pause(); return; } } canh(a.currentTime); if (!a.paused) requestAnimationFrame(vong); }
+  function phat() { cho.then(() => a.play()).then(() => { nut(); vong(); }).catch(() => bao('Chưa phát được bài hát, cô bấm lại nhé.')); }
+  function nhay(l) { const tl = H().tl, x = l === 'tu' ? tl.find(y => y.k === 'tu') : tl.find(y => y.k === 'dem' && y.l === l); cu = ''; gio(x.t).then(phat); }
+  return { gan(e, m) {
+    o = e; cu = ''; if (m !== ma || !a) { if (a) a.pause(); ma = m; giong = 1; moi(0); }
+    canh(a.currentTime); nut(); const v = o.querySelector('.bh-th'); v.onclick = ev => { const r = v.getBoundingClientRect(); const t = (ev.clientX - r.left) / r.width * H().dai; gio(t).then(() => canh(t)); };
+    o.querySelectorAll('[data-bhx]').forEach(b => b.onclick = () => { const x = b.dataset.bhx; if (x === 'phat') a.paused ? (a.ended && (a.currentTime = 0), phat()) : a.pause(); else if (x === 'giong') { const t = a.currentTime, ch = !a.paused; a.pause(); giong = 1 - giong; moi(t, () => ch && phat()); nut(); } else nhay(x); });
+  }, dung() { if (a) a.pause(); }, get a() { return a; } };
+})();

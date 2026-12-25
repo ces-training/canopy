@@ -39,14 +39,14 @@ function toi(d) {
   const i = S.i + d; if (i < 0 || i >= a.length) return; di(i, d < 0 ? nhip(a[i]) - 1 : 0);
 }
 function di(i, k) {
-  S.sts[trang().id] = S.st; S.i = i; S.k = k || 0; S.st = S.sts[trang().id] || {}; net = []; anBut = true; dongHoTat(); an('.phu');
+  S.sts[trang().id] = S.st; S.i = i; S.k = k || 0; S.st = S.sts[trang().id] || {}; net = []; anBut = true; dongHoTat(); an('.phu'); HATP.dung();
   if (i > 0 && !S.t0) S.t0 = Date.now(); ghiS(); ve();
 }
 const an = s => document.querySelectorAll(s).forEach(x => x.remove());
 const dc = u => { try { history.replaceState(null, '', u) } catch (e) { } };
 const bao = t => { an('.bao'); const d = document.createElement('div'); d.className = 'bao'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); };
 let tieng = null;
-function doc1(k) { if (tieng) tieng.pause(); tieng = new Audio(TN + AU[k]); tieng.play().catch(() => bao('Chưa phát được tiếng, cô bấm lại nhé.')); }
+function doc1(k) { if (tieng) tieng.pause(); tieng = new Audio(duong(AU[k])); tieng.play().catch(() => bao('Chưa phát được tiếng, cô bấm lại nhé.')); }
 
 /* ---------- các con ---------- */
 const luot = i => S.log.filter(x => x === i).length;
