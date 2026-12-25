@@ -9,27 +9,28 @@ const IC = (() => { const s = p => `<svg viewBox="0 0 24 24" fill="none" stroke=
 const doc = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d } catch (e) { return d } };
 const luu = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true } catch (e) { return false } };
 const Q = new URLSearchParams(location.search), CO = Q.has('co'), $ = (s, r) => (r || document).querySelector(s), app = $('#app');
-const PHAN = [['Hello', '你好'], ['Warm up', '热身'], ['Discover', '发现'], ['Play', '玩一玩'], ['Story', '故事'], ['Write', '写字'], ['My turn', '我来说'], ['Goodbye', '再见']];
+/* routine cố định của mọi buổi (chị Duyên, 25/12/2026) */
+const PHAN = [['Sing', '唱一唱'], ['Words', '词语'], ['Sentences', '句子'], ['Practice', '练习'], ['Talk', '说一说'], ['Team', '比一比'], ['Read', '读书'], ['Translate', '翻译'], ['Bye', '再见']];
 let S = null, KENH = null, net = [], anBut = true, dhT = null, dhC = 0, ghi = doc('cday-ghi', false);
-try { KENH = new BroadcastChannel('cday'); KENH.onmessage = e => { const m = e.data; if (m.b !== (S && S.b)) return; if (m.dh != null) { if (!CO) demGio(m.dh); return } S = doc('cday-' + S.b, S); ve(); } } catch (e) { }
+try { KENH = new BroadcastChannel('cday'); KENH.onmessage = e => { const m = e.data; if (m.b !== (S && S.b)) return; if (m.dh != null) { if (!CO) demGio(m.dh); return } S = doc('cday2-' + S.b, S); ve(); } } catch (e) { }
 const anhCo = () => doc('cday-anh', {}), riengCo = () => doc('cday-rieng-' + S.b, []);
 const gui = x => { try { KENH && KENH.postMessage({ b: S.b, ...x }) } catch (e) { } };
 
 /* ---------- trạng thái ---------- */
 function moBuoi(b) {
-  S = { b, i: 0, k: 0, st: {}, kids: doc('cday-lop', window.MAU || []), log: [], bo: [], t0: 0, py: 1, sts: {}, ...doc('cday-' + b, {}) };
+  S = { b, i: 0, k: 0, st: {}, kids: doc('cday-lop', window.MAU || []), log: [], bo: BAI[b].s.map((s, i) => s.du ? 'g' + i : 0).filter(Boolean), t0: 0, py: 1, sts: {}, ...doc('cday2-' + b, {}) };
   S.kids = doc('cday-lop', S.kids); if (S.t0 && Date.now() - S.t0 > 3 * 36e5) { S.t0 = 0; S.i = S.k = 0; S.log = []; S.st = {}; S.sts = {}; }
   ve();
 }
-const ghiS = () => { luu('cday-' + S.b, S); gui({}); };
+const ghiS = () => { luu('cday2-' + S.b, S); gui({}); };
 function dat(p) { Object.assign(S, p); S.sts[trang().id] = S.st; ghiS(); ve(); }
 /* danh sách trang = bài + trang riêng cô chèn, trừ trang cô bỏ qua */
-function tatCa() { const a = BAI[S.b].s.map((s, i) => ({ ...s, id: 'g' + i })); riengCo().forEach(r => { const j = a.findIndex(x => x.id === r.sau); a.splice(j < 0 ? a.length : j + 1, 0, { t: 'own', p: j < 0 ? 7 : a[j].p, min: r.min || 3, vai: 'co', how: 'look', h: { en: '', zh: '' }, n: { lam: ['Trang riêng của cô.'] }, ...r }); }); return a; }
+function tatCa() { const a = BAI[S.b].s.map((s, i) => ({ ...s, id: 'g' + i })); riengCo().forEach(r => { const j = a.findIndex(x => x.id === r.sau); a.splice(j < 0 ? a.length : j + 1, 0, { t: 'own', p: j < 0 ? 8 : a[j].p, min: r.min || 3, vai: 'co', how: 'look', h: { en: '', zh: '' }, n: { lam: ['Trang riêng của cô.'] }, ...r }); }); return a; }
 const dung = () => tatCa().filter(s => !S.bo.includes(s.id));
 const trang = () => { const a = dung(); S.i = Math.max(0, Math.min(S.i, a.length - 1)); return a[S.i]; };
 const nhip = s => MAN[s.t].n(s, BAI[S.b]);
 function toi(d) {
-  const a = dung(), s = trang(); let k = S.k + d;
+  const a = dung(), s = trang(), r = d > 0 && MAN[s.t].tiep && MAN[s.t].tiep(s, S.st); if (r) return dat({ st: r }); let k = S.k + d;
   if (d > 0 && k < nhip(s)) return dat({ k });
   if (d < 0 && k >= 0) return dat({ k });
   const i = S.i + d; if (i < 0 || i >= a.length) return; di(i, d < 0 ? nhip(a[i]) - 1 : 0);
@@ -98,7 +99,7 @@ function veCo() {
 function toanBuoi() {
   const a = tatCa(), b = BAI[S.b], d = a.filter(x => !S.bo.includes(x.id)), tong = d.reduce((x, y) => x + y.min, 0), con = d.filter(x => x.vai === 'con').reduce((x, y) => x + y.min, 0);
   hop(`Buổi ${S.b} · ${b.t.en}`, `<p><b>${tong} phút</b>, trong đó <b>${con} phút</b> các con làm chủ với nhau. Trước buổi con học web ngày ${b.web.join('–')}.</p><ul class="dich">${b.dich.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-   <div class="tq">${PHAN.map((p, i) => { const g = a.filter(x => x.p === i); return g.length ? `<section><h3>${p[0]} <small>${g.filter(x => !S.bo.includes(x.id)).reduce((x, y) => x + y.min, 0)}′</small></h3>${g.map(x => `<div class="${S.bo.includes(x.id) ? 'bo' : ''} ${x.id === trang().id ? 'nay' : ''}"><button class="ten" data-toi="${x.id}">${HOW[x.how][0]} ${esc(x.h.en || x.chu || 'Trang của cô')}</button><i>${x.min}′</i><button class="tat" data-bo="${x.id}">${x.t === 'own' ? 'Xoá' : S.bo.includes(x.id) ? 'Dùng lại' : 'Bỏ qua'}</button></div>`).join('')}</section>` : ''; }).join('')}</div>
+   <div class="tq">${PHAN.map((p, i) => { const g = a.filter(x => x.p === i); return g.length ? `<section><h3>${p[0]} <small>${g.filter(x => !S.bo.includes(x.id)).reduce((x, y) => x + y.min, 0)}′</small></h3>${g.map(x => `<div class="${S.bo.includes(x.id) ? (x.du ? 'du' : 'bo') : ''} ${x.id === trang().id ? 'nay' : ''}"><button class="ten" data-toi="${x.id}">${HOW[x.how][0]} ${esc(x.h.en || x.chu || 'Trang của cô')}</button><i>${x.min}′</i><button class="tat" data-bo="${x.id}">${x.t === 'own' ? 'Xoá' : S.bo.includes(x.id) ? (x.du ? 'Dự phòng: dùng' : 'Dùng lại') : 'Bỏ qua'}</button></div>`).join('')}</section>` : ''; }).join('')}</div>
    <form id="them"><h3>Thêm trang của cô, ngay sau trang đang mở</h3><label for="r-chu">Chữ trên màn</label><textarea id="r-chu" rows="2"></textarea><label for="r-link">Link bài hát, video (nếu có)</label><input id="r-link" type="url" placeholder="https://"><label for="r-anh">Ảnh từ máy cô</label><input id="r-anh" type="file" accept="image/*"><button class="nut chinh">Thêm trang</button></form>
    <p><button class="nut" id="lamlai">Dạy lại từ đầu (xoá lượt nói của buổi này)</button></p>`, e => {
     e.querySelectorAll('[data-toi]').forEach(x => x.onclick = () => { const i = dung().findIndex(y => y.id === x.dataset.toi); if (i >= 0) di(i); });

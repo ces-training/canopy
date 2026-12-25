@@ -5,14 +5,26 @@ Link: `day-online/` (danh sách buổi), `day-online/?b=3` (mở thẳng buổi 
 ## Nguyên tắc
 1. **Con đã học 2 ngày web trước buổi**, nên trên lớp không giảng lại web: con dùng tiếng với cô và với bạn.
 2. **Màn chỉ là nền.** Không tự đọc, không tự chạy, không tự chấm. Loa chỉ kêu khi cô bấm. Cô nói trước, máy làm mẫu khi cần.
-3. **Dễ như bấm slide** (điểm hay của bài giảng Lingo Cub): một phím → cho cả buổi, mỗi trang một việc, tám phần cố định theo cùng thứ tự ở mọi buổi.
+3. **Dễ như bấm slide** (điểm hay của bài giảng Lingo Cub): một phím → cho cả buổi, mỗi trang một việc, routine cố định theo cùng thứ tự ở mọi buổi.
 4. **Cả lớp trả lời cùng lúc**: giơ ngón tay, viết giơ giấy, gõ chat rồi gửi cùng lúc, đứng – ngồi, tìm đồ vật. Nhãn vàng góc phải nói cho con biết trả lời bằng cách nào. Con không cần máy thứ hai, không cần link.
 5. **Khoảng trống thông tin thật**: bí mật viết ra giấy, tuần thật, tháng sinh thật, giờ thật, nên bạn phải hỏi mới biết.
 6. **Sân của cô** mỗi buổi: ba ô ảnh để cô thay bằng ảnh thật, kể chuyện của mình, 2–3 cách gợi ý hoặc cách của cô.
-7. Không xếp hạng. Mỗi con có 5 đèn đếm lượt nói; viền vàng là con ít nói nhất.
+7. Chỉ thi theo đội, không xếp hạng từng con. Mỗi con có 5 đèn đếm lượt nói; viền vàng là con ít nói nhất.
 
-## Khung 60 phút
-Hello 6 · Warm up 7 · Discover 9 · Play 10 · Story 11 · Write 6 · My turn 8 · Goodbye 3 (buổi 6 diễn kịch nên Story 14, Discover 5).
+## Routine cố định, 60 phút (chị Duyên, 25/12/2026)
+| Phần trên màn | Việc | Phút |
+|---|---|---|
+| Sing 唱一唱 | hỏi ngày thật, hát, xem video có việc nghe | 8 |
+| Words 词语 | ôn từ vựng | 6 |
+| Sentences 句子 | mẫu câu có ô thay từ, so hai tiếng | 7 |
+| Practice 练习 | bài tập: chọn, xếp câu, vận động, viết chữ | 9 |
+| Talk 说一说 | sân của cô, rồi con nói với bạn | 8 |
+| Team 比一比 | hai đội thi, cả hai đội cùng làm mọi câu | 7 |
+| Read 读书 | đọc truyện: đoán, Anh, Trung, lồng tiếng hoặc diễn | 7 |
+| Translate 翻译 | phiên dịch nhí hai chiều, câu cuối là thử thách | 5 |
+| Bye 再见 | mỗi con nói một câu, khen | 3 |
+
+Bài hát, câu mẫu, câu chuyển ngữ lấy từ khung `canopy-a.json`. Trang `du:1` là trang dự phòng, mặc định ẩn, cô bật ở phím O.
 
 ## Phím
 → hoặc cách: tiếp · ← lùi · R gọi con ít nói nhất · T đếm giờ · D bút · B bảng trắng · F “Look at me!” · N gợi ý cho cô · O toàn buổi (bỏ trang, thêm trang của cô) · P ẩn/hiện pinyin · Z hoàn tác lượt nói. Bấm tên con = +1 lượt, giữ Shift = bớt.

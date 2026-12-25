@@ -131,6 +131,47 @@ const MAN = {
 
   cando: { n: s => s.items.length, ve: (s, k) => `<ul class="biet">${s.items.map((x, i) => `<li class="${i <= k ? '' : 'an'}">${EN(x.en, 'x2')}${ZH(x.zh, 'x2')}</li>`).join('')}</ul><p class="thang">${['😅', '🙂', '😎'].map((x, i) => `<span><b>${i + 1}</b>${x}</span>`).join('')}</p>` },
 
+  /* hát, xem video: chỉ mở khi cô bấm; giao việc nghe trước */
+  song: { n: () => 1, ve(s, k, st) {
+    const d = `https://www.youtube.com/watch?v=${s.yt}`;
+    return `<div class="hat"><div class="man-v">${st.mo && !window.XEM ? `<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?rel=0&autoplay=1&playsinline=1" title="${esc(s.ten)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>` : `<button class="phat ${s.l}" ${window.XEM ? 'disabled' : 'data-phat="1"'}><span>▶</span><b class="${s.l}">${esc(s.ten)}</b></button>`}<a class="yt" href="${d}" target="_blank" rel="noopener">YouTube ↗</a></div>
+      <ol class="buoc">${s.viec.map(l => `<li><span class="b-ic">${l.ic}</span><div>${HAI(l, 'x1')}</div></li>`).join('')}</ol></div>`;
+  }, gan(el, s, k, st) { const b = el.querySelector('[data-phat]'); if (b) b.onclick = () => dat({ st: { ...st, mo: 1 } }); } },
+
+  /* mẫu câu: khung có ô trống + thẻ thay; con nói trước, bấm tiếp hiện câu */
+  mau: { n: s => s.items.length * 2, ve(s, k) {
+    const i = Math.min(s.items.length - 1, k >> 1), x = s.items[i], mo = k % 2 || k >= s.items.length * 2;
+    return `<div class="mau-c"><div class="mau-a">${x.gio ? dongHo(x.gio, 'vua') : im(x.img)}<p class="cham-n">${s.items.map((_, j) => `<i class="${j < i ? 'on' : j === i ? 'nay' : ''}"></i>`).join('')}</p></div>
+      <div class="mau-p"><div class="mau-h">${HAI(s.ask, 'x2')}</div><div class="mau-d">${mo ? EN(x.en, 'x3') + ZH(x.zh, 'x3') : `<div class="en x3"><span>${esc(s.fr.en).replace('＿', '<u></u>')}</span></div><div class="zh x3"><span>${esc(s.fr.zh).replace('＿', '<u></u>')}</span></div>`}</div></div></div>`;
+  } },
+
+  /* xếp từ thành câu: con viết thứ tự số */
+  xep: { n: s => s.items.length * 2, ve(s, k) {
+    const i = Math.min(s.items.length - 1, k >> 1), x = s.items[i], mo = k % 2 || k >= s.items.length * 2, w = x.w || x.wz, l = x.w ? 'en' : 'zh';
+    return `<div class="cot giua"><div class="xep">${w.map((t, j) => `<div class="the so"><i class="sott">${j + 1}</i><div class="${l} x3"><span>${esc(t)}${l === 'zh' && PY[t] ? `<i class="py">${esc(PY[t])}</i>` : ''}</span></div></div>`).join('')}</div><div class="tl ${mo ? '' : 'an'}">${HAI(x, 'x3')}</div></div>`;
+  } },
+
+  /* thi đấu hai đội: cô mở ô, cả hai đội cùng làm, cô cộng sao */
+  dau: { n: () => 1, tiep: (s, st) => st.x == null ? null : st.h || !s.o[st.x].q ? { ...st, x: null, h: 0, o: { ...(st.o || {}), [st.x]: 1 } } : { ...st, h: 1 }, ve(s, k, st) {
+    const p = st.p || [0, 0], o = st.o || {}, doi = st.doi || {}, ben = i => doi[i] != null ? doi[i] : i % 2, D = [['☀️', 'Sun', '太阳队'], ['🌙', 'Moon', '月亮队']], het = s.o.every((_, i) => o[i]);
+    const cot = b => `<div class="doi-c d${b}"><div class="d-ten"><span>${D[b][0]}</span><b>${D[b][1]}</b><i>${D[b][2]}</i></div><div class="d-ds">${S.kids.map((t, i) => ben(i) === b ? `<button data-doi="${i}">${esc(t)}</button>` : '').join('')}</div><p class="d-so">${p[b]}</p><div class="d-nut"><button data-tru="${b}" aria-label="Bớt">−</button><button data-cong="${b}" aria-label="Cộng">+${st.x != null ? s.o[st.x].d : 1}</button></div></div>`;
+    let g; if (st.x == null) g = `<div class="o9">${s.o.map((x, i) => `<button data-o9="${i}" class="${o[i] ? 'xong' : ''}"><b>${i + 1}</b><span>${x.may ? '?' : '★'.repeat(x.d)}</span></button>`).join('')}</div>`;
+    else { const x = s.o[st.x]; if (x.may) g = `<div class="cot giua"><div class="emo to">🍀</div>${HAI({ en: 'Lucky! Everybody gets a star!', zh: '大家都有一颗星！' }, 'x2')}</div>`; else { let a = x.a; if (a.song) { const t = homNay(); a = a.song === 'day' ? { en: `It's ${NGAY_E[t.d]} today.`, zh: `今天${NGAY_Z[t.d]}。` } : a.song === 'month' ? { en: `It's ${THANG_E[t.m]} now.`, zh: `现在是${THANG_Z[t.m]}。` } : { en: `It's ${GIO_E[t.h]}.`, zh: `现在${GIO_Z[t.h]}。` }; }
+      g = `<div class="cot giua cau9"><div class="lenh">${HAI(x.l, 'x1')}</div>${x.q.img ? im(x.q.img, 'a9') : `<div class="doi">${HAI(x.q, 'x4')}</div>`}<div class="tl doi ${st.h ? '' : 'an'}">${a.gio ? dongHo(a.gio, 'be') : ''}${HAI(a, 'x3')}</div></div>`; } }
+    return `<div class="dau">${cot(0)}<div class="d-g">${g}${het && st.x == null ? '<p class="dem">Well done, both teams!</p>' : ''}</div>${cot(1)}</div>`;
+  }, gan(el, s, k, st) {
+    const on = (q, f) => el.querySelectorAll(q).forEach(b => b.onclick = () => dat({ st: { ...st, ...f(b.dataset) } })), p = st.p || [0, 0], c = (b, d) => ({ p: p.map((v, i) => i === b ? Math.max(0, v + d) : v) });
+    on('[data-o9]', d => { const x = s.o[+d.o9], moi = !(st.o || {})[d.o9]; return { x: +d.o9, h: 0, ...(x.may && moi ? { p: p.map(v => v + 1) } : {}) }; }); on('[data-cong]', d => c(+d.cong, st.x != null ? s.o[st.x].d : 1)); on('[data-tru]', d => c(+d.tru, -1));
+    on('[data-doi]', d => { const i = +d.doi, cu = (st.doi || {})[i]; return { doi: { ...(st.doi || {}), [i]: 1 - (cu != null ? cu : i % 2) } }; });
+  } },
+
+  /* chuyển ngữ: Leo chỉ hiểu tiếng Anh, Xiaomei chỉ hiểu tiếng Trung, con đứng giữa */
+  dich: { n: s => s.items.length * 2, ve(s, k) {
+    const i = Math.min(s.items.length - 1, k >> 1), x = s.items[i], mo = k % 2 || k >= s.items.length * 2, E = x.f === 'en';
+    const b = (l, nv, noi) => `<div class="d-b ${l} ${noi ? 'noi' : ''}">${im('nhan-vat/kids_' + nv + '_a')}<div class="bong ${noi || mo ? '' : 'cho'}">${noi || mo ? (l === 'en' ? EN(x.en, x.en.length > 34 ? 'x1' : 'x2') : ZH(x.zh, x.zh.length > 13 ? 'x1' : 'x2')) : '<b>?</b>'}</div></div>`;
+    return `<div class="dich">${b('en', 'leo', E)}<div class="d-gi">${x.kho ? '<p class="sao">⭐</p>' : ''}<span class="mt">${E ? '➡️' : '⬅️'}</span><p class="dem">You!</p><p class="cham-n">${s.items.map((_, j) => `<i class="${j < i ? 'on' : j === i ? 'nay' : ''}"></i>`).join('')}</p></div>${b('zh', 'xiaomei', !E)}</div>`;
+  } },
+
   exit: { n: () => 1, ve: (s, k, st) => { const r = st.r || {}; return `<div class="cot giua"><div class="doi">${EN(s.fr[0].en, 'x3')}${ZH(s.fr[0].zh, 'x3')}</div><div class="cua">${S.kids.map((t, i) => `<button data-r="${i}" class="${r[i] ? 'on' : ''}"><span>${r[i] ? '👋' : '🚪'}</span>${esc(t)}</button>`).join('')}</div></div>`; },
     gan(el, s, k, st) { el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const r = { ...(st.r || {}) }, i = b.dataset.r; r[i] = !r[i]; if (r[i]) S.log = [...S.log, +i]; dat({ st: { ...st, r }, log: S.log }); }); } },
 
