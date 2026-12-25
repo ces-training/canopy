@@ -28,7 +28,7 @@ Bài hát, câu mẫu, câu chuyển ngữ lấy từ khung `canopy-a.json`. Tra
 
 ## Bài hát tự dựng (chị Duyên, 25/12/2026)
 Khuôn: gọi từ vựng (Anh 1 lần, Trung 2 lần) → hát tiếng Anh 2 lượt → hát tiếng Trung 2 lượt, **cùng một giai điệu và nền nhạc**. Không lấy nhạc của video YouTube (của người khác): dùng giai điệu dân gian hết bản quyền, nhạc nền tự tạo, lời của chương trình (cột baihat trong khung). Mẫu: `u1-seven-days` (giai điệu Oh My Darling, Clementine). Giọng hát: máy hát SoulX-Singer (mã nguồn mở Apache 2.0, chạy tại chỗ, 0 đồng) hát đúng nốt và lời; không dùng giọng đọc kéo dài nữa vì bị méo.
-Thêm bài: 1) viết `cong-cu/bai-hat/bai_<mã>.py` (lời, âm, nốt); 2) `hat_may.py` hát và tự chấm nốt, lời, giữ lượt ít lỗi nhất; 3) `hat.py` ghép nhạc và chữ chạy. Có người thật thu thì thay tệp trong `cong-cu/bai-hat/giong/` rồi chạy lại bước 3.
+Thêm bài: 1) viết `cong-cu/bai-hat/bai_<mã>.py` (lời, âm, nốt); 2) `hat_may.py` hát và tự chấm nốt, lời, giữ lượt ít lỗi nhất (có bắt cả âm tiết thừa sau chữ cuối câu, vd "Monday" + "cây"); 3) `hat.py` ghép nhạc và chữ chạy. Có người thật thu thì thay tệp trong `cong-cu/bai-hat/giong/` rồi chạy lại bước 3.
 
 ## Phím
 → hoặc cách: tiếp · ← lùi · R gọi con ít nói nhất · T đếm giờ · D bút · B bảng trắng · F “Look at me!” · N gợi ý cho cô · O toàn buổi (bỏ trang, thêm trang của cô) · P ẩn/hiện pinyin · Z hoàn tác lượt nói. Bấm tên con = +1 lượt, giữ Shift = bớt.

@@ -24,14 +24,23 @@ def ban(loi, l):
         for i, (_, a, ns) in enumerate(d):
             for j, (n, p) in enumerate(ns):
                 c = i == len(d) - 1 and j == len(ns) - 1; r.append((l + '_' + a, p * B - .16 * c, n, 3 if j else 2))
-                if c: r.append(('<SP>', .16, 0, 1))
-    r.append(('<SP>', .5, 0, 1)); return dict(zip(('phoneme', 'duration', 'note_pitch', 'note_type'), (' '.join(map(str, x)) for x in zip(*r))))
+                if c: r.append(('<SP>', .16 if d is not loi[-1] else 1.0, 0, 1))
+    return dict(zip(('phoneme', 'duration', 'note_pitch', 'note_type'), (' '.join(map(str, x)) for x in zip(*r))))
 m = SoulXSinger(load_config('soulxsinger/config/soulxsinger.yaml')); m.load_state_dict(torch.load(CK, weights_only=True, map_location='cpu', mmap=True)['state_dict'], strict=True, assign=True); m.eval()
 dp = DataProcessor(480, SR, 'soulxsinger/utils/phoneme/phone_set.json', 'cpu')
 D_ = glob.glob(MAU + '/sherpa-onnx-sense*/')[0]
 R = {l: sherpa_onnx.OfflineRecognizer.from_sense_voice(model=D_ + 'model.int8.onnx', tokens=D_ + 'tokens.txt', language=l, use_itn=False) for l in ('en', 'zh')}
 def nghe(a, l):
     s = R[l].create_stream(); s.accept_waveform(16000, resample_poly(np.r_[np.zeros(2400), a, np.zeros(2400)], 2, 3).astype(np.float32)); R[l].decode_stream(s); return s.result.text
+def du_am(a, loi):
+    """máy hay bật thêm một âm tiết sau chữ cuối câu (vd "Monday" + "cây"): đang ngân thì tắt hẳn rồi lại to lên, trước khi câu sau bắt đầu"""
+    from scipy.signal import butter, sosfilt
+    W = 240; a = sosfilt(butter(4, 1200, fs=SR, output='sos'), a); e = 20 * np.log10(np.sqrt((a[:len(a) // W * W].reshape(-1, W).astype(float) ** 2).mean(1)) + 1e-6); t = DAU; r = []
+    for k, d in enumerate(loi):
+        T = [sum(p for _, p in x[2]) * B for x in d]; s = t + sum(T[:-1]) + .12; t += sum(T); f = t - .06 if k < len(loi) - 1 else len(a) / SR
+        w = e[int(s * 100):int(f * 100)]; im = np.where(w < -40)[0]
+        if len(im) and im[0] > 0 and w[im[0]:].max() > -33: r.append((d[-1][0], round(s + im[0] / 100, 2)))
+    return r
 def kiem(a, loi, l):
     """điểm = số chữ máy nghe sai + số nốt lệch quá 50 cent"""
     a = a.astype(float); f, _ = pw.harvest(a, SR, f0_floor=90, f0_ceil=800); t = DAU; sai = []; loi_ = []; x0 = DAU
@@ -43,16 +52,19 @@ def kiem(a, loi, l):
                 t += p * B
         g = nghe(a[int((x0 - .1) * SR):int((t + .05) * SR)], l); x0 = t; loc = lambda s: ''.join(q for q in s.lower() if q.isalnum())
         if loc(g) != loc(''.join(x[0] for x in d)): loi_.append(g)
-    return len(sai) + 3 * len(loi_), sai, loi_
+    thua = du_am(a, loi)
+    return len(sai) + 3 * len(loi_) + 5 * len(thua), sai, loi_, thua
 os.makedirs(DAY + '/giong', exist_ok=True)
 for duoi, v in GIONG:
     w, _ = sf.read(f'{MAU}/mau_{v}.wav', dtype='float32')
     for l, loi in (('en', BAI_.EN), ('zh', BAI_.ZH)):
+        if l not in os.environ.get('TIENG', 'en,zh'): continue
         tot = None
-        for h in range(LUOT if not duoi else 1):
+        for h in range(LUOT):
             p = dp.process(json.load(open(f'{MAU}/mau_{v}.json')), None); W = torch.tensor(w)[None]; k = min(p['mel2note'].shape[1], W.shape[1] // 480); p['mel2note'] = p['mel2note'][:, :k]; p['waveform'] = W[:, :k * 480]
             torch.manual_seed(h); t0 = time.time()
             with torch.no_grad(): a = m.infer(dict(prompt=p, target=dp.process(ban(loi, l), None)), auto_shift=False, pitch_shift=0, n_steps=32, cfg=3, control='score').squeeze().numpy()
             q = kiem(a, loi, l); print(v, l, 'lượt', h, 'điểm lỗi', q, round(time.time() - t0), 's', flush=True)
             if tot is None or q[0] < tot[0]: tot = (q[0], a)
+            if not q[0]: break
         sf.write('/tmp/g.wav', tot[1], SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/g.wav', '-b:a', '128k', f"{DAY}/giong/{BAI_.BAI['ma']}-{l}{duoi}.mp3"], check=True)
