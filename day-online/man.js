@@ -202,7 +202,7 @@ const HATP = (() => {
     const F = window.PHIM && PHIM[ma]; if (!F) return false; const m = o.querySelector('.bh-man'); let c = m.querySelector('canvas'); if (!c) { m.innerHTML = '<canvas aria-label="Phim hoạt hình của bài hát"></canvas><p class="bh-doi">⏳</p>'; c = m.firstChild; }
     if (!PM[ma]) { PM[ma] = {}; const chu = H().tl.map(x => (x.zh || '') + (x.s ? x.s.map(y => y[0]).join('') : '')).join('') + '用中文唱真棒一二三四五六天', fo = [["800 60px 'Baloo 2'", 'Aa'], ["800 60px 'Noto Sans SC'", chu], ["600 30px 'Be Vietnam Pro'", 'aīíǐìǒǔ']].map(x => document.fonts.load(...x).catch(() => 0)); Promise.all([PHIMM.doi(F.anh, p => duong(p + '.webp')), Promise.race([Promise.all(fo), new Promise(z => setTimeout(z, 4000))])]).then(([A]) => { PM[ma].A = A; cvs = null; if (o && a) canh(a.currentTime); }); }
     if (!PM[ma].A) return true; const r = m.getBoundingClientRect(), k = Math.min(devicePixelRatio || 1, 1920 / r.width), W = Math.max(2, Math.round(r.width * k)), h = Math.max(2, Math.round(r.height * k)); m.querySelector('.bh-doi')?.remove();
-    if (c.width !== W || c.height !== h) { c.width = W; c.height = h; } if (cvs !== c) { cvs = c; pv = PHIMM.may(c, PM[ma].A, c); }
+    if (c.width !== W || c.height !== h) { c.width = W; c.height = h; } if (cvs !== c) { cvs = c; pv = PHIMM.may(c, PM[ma].A, c); pv.san(); }
     const q = h / 900; pv.W = W / q; pv.g.setTransform(q, 0, 0, q, W / 2, 0); pv.g.save(); try { F.ve(pv, t, H().tl, { py: !document.body.classList.contains('khong-py') }); } catch (e) { console.warn('phim', t, e.message); } for (let i = 0; i < 12; i++) pv.g.restore();
     o.querySelector('.bh-th i').style.width = t / H().dai * 100 + '%'; return true;
   }
@@ -221,7 +221,9 @@ const HATP = (() => {
     o.querySelector('.bh-th i').style.width = t / H().dai * 100 + '%';
   }
   function nut() { if (!o) return; o.querySelector('.bh-p').textContent = a && !a.paused ? '❚❚' : '▶'; o.classList.toggle('chay', !!a && !a.paused); o.querySelector('.bh-g').classList.toggle('tat', !giong); o.querySelector('.bh-g span').textContent = giong ? 'on' : 'off'; }
-  function vong() { if (!a) return; if (!document.body.contains(o)) { const m = document.querySelector('.bh'); if (!m) { a.pause(); return; } } canh(a.currentTime); if (!a.paused) requestAnimationFrame(vong); }
+  /* giây của bài hát trên một số máy nhảy từng nấc: đi theo đồng hồ máy cho hình trôi êm, chỉ kéo nhẹ về đúng tiếng */
+  let dh = null; function giay() { const t = a.currentTime, n = performance.now() / 1000; if (a.paused || !dh || dh.a !== a) { dh = { a, t, n }; return t; } let x = dh.t + (n - dh.n); const l = t - x; x = Math.abs(l) > .15 ? t : x + l * .06; dh.t = Math.max(Math.abs(l) > .15 ? 0 : dh.t, x); dh.n = n; return dh.t; }
+  function vong() { if (!a) return; if (!document.body.contains(o)) { const m = document.querySelector('.bh'); if (!m) { a.pause(); return; } } canh(giay()); if (!a.paused) requestAnimationFrame(vong); }
   function phat() { cho.then(() => a.play()).then(() => { nut(); vong(); }).catch(() => bao('Chưa phát được bài hát, cô bấm lại nhé.')); }
   function nhay(l) { const tl = H().tl, x = l === 'tu' ? tl.find(y => y.k === 'tu') : tl.find(y => y.k === 'dem' && y.l === l); cu = ''; gio(x.t).then(phat); }
   return { gan(e, m) {

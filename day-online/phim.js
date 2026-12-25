@@ -40,6 +40,8 @@ const PHIMM = (() => {
       }
       g.restore();
     };
+    /* vẽ sẵn các nét mặt lúc rảnh, để tới câu hát đầu tiên máy không bị khựng */
+    P.san = () => { const v = []; for (const k in MAT) if (A[k] && A[k].width) for (const nh of [0, 1]) for (let m = 0; m <= 5; m++) v.push([k, { m: m / 5, nh }]); const q = () => { const h = performance.now() + 8; while (v.length && performance.now() < h) P.mat(...v.shift()); if (v.length) setTimeout(q, 30); }; q(); };
     P.bong = (x, y, w, a = .16) => { g.fillStyle = `rgba(40,25,15,${a})`; g.beginPath(); g.ellipse(x, y, w, w * .16, 0, 0, 7); g.fill(); };
     P.o = (x, y, a, b, mau, vien = 5, r = 0) => { g.beginPath(); g.ellipse(x, y, Math.max(0, a), Math.max(0, b), r, 0, 7); if (mau) { g.fillStyle = mau; g.fill(); } if (vien) { g.strokeStyle = K; g.lineWidth = vien; g.stroke(); } };
     P.h = (x, y, w, h, r, mau, vien = 5) => { g.beginPath(); g.roundRect(x, y, w, h, r); if (mau) { g.fillStyle = mau; g.fill(); } if (vien) { g.strokeStyle = K; g.lineWidth = vien; g.stroke(); } };

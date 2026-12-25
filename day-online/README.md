@@ -34,6 +34,7 @@ Thêm bài: 1) viết `cong-cu/bai-hat/bai_<mã>.py` (lời, âm, nốt); 2) `ha
 Bài có `day-online/phim/<mã>.js` thì trang hát chiếu phim hoạt hình thay cho màn chữ; bài chưa có phim vẫn dùng màn chữ cũ. `phim.js` là máy dựng (nhân vật chớp mắt, hát khớp lời, uốn người, khói, pháo giấy, lời chạy chữ, cờ bảy ngày); mỗi phim chỉ viết cảnh theo mốc của `bai-hat.js`.
 Yêu cầu của chị: hình minh hoạ ĐÚNG nội dung lời hát, dùng nhân vật và tranh có sẵn, mỗi lượt hát một câu chuyện nhỏ có yếu tố bất ngờ hoặc gây cười, không lặp cảnh.
 Tốc độ cho trẻ (chị Duyên chốt 25/12/2026, bản nhịp 100 bị nhanh quá): hát nhịp 72 (khoảng 0,42 giây một tiếng ngắn), từ đọc chậm 0,86 và câu dài 0,78 so với giọng gốc, sau mỗi lượt đọc nghỉ ít nhất 0,9 giây để con nhắc lại; câu dài thì từng từ sáng lên theo lời đọc; tiếng động rơi đúng lúc hát phải nhỏ. Muốn đổi nhanh chậm thì sửa `bpm` trong bai_*.py rồi cho máy HÁT LẠI, không kéo giãn giọng; hình tự khớp theo.
+Chuyển động cho trẻ (chị Duyên góp ý 26/12/2026): không lia máy nhanh rồi khựng, không rung cả khung hình lúc đang hát. Cảnh nền đứng yên, nhân vật chạy qua thật đều; muốn nhấn từ nào thì cho vật của từ đó to lên nhẹ.
 Làm bài mới: 1) hat.py; 2) viết `phim/<mã>.js` và danh sách tiếng động `tieng`; 3) `tieng.py <mã>` trộn tiếng động tự tạo; 4) `quay.js <mã> thu - 320x180` vẽ thử mọi khung (phải 0 lỗi, thử cả 368x160 và 240x180); 5) `quay.js <mã> phim <tệp.mp4>` nếu cần tệp video. Hình diễn viên đã tách nền ở `tai-nguyen/cp/phim/`.
 
 ## Phím
