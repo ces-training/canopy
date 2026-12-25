@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""BƯỚC 1 – máy HÁT thật (không phải giọng đọc bị kéo): SoulX-Singer, mã nguồn mở Apache 2.0, chạy tại chỗ, 0 đồng.
+Nhận đúng nốt + đúng lời của tệp bai_*.py, ra giọng hát không nhạc ở cong-cu/bai-hat/giong/<mã>-<en|zh>[-2].mp3.
+Giọng mẫu là giọng máy Kokoro (tạo bằng mau_giong.py), KHÔNG dùng giọng ca sĩ hay người thật nào khi chưa được phép.
+Chạy: python hat_may.py bai_u1_seven_days <thư mục mã SoulX-Singer> <model.pt> <thư mục giọng mẫu> [số lượt]
+Cài: git clone github.com/Soul-AILab/SoulX-Singer; model.pt (2,8 GB) ở huggingface.co/Soul-AILab/SoulX-Singer;
+  python 3.11 + torch==2.5.1 torchaudio==2.5.1 "numpy<2" librosa transformers==4.41.2 omegaconf einops accelerate soundfile pyworld sherpa-onnx "setuptools<81"
+Máy 2 nhân, 7 GB nhớ: khoảng 3 phút cho 15 giây hát."""
+import sys, os, json, importlib, subprocess, time, glob, numpy as np
+DAY = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, DAY)
+BAI_ = importlib.import_module(sys.argv[1]); MA, CK, MAU = map(os.path.abspath, sys.argv[2:5]); LUOT = int(sys.argv[5]) if len(sys.argv) > 5 else 2
+sys.path.insert(0, MA); os.chdir(MA)
+import torch, soundfile as sf, pyworld as pw, sherpa_onnx
+from scipy.signal import resample_poly
+from soulxsinger.utils.file_utils import load_config
+from soulxsinger.models.soulxsinger import SoulXSinger
+from soulxsinger.utils.data_processor import DataProcessor
+SR = 24000; B = 60 / BAI_.BAI['bpm']; DAU = .6
+GIONG = [('', 'zf_xiaoyi'), ('-2', 'af_heart')]  # giọng chính, giọng phụ hoà vào lượt 2
+def ban(loi, l):
+    """bảng nốt: loại 1 = nghỉ, 2 = âm mới, 3 = luyến; cuối câu chừa 0,16 giây lấy hơi"""
+    r = [('<SP>', DAU, 0, 1)]
+    for d in loi:
+        for i, (_, a, ns) in enumerate(d):
+            for j, (n, p) in enumerate(ns):
+                c = i == len(d) - 1 and j == len(ns) - 1; r.append((l + '_' + a, p * B - .16 * c, n, 3 if j else 2))
+                if c: r.append(('<SP>', .16, 0, 1))
+    r.append(('<SP>', .5, 0, 1)); return dict(zip(('phoneme', 'duration', 'note_pitch', 'note_type'), (' '.join(map(str, x)) for x in zip(*r))))
+m = SoulXSinger(load_config('soulxsinger/config/soulxsinger.yaml')); m.load_state_dict(torch.load(CK, weights_only=True, map_location='cpu', mmap=True)['state_dict'], strict=True, assign=True); m.eval()
+dp = DataProcessor(480, SR, 'soulxsinger/utils/phoneme/phone_set.json', 'cpu')
+D_ = glob.glob(MAU + '/sherpa-onnx-sense*/')[0]
+R = {l: sherpa_onnx.OfflineRecognizer.from_sense_voice(model=D_ + 'model.int8.onnx', tokens=D_ + 'tokens.txt', language=l, use_itn=False) for l in ('en', 'zh')}
+def nghe(a, l):
+    s = R[l].create_stream(); s.accept_waveform(16000, resample_poly(np.r_[np.zeros(2400), a, np.zeros(2400)], 2, 3).astype(np.float32)); R[l].decode_stream(s); return s.result.text
+def kiem(a, loi, l):
+    """điểm = số chữ máy nghe sai + số nốt lệch quá 50 cent"""
+    a = a.astype(float); f, _ = pw.harvest(a, SR, f0_floor=90, f0_ceil=800); t = DAU; sai = []; loi_ = []; x0 = DAU
+    for d in loi:
+        for x in d:
+            for n, p in x[2]:
+                w = f[int((t + p * B * .35) / .005):int((t + p * B * .75) / .005)]; w = w[w > 0]; c = 1200 * np.log2(np.median(w) / (440 * 2 ** ((n - 69) / 12))) if len(w) else 9999
+                if abs(c) > 50: sai.append((x[0], round(c)))
+                t += p * B
+        g = nghe(a[int((x0 - .1) * SR):int((t + .05) * SR)], l); x0 = t; loc = lambda s: ''.join(q for q in s.lower() if q.isalnum())
+        if loc(g) != loc(''.join(x[0] for x in d)): loi_.append(g)
+    return len(sai) + 3 * len(loi_), sai, loi_
+os.makedirs(DAY + '/giong', exist_ok=True)
+for duoi, v in GIONG:
+    w, _ = sf.read(f'{MAU}/mau_{v}.wav', dtype='float32')
+    for l, loi in (('en', BAI_.EN), ('zh', BAI_.ZH)):
+        tot = None
+        for h in range(LUOT if not duoi else 1):
+            p = dp.process(json.load(open(f'{MAU}/mau_{v}.json')), None); W = torch.tensor(w)[None]; k = min(p['mel2note'].shape[1], W.shape[1] // 480); p['mel2note'] = p['mel2note'][:, :k]; p['waveform'] = W[:, :k * 480]
+            torch.manual_seed(h); t0 = time.time()
+            with torch.no_grad(): a = m.infer(dict(prompt=p, target=dp.process(ban(loi, l), None)), auto_shift=False, pitch_shift=0, n_steps=32, cfg=3, control='score').squeeze().numpy()
+            q = kiem(a, loi, l); print(v, l, 'lượt', h, 'điểm lỗi', q, round(time.time() - t0), 's', flush=True)
+            if tot is None or q[0] < tot[0]: tot = (q[0], a)
+        sf.write('/tmp/g.wav', tot[1], SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/g.wav', '-b:a', '128k', f"{DAY}/giong/{BAI_.BAI['ma']}-{l}{duoi}.mp3"], check=True)
