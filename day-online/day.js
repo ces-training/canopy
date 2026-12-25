@@ -11,21 +11,24 @@ const luu = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return
 const Q = new URLSearchParams(location.search), CO = Q.has('co'), $ = (s, r) => (r || document).querySelector(s), app = $('#app');
 /* routine cố định của mọi buổi (chị Duyên, 25/12/2026) */
 const PHAN = [['Sing', '唱一唱'], ['Words', '词语'], ['Sentences', '句子'], ['Practice', '练习'], ['Talk', '说一说'], ['Team', '比一比'], ['Read', '读书'], ['Translate', '翻译'], ['Bye', '再见']];
+/* không cho trình duyệt tự dịch: dịch là mất chữ Hán, pinyin và tên các con */
+document.documentElement.setAttribute('translate', 'no'); document.documentElement.classList.add('notranslate');
 let S = null, KENH = null, net = [], anBut = true, dhT = null, dhC = 0, ghi = doc('cday-ghi', false);
-try { KENH = new BroadcastChannel('cday'); KENH.onmessage = e => { const m = e.data; if (m.b !== (S && S.b)) return; if (m.dh != null) { if (!CO) demGio(m.dh); return } S = doc('cday2-' + S.b, S); ve(); } } catch (e) { }
+try { KENH = new BroadcastChannel('cday'); KENH.onmessage = e => { const m = e.data; if (m.b !== (S && S.b)) return; if (m.dh != null) { if (!CO) demGio(m.dh); return } S = doc('cday3-' + S.b, S); ve(); } } catch (e) { }
 const anhCo = () => doc('cday-anh', {}), riengCo = () => doc('cday-rieng-' + S.b, []);
 const gui = x => { try { KENH && KENH.postMessage({ b: S.b, ...x }) } catch (e) { } };
 
 /* ---------- trạng thái ---------- */
 function moBuoi(b) {
-  S = { b, i: 0, k: 0, st: {}, kids: doc('cday-lop', window.MAU || []), log: [], bo: BAI[b].s.map((s, i) => s.du ? 'g' + i : 0).filter(Boolean), t0: 0, py: 1, sts: {}, ...doc('cday2-' + b, {}) };
+  S = { b, i: 0, k: 0, st: {}, kids: doc('cday-lop', window.MAU || []), log: [], bo: goc(b).filter(s => s.du).map(s => s.id), t0: 0, py: 1, sts: {}, ...doc('cday3-' + b, {}) };
   S.kids = doc('cday-lop', S.kids); if (S.t0 && Date.now() - S.t0 > 3 * 36e5) { S.t0 = 0; S.i = S.k = 0; S.log = []; S.st = {}; S.sts = {}; }
   ve();
 }
-const ghiS = () => { luu('cday2-' + S.b, S); gui({}); };
+const ghiS = () => { luu('cday3-' + S.b, S); gui({}); };
 function dat(p) { Object.assign(S, p); S.sts[trang().id] = S.st; ghiS(); ve(); }
 /* danh sách trang = bài + trang riêng cô chèn, trừ trang cô bỏ qua */
-function tatCa() { const a = BAI[S.b].s.map((s, i) => ({ ...s, id: 'g' + i })); riengCo().forEach(r => { const j = a.findIndex(x => x.id === r.sau); a.splice(j < 0 ? a.length : j + 1, 0, { t: 'own', p: j < 0 ? 8 : a[j].p, min: r.min || 3, vai: 'co', how: 'look', h: { en: '', zh: '' }, n: { lam: ['Trang riêng của cô.'] }, ...r }); }); return a; }
+const goc = b => { const d = {}; return BAI[b].s.map(s => ({ ...s, id: 'g' + s.t + (d[s.t] = (d[s.t] || 0) + 1) })); };
+function tatCa() { const a = goc(S.b); riengCo().forEach(r => { const j = a.findIndex(x => x.id === r.sau); a.splice(j < 0 ? a.length : j + 1, 0, { t: 'own', p: j < 0 ? 8 : a[j].p, min: r.min || 3, vai: 'co', how: 'look', h: { en: '', zh: '' }, n: { lam: ['Trang riêng của cô.'] }, ...r }); }); return a; }
 const dung = () => tatCa().filter(s => !S.bo.includes(s.id));
 const trang = () => { const a = dung(); S.i = Math.max(0, Math.min(S.i, a.length - 1)); return a[S.i]; };
 const nhip = s => MAN[s.t].n(s, BAI[S.b]);
@@ -72,7 +75,7 @@ function ve() {
   const s = trang(), bai = BAI[S.b], a = dung(), h = HOW[s.how], m = MAN[s.t]; document.body.className = 'day' + (S.py ? '' : ' khong-py'); document.documentElement.lang = 'en';
   if (!$('#san')) app.innerHTML = `<header id="tren"></header><main id="san"><div id="hop"></div></main><aside id="ghi"></aside><footer id="duoi"></footer>`;
   const md = Math.min(...S.kids.map((_, i) => luot(i)));
-  $('#tren').innerHTML = `<a class="logo" href="#" data-x="nha" aria-label="Danh sách buổi">${im('cp/nhan-vat/thay_nam_mat')}</a><nav>${PHAN.map((p, i) => { const co = a.findIndex(x => x.p === i); return `<button data-p="${co}" class="${s.p === i ? 'nay' : i < s.p ? 'qua' : ''}" ${co < 0 ? 'disabled' : ''}><b>${p[0]}</b><span>${p[1]}</span></button>`; }).join('')}</nav><span id="dem" hidden></span>`;
+  $('#tren').innerHTML = `<a class="logo" href="#" data-x="nha" aria-label="Danh sách buổi">${im('cp/nhan-vat/thay_nam_mat')}</a><nav>${PHAN.map((p, i) => { const co = a.findIndex(x => x.p === i && x.t !== 'cover'); return `<button data-p="${co}" class="${s.t === 'cover' ? '' : s.p === i ? 'nay' : i < s.p ? 'qua' : ''}" ${co < 0 ? 'disabled' : ''}><b>${p[0]}</b><span>${p[1]}</span></button>`; }).join('')}</nav><span id="dem" hidden></span>`;
   if (dhT || dhC) { const e = $('#dem'); e.hidden = false; e.textContent = Math.floor(dhC / 60) + ':' + String(Math.max(0, dhC) % 60).padStart(2, '0'); }
   const bia = s.t === 'cover' || s.t === 'own';
   $('#hop').innerHTML = `<div class="tieu ${bia ? 'bia' : ''}">${bia ? '<div></div>' : `<div class="t-chu">${EN(s.h.en, 'x2')}${ZH(s.h.zh, 'x1')}</div>`}<div class="cach"><span>${h[0]}</span><div><b>${h[1]}</b><i>${h[2]}</i></div></div></div><section class="nd ${s.t}">${m.ve(s, S.k, S.st, bai)}</section>${S.bang ? '<div class="bang-trang"></div>' : ''}${anBut ? '' : `<canvas id="but" width="1280" height="620"></canvas><div class="mau-but">${['#D3222A', '#1B5FC1', '#14503A', '#F2A900'].map(c => `<button data-m="${c}" style="background:${c}" class="${c === mauBut ? 'on' : ''}" aria-label="Màu bút"></button>`).join('')}<button data-xoa="1" aria-label="Xoá nét">⌫</button></div>`}`;

@@ -25,7 +25,7 @@ const chonTen = (x, on) => `<div class="ten-ds">${S.kids.map((k, i) => `<button 
 const chuTruyen = (s, bai) => s.sc || bai.truyen[s.ref];
 
 const MAN = {
-  cover: { n: () => 1, ve: s => `<div class="cover"><div class="c-anh">${im(s.img)}</div><div class="c-chu"><p class="unit">Unit ${BAI[S.b].u}</p>${EN(s.h.en, 'x4')}${ZH(s.h.zh, 'x3')}<div class="the-nho">${HAI(s.q, 'x1')}</div></div></div>` },
+  cover: { n: () => 1, ve: s => `<div class="cover"><div class="c-anh">${im(s.img)}</div><div class="c-chu"><p class="unit">Unit ${BAI[S.b].u}</p>${EN(s.h.en, 'x4')}${ZH(s.h.zh, 'x3')}<div class="the-nho">${HAI(s.q, 'x1')}</div><button class="nut-hat" data-hat="1"><span>▶</span>Sing with me!<i>我们一起唱！</i></button></div></div>`, gan(el) { el.querySelector('[data-hat]').onclick = () => di(dung().findIndex(x => x.t === 'song')); } },
 
   today: { n: s => s.show.length * 2, ve(s, k) {
     const t = homNay(), i = Math.min(s.show.length - 1, k >> 1), hien = k % 2 || k >= s.show.length * 2, w = s.show[i];

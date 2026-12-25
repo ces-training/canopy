@@ -7,9 +7,9 @@
 
   /* ===== Hát và xem ===== */
   {"t":"cover","p":0,"min":0,"vai":"co","how":"find","img":"canh/u1/sc_R1","h":{"en":"What Day Is It?","zh":"今天星期几？"},"q":{"en":"Find a blanket for our play!","zh":"找一条毯子，我们演故事！"},"n":{"lam":["Đón từng con. Con mang ra một cái chăn nhỏ, một tờ lịch hoặc đồng hồ để lát nữa diễn."],"noi":["Today we are actors!"]}},
-  {"t":"today","p":0,"min":1,"vai":"con","how":"say","show":["day","month","time"],"h":{"en":"Ask your teacher!","zh":"你们问，老师回答！"},"n":{"lam":["Đổi vai: các con hỏi, cô trả lời. Cô cố tình trả lời sai một câu cho con bắt lỗi."],"noi":["It’s Sunday today! No?","今天星期天！不对吗？"],"nhe":"Cô mấp máy môi câu hỏi, con nói thành tiếng."}},
   {"t":"song","p":0,"min":3,"vai":"con","how":"stand","yt":"vcMmiR7jWQc","l":"en","ten":"Days Of The Week","h":{"en":"Sing with me!","zh":"我们一起唱！"},"viec":[{"ic":"🗳","en":"Sing loud, quiet or fast!","zh":"大声唱，小声唱，快一点儿唱！"}],"n":{"lam":["Con đứng dậy hát và làm động tác. Cô hát cùng, quay mặt vào camera.","Lượt 2 (nếu còn giờ): cô tắt tiếng ở một câu để các con hát tiếp."],"nhe":"Con chỉ làm động tác, hát từ cuối câu."}},
   {"t":"song","p":0,"min":4,"vai":"co","how":"listen","yt":"rYDH8fEsqac","l":"zh","ten":"现在几点了？ (Little Fox)","h":{"en":"Watch and listen","zh":"看一看，听一听"},"viec":[{"ic":"✏️","en":"You hear a time? Write the number.","zh":"听见几点，就写数字。"}],"n":{"lam":["Giao việc nghe TRƯỚC khi bấm phát. Dừng video 1–2 lần để hỏi, không xem một mạch.","Xem xong, hai con nói điều mình nghe được, các bạn giơ ngón cái nếu đồng ý."],"noi":["What did you hear?","你听见了什么？"]}},
+  {"t":"today","p":0,"min":1,"vai":"con","how":"say","show":["day","month","time"],"h":{"en":"Ask your teacher!","zh":"你们问，老师回答！"},"n":{"lam":["Đổi vai: các con hỏi, cô trả lời. Cô cố tình trả lời sai một câu cho con bắt lỗi."],"noi":["It’s Sunday today! No?","今天星期天！不对吗？"],"nhe":"Cô mấp máy môi câu hỏi, con nói thành tiếng."}},
   {"t":"mood","p":0,"min":3,"vai":"co","how":"fingers","h":{"en":"How are you today?","zh":"你今天怎么样？"},"n":{"lam":["Con giơ số và diễn luôn nét mặt đó. Khởi động cho phần đóng kịch."],"noi":["Show me your hungry face!"]},"du":1},
 
   /* ===== Từ vựng ===== */

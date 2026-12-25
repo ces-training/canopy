@@ -7,9 +7,9 @@
 
   /* ===== Hát và xem ===== */
   {"t":"cover","p":0,"min":0,"vai":"co","how":"find","img":"cp/tu/what_time","h":{"en":"What Time Is It?","zh":"现在几点？"},"q":{"en":"Find a clock at home.","zh":"找一找你家的钟。"},"n":{"lam":["Đón từng con. Con tìm đồng hồ thật trong nhà và giơ lên hoặc chỉ cho cô xem."],"noi":["Wow, a big clock!"]}},
-  {"t":"today","p":0,"min":1,"vai":"co","how":"say","show":["day","time"],"h":{"en":"What time is it now?","zh":"现在几点？"},"n":{"lam":["Hỏi giờ thật lúc này. Nếu đang giữa giờ, cô nói giờ chẵn gần nhất rồi đi tiếp.","Mời một con làm “cô giáo” hỏi cả lớp."],"noi":["Look at your clock.","你看钟。"],"nhe":"Con chỉ nói con số."}},
   {"t":"song","p":0,"min":3,"vai":"con","how":"stand","yt":"NWKDy67BbwA","l":"zh","ten":"星期歌","h":{"en":"Sing with me!","zh":"我们一起唱！"},"viec":[{"ic":"🖐","en":"You hear a day? Show the number.","zh":"听见星期几，就用手指回答。"},{"ic":"☀️","en":"Sunday = big sun!","zh":"星期天＝大太阳！"}],"n":{"lam":["Con đứng dậy hát và làm động tác. Cô hát cùng, quay mặt vào camera.","Lượt 2 (nếu còn giờ): cô tắt tiếng ở một câu để các con hát tiếp."],"nhe":"Con chỉ làm động tác, hát từ cuối câu."}},
   {"t":"song","p":0,"min":4,"vai":"co","how":"listen","yt":"HPI5qgW9GcE","l":"zh","ten":"时间歌 现在几点？","h":{"en":"Watch and listen","zh":"看一看，听一听"},"viec":[{"ic":"✏️","en":"You hear a time? Write the number.","zh":"听见几点，就写数字。"}],"n":{"lam":["Giao việc nghe TRƯỚC khi bấm phát. Dừng video 1–2 lần để hỏi, không xem một mạch.","Xem xong, hai con nói điều mình nghe được, các bạn giơ ngón cái nếu đồng ý."],"noi":["What did you hear?","你听见了什么？"]}},
+  {"t":"today","p":0,"min":1,"vai":"co","how":"say","show":["day","time"],"h":{"en":"What time is it now?","zh":"现在几点？"},"n":{"lam":["Hỏi giờ thật lúc này. Nếu đang giữa giờ, cô nói giờ chẵn gần nhất rồi đi tiếp.","Mời một con làm “cô giáo” hỏi cả lớp."],"noi":["Look at your clock.","你看钟。"],"nhe":"Con chỉ nói con số."}},
   {"t":"mood","p":0,"min":3,"vai":"co","how":"fingers","h":{"en":"How are you today?","zh":"你今天怎么样？"},"n":{"lam":["Một con hỏi, cả lớp giơ số. Cô chỉ nối thêm một câu với hai con."],"kho":"Con nói thêm lý do bằng một từ hoặc một động tác."},"du":1},
 
   /* ===== Từ vựng ===== */
