@@ -13,6 +13,6 @@ ZH = [
  [("今", 'jin1', [(D4, .5)]), ("天", 'tian1', [(FS4, .5)]), ("星", 'xing1', [(E4, .5)]), ("期", 'qi1', [(E4, .5)]), ("几？", 'ji3', [(A3, 1)]), ("星", 'xing1', [(CS4, .5)]), ("期", 'qi1', [(E4, .5)]), ("一！", 'yi1', [(D4, 2)])]]
 PYZ = ["Xīngqī yī èr sān sì wǔ,", "xīngqīliù hé xīngqītiān,", "yí ge xīngqī yǒu qī tiān,", "jīntiān xīngqī jǐ? Xīngqīyī!"]
 CHORD = ['D', 'D', 'D', 'A', 'A', 'D', 'A', 'D']
-BAI = dict(ma='u1-seven-days', bpm=100, ten=dict(en='Seven Days', zh='一个星期七天'),
+BAI = dict(ma='u1-seven-days', bpm=72, ten=dict(en='Seven Days', zh='一个星期七天'),
   tu=[(e, z, 'cp/tu/' + (e.lower() if e != 'Sunday' else 'on_sunday')) for e, z in zip('Monday Tuesday Wednesday Thursday Friday Saturday Sunday'.split(), '星期一 星期二 星期三 星期四 星期五 星期六 星期天'.split())]
      + [('week', '星期', 'cp/tu/week'), ('What day is it today?', '今天星期几？', 'cp/tu/what_day')])

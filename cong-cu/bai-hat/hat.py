@@ -44,18 +44,20 @@ def nen(o, t0, loi, mel=.10, nhip=8):
     for d in loi:
         for s in d:
             for n, p in s[2]: cong(o, chuong(n, max(.5, p * B * 1.3), mel), t); t += p * B
-def doc(f):
-    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout; a = np.frombuffer(r, np.float32).astype(float); i = np.where(abs(a) > .01)[0]; a = a[max(0, i[0] - 500):i[-1] + 1500]; return a * .15 / (np.sqrt(np.mean(a[abs(a) > .02] ** 2)) + 1e-9)
+def doc(f, cham=1.):
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-af', f'rubberband=tempo={cham}:pitchq=quality:formant=preserved', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout; a = np.frombuffer(r, np.float32).astype(float); i = np.where(abs(a) > .01)[0]; a = a[max(0, i[0] - 500):i[-1] + 1500]; return a * .15 / (np.sqrt(np.mean(a[abs(a) > .02] ** 2)) + 1e-9)
 
 s = subprocess.check_output(['node', '-e', 'global.window={};require("./canopy-data.js");console.log(JSON.stringify(window.SD.aumap))']); AU = json.loads(s)
 tong = np.zeros(SR * 180); giong = np.zeros(SR * 180); TL = []; t = .3
 # mở đầu
 for n, p, x in ((D4, .5, 0), (FS4, .5, .5), (E4, 1, 1), (A3, 1, 2), (CS4, .5, 3), (E4, .5, 3.5), (D4, 2, 4)): cong(tong, chuong(n, 1.2, .13), t + x * B)
 TL.append(dict(k='ten', t=0)); t += 6 * B
+# chậm cho trẻ (chị Duyên, 25/12/2026): đọc chậm, sau MỖI lượt đọc có khoảng lặng đủ để con nhắc lại; câu dài đọc chậm và nghỉ lâu hơn
 for e, z, a in BAI['tu']:
-    TL.append(dict(k='tu', t=round(t, 3), en=e, zh=z, img=a)); [cong(tong, gay(n, 1.2, .08), t) for n in (62, 66, 69)]; t += .15
-    x = doc(AU['en:' + e]); cong(tong, x, t); t += len(x) / SR + .3; TL[-1]['z'] = round(t, 3)
-    x = doc(AU['zh:' + z]); cong(tong, x, t); t += len(x) / SR + .4; TL[-1]['z2'] = round(t, 3); cong(tong, x, t); t += len(x) / SR + .5
+    dai = len(e) > 12; cham = .78 if dai else .86; xe, xz = doc(AU['en:' + e], cham), doc(AU['zh:' + z], cham); nghi = lambda x: max(.9, len(x) / SR * (.95 if dai else .8))
+    TL.append(dict(k='tu', t=round(t, 3), en=e, zh=z, img=a)); [cong(tong, gay(n, 1.2, .08), t) for n in (62, 66, 69)]; t += .5; TL[-1]['e'] = round(t, 3)
+    cong(tong, xe, t); t += len(xe) / SR + nghi(xe); TL[-1]['z'] = round(t, 3)
+    cong(tong, xz, t); t += len(xz) / SR + nghi(xz); TL[-1]['z2'] = round(t, 3); cong(tong, xz, t); t += len(xz) / SR + nghi(xz) + .2
 for l, loi, v1, v2 in (('en', EN, '', '-2'), ('zh', ZH, '', '-2')):
     TL.append(dict(k='dem', t=round(t, 3), l=l, b=B)); [cong(tong, gay(n, .5, .3), t + q * B) for q, n in enumerate((50, 57, 57))]; [cong(tong, lac(.09), t + q * B) for q in range(3)]; t += 2 * B
     a, le, moc = hat(loi, v1, l); b, *_ = hat(loi, v2, l); L_ = max(len(a), len(b)); a = np.pad(a, (0, L_ - len(a))); b = np.pad(b, (0, L_ - len(b)))

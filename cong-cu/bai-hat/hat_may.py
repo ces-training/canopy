@@ -5,8 +5,8 @@ Giọng mẫu là giọng máy Kokoro (tạo bằng mau_giong.py), KHÔNG dùng 
 Chạy: python hat_may.py bai_u1_seven_days <thư mục mã SoulX-Singer> <model.pt> <thư mục giọng mẫu> [số lượt]
 Cài: git clone github.com/Soul-AILab/SoulX-Singer; model.pt (2,8 GB) ở huggingface.co/Soul-AILab/SoulX-Singer;
   python 3.11 + torch==2.5.1 torchaudio==2.5.1 "numpy<2" librosa transformers==4.41.2 omegaconf einops accelerate soundfile pyworld sherpa-onnx "setuptools<81"
-Máy 2 nhân, 7 GB nhớ: khoảng 3 phút cho 15 giây hát."""
-import sys, os, json, importlib, subprocess, time, glob, numpy as np
+Máy 2 nhân, 7 GB nhớ: khoảng 6 phút cho 15 giây hát. Hát cả bài một lượt, rồi chỉ hát lại riêng câu còn lỗi."""
+import sys, os, re, json, importlib, subprocess, time, glob, numpy as np
 DAY = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, DAY)
 BAI_ = importlib.import_module(sys.argv[1]); MA, CK, MAU = map(os.path.abspath, sys.argv[2:5]); LUOT = int(sys.argv[5]) if len(sys.argv) > 5 else 2
 sys.path.insert(0, MA); os.chdir(MA)
@@ -42,29 +42,33 @@ def du_am(a, loi):
         if len(im) and im[0] > 0 and w[im[0]:].max() > -33: r.append((d[-1][0], round(s + im[0] / 100, 2)))
     return r
 def kiem(a, loi, l):
-    """điểm = số chữ máy nghe sai + số nốt lệch quá 50 cent"""
-    a = a.astype(float); f, _ = pw.harvest(a, SR, f0_floor=90, f0_ceil=800); t = DAU; sai = []; loi_ = []; x0 = DAU
+    """chấm từng câu: số nốt lệch quá 50 cent + 3 nếu máy nghe sai chữ + 5 nếu thừa âm cuối câu"""
+    a = a.astype(float); f, _ = pw.harvest(a, SR, f0_floor=90, f0_ceil=800); t = x0 = DAU; r = []; W = SR // 100; thua = du_am(a, loi)
+    loc = lambda s: re.sub(r'(it)\1', r'\1', ''.join(q for q in s.lower() if q.isalnum()))
     for d in loi:
+        sai = []
         for x in d:
             for n, p in x[2]:
                 w = f[int((t + p * B * .35) / .005):int((t + p * B * .75) / .005)]; w = w[w > 0]; c = 1200 * np.log2(np.median(w) / (440 * 2 ** ((n - 69) / 12))) if len(w) else 9999
                 if abs(c) > 50: sai.append((x[0], round(c)))
                 t += p * B
-        g = nghe(a[int((x0 - .1) * SR):int((t + .05) * SR)], l); x0 = t; loc = lambda s: ''.join(q for q in s.lower() if q.isalnum())
-        if loc(g) != loc(''.join(x[0] for x in d)): loi_.append(g)
-    thua = du_am(a, loi)
-    return len(sai) + 3 * len(loi_) + 5 * len(thua), sai, loi_, thua
-os.makedirs(DAY + '/giong', exist_ok=True)
+        g = nghe(a[int((x0 - .1) * SR):int((t + .05) * SR)], l); lech = loc(g) != loc(''.join(x[0] for x in d)); th = [q for q in thua if x0 <= q[1] < t + .9]
+        r.append((len(sai) + 3 * lech + 5 * len(th), sai, g if lech else '', th)); x0 = t
+    return r
+def hat(loi, l, v, h):
+    p = dp.process(json.load(open(f'{MAU}/mau_{v}.json')), None); w, _ = sf.read(f'{MAU}/mau_{v}.wav', dtype='float32'); W = torch.tensor(w)[None]; k = min(p['mel2note'].shape[1], W.shape[1] // 480); p['mel2note'] = p['mel2note'][:, :k]; p['waveform'] = W[:, :k * 480]; torch.manual_seed(h)
+    with torch.no_grad(): return m.infer(dict(prompt=p, target=dp.process(ban(loi, l), None)), auto_shift=False, pitch_shift=0, n_steps=32, cfg=3, control='score').squeeze().numpy().astype(float)
+os.makedirs(DAY + '/giong', exist_ok=True); rms = lambda x: np.sqrt(np.mean(x ** 2) + 1e-12)
 for duoi, v in GIONG:
-    w, _ = sf.read(f'{MAU}/mau_{v}.wav', dtype='float32')
     for l, loi in (('en', BAI_.EN), ('zh', BAI_.ZH)):
         if l not in os.environ.get('TIENG', 'en,zh'): continue
-        tot = None
-        for h in range(LUOT):
-            p = dp.process(json.load(open(f'{MAU}/mau_{v}.json')), None); W = torch.tensor(w)[None]; k = min(p['mel2note'].shape[1], W.shape[1] // 480); p['mel2note'] = p['mel2note'][:, :k]; p['waveform'] = W[:, :k * 480]
-            torch.manual_seed(h); t0 = time.time()
-            with torch.no_grad(): a = m.infer(dict(prompt=p, target=dp.process(ban(loi, l), None)), auto_shift=False, pitch_shift=0, n_steps=32, cfg=3, control='score').squeeze().numpy()
-            q = kiem(a, loi, l); print(v, l, 'lượt', h, 'điểm lỗi', q, round(time.time() - t0), 's', flush=True)
-            if tot is None or q[0] < tot[0]: tot = (q[0], a)
-            if not q[0]: break
-        sf.write('/tmp/g.wav', tot[1], SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/g.wav', '-b:a', '128k', f"{DAY}/giong/{BAI_.BAI['ma']}-{l}{duoi}.mp3"], check=True)
+        tam = f"/tmp/hat_{BAI_.BAI['ma']}-{l}{duoi}_{BAI_.BAI['bpm']}.npy"; t0 = time.time(); a = np.load(tam) if os.path.exists(tam) else hat(loi, l, v, 0); np.save(tam, a); q = kiem(a, loi, l); print(v, l, 'cả bài', q, round(time.time() - t0), 's', flush=True)
+        for i, d in enumerate(loi):  # câu nào còn lỗi thì hát lại riêng câu đó, thay vào giữa hai khoảng lặng
+            s = sum(p for e in loi[:i] for x in e for _, p in x[2]) * B; D = sum(p for x in d for _, p in x[2]) * B
+            for h in range(1, LUOT + 1):
+                if not q[i][0]: break
+                b = hat([d], l, v, h); z = kiem(b, [d], l)[0]; print('   câu', i + 1, 'lượt', h, z, round(time.time() - t0), 's', flush=True)
+                if z[0] < q[i][0]:
+                    c = b[int((DAU - .09) * SR):int((DAU + D - .09) * SR)]; k0 = int((DAU + s - .09) * SR); g = a[k0:k0 + len(c)]; c = c[:len(g)] * np.clip(rms(g) / rms(c[:len(g)]), .6, 1.6); F = int(.02 * SR); e = np.ones(len(c)); e[:F] = np.linspace(0, 1, F); e[-F:] = np.linspace(1, 0, F); a[k0:k0 + len(c)] = c * e + g * (1 - e); q[i] = z
+        np.save(tam.replace('.npy', '-xong.npy'), a); sf.write('/tmp/g.wav', a, SR); print('  xong', l + duoi, [x[0] for x in kiem(a, loi, l)], flush=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/g.wav', '-b:a', '128k', f"{DAY}/giong/{BAI_.BAI['ma']}-{l}{duoi}.mp3"], check=True)
