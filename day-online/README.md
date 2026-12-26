@@ -14,17 +14,23 @@ Link: `day-online/` (danh sách buổi), `day-online/?b=3` (mở thẳng buổi 
 ## Routine cố định, 60 phút (chị Duyên, 25/12/2026)
 | Phần trên màn | Việc | Phút |
 |---|---|---|
-| Sing 唱一唱 | hỏi ngày thật, hát, xem video có việc nghe | 8 |
-| Words 词语 | ôn từ vựng | 6 |
+| Sing 唱一唱 | hỏi ngày thật, hát, xem video có việc nghe | 7 |
+| Words 词语 | thẻ từ đủ theo khung (từ mới + từ ôn), rồi 1–2 trò | 8 |
 | Sentences 句子 | mẫu câu có ô thay từ, so hai tiếng | 7 |
-| Practice 练习 | bài tập: chọn, xếp câu, vận động, viết chữ | 9 |
+| Practice 练习 | bài tập: chọn, xếp câu, vận động, viết chữ | 8 |
 | Talk 说一说 | sân của cô, rồi con nói với bạn | 8 |
-| Team 比一比 | hai đội thi, cả hai đội cùng làm mọi câu | 7 |
-| Read 读书 | đọc truyện: đoán, Anh, Trung, lồng tiếng hoặc diễn | 7 |
+| Team 比一比 | hai đội thi, cả hai đội cùng làm mọi câu | 6 |
+| Read 读书 | đọc truyện: đoán, Anh, Trung, 5 câu hỏi hiểu truyện (buổi 6 thêm diễn vai) | 8 |
 | Translate 翻译 | phiên dịch nhí hai chiều, câu cuối là thử thách | 5 |
 | Bye 再见 | mỗi con nói một câu, khen | 3 |
 
 Bài hát, câu mẫu, câu chuyển ngữ lấy từ khung `canopy-a.json`. Trang `du:1` là trang dự phòng, mặc định ẩn, cô bật ở phím O.
+
+## Thẻ từ, câu hỏi truyện, âm thanh (chị Duyên, 26/12/2026)
+- **Mỗi buổi phải có đủ từ của khung** (cột lop.flash) ở trang `tv`: nhóm từ mới đi từng thẻ, nhóm `on:1` là từ ôn dùng trong bài, chỉ hiện cả bảng. Từ chức năng (which, now, at…) phải có câu mẫu `vd`. Cô ẩn từ bằng nút “Chọn từ”, máy nhớ theo buổi.
+- **Mỗi truyện 5 câu hỏi** ở trang `hieu`: xen câu hỏi Anh và Trung, `c` là số thứ tự câu chứng cứ trong truyện. Không bắt con nhớ: có nút “Look back”. Trả lời xong mới hiện tranh.
+- **Âm thanh**: loa bấm lần nữa là dừng, bấm tiếp hoặc sang trang là im. Thanh dưới có tắt mở mọi tiếng (M), to nhỏ, đọc chậm (S); Bảng của cô cũng tắt mở được. Mở lại buổi thì tiếng luôn bật.
+- Kiểm: `node cong-cu/day-online/thu-tieng.js`.
 
 ## Bài hát tự dựng (chị Duyên, 25/12/2026)
 Khuôn: gọi từ vựng (Anh 1 lần, Trung 2 lần) → hát tiếng Anh 2 lượt → hát tiếng Trung 2 lượt, **cùng một giai điệu và nền nhạc**. Không lấy nhạc của video YouTube (của người khác): dùng giai điệu dân gian hết bản quyền, nhạc nền tự tạo, lời của chương trình (cột baihat trong khung). Mẫu: `u1-seven-days` (giai điệu Oh My Darling, Clementine). Giọng hát: máy hát SoulX-Singer (mã nguồn mở Apache 2.0, chạy tại chỗ, 0 đồng) hát đúng nốt và lời; không dùng giọng đọc kéo dài nữa vì bị méo.
@@ -38,7 +44,7 @@ Chuyển động cho trẻ (chị Duyên góp ý 26/12/2026): không lia máy nh
 Làm bài mới: 1) hat.py; 2) viết `phim/<mã>.js` và danh sách tiếng động `tieng`; 3) `tieng.py <mã>` trộn tiếng động tự tạo; 4) `quay.js <mã> thu - 320x180` vẽ thử mọi khung (phải 0 lỗi, thử cả 368x160 và 240x180); 5) `quay.js <mã> phim <tệp.mp4>` nếu cần tệp video. Hình diễn viên đã tách nền ở `tai-nguyen/cp/phim/`.
 
 ## Phím
-→ hoặc cách: tiếp · ← lùi · R gọi con ít nói nhất · T đếm giờ · D bút · B bảng trắng · F “Look at me!” · N gợi ý cho cô · O toàn buổi (bỏ trang, thêm trang của cô) · P ẩn/hiện pinyin · Z hoàn tác lượt nói. Bấm tên con = +1 lượt, giữ Shift = bớt.
+→ hoặc cách: tiếp · ← lùi · R gọi con ít nói nhất · T đếm giờ · D bút · B bảng trắng · F “Look at me!” · N gợi ý cho cô · O toàn buổi (bỏ trang, thêm trang của cô) · P ẩn/hiện pinyin · M tắt/mở tiếng · S đọc chậm · Z hoàn tác lượt nói. Bấm tên con = +1 lượt, giữ Shift = bớt.
 **Bảng của cô**: nút hai cửa sổ ở thanh dưới, mở cửa sổ riêng có lời gợi ý, giờ, trang sau; chỉ chia sẻ cửa sổ chính lên Zoom.
 
 ## Dữ liệu

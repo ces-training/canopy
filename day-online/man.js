@@ -25,6 +25,11 @@ function dongHo(h, c, tay) {
 const chonTen = (x, on) => `<div class="ten-ds">${S.kids.map((k, i) => `<button data-ten="${x}|${i}" class="${on(i) ? 'on' : ''}">${esc(k)}</button>`).join('') || '<em>Bấm “+ Tên con” ở thanh dưới trước.</em>'}</div>`;
 const chuTruyen = (s, bai) => s.sc || bai.truyen[s.ref];
 
+/* thẻ từ: từ cô đã ẩn, các bước bấm, hình của từ (tranh · đồng hồ · tờ lịch hôm nay · vài tranh nhỏ) */
+const tvAn = () => doc('cday-antu-' + S.b, []);
+const tvBuoc = s => { const an = tvAn(), B = []; s.nhom.forEach(g => { const w = g.items.filter(x => !an.includes(x.en)); if (!w.length) return; if (g.on) B.push({ g, w, mo: 0 }); else w.forEach((_, i) => B.push({ g, w, i, mo: 0 }, { g, w, i, mo: 1 })); B.push({ g, w, mo: 1 }); }); return B; };
+const tvHinh = x => { if (x.nay) { const d = new Date(), t = homNay(); return `<div class="to-lich"><b>${THANG_E[t.m].slice(0, 3)}</b><strong>${d.getDate()}</strong><i>${NGAY_E[t.d]}</i></div>`; } return x.gio ? dongHo(x.gio === 'nay' ? homNay().h + 1 : x.gio) : x.im3 ? `<div class="im3">${x.im3.map(p => im(p)).join('')}${x.im3.length > 2 ? '<b>?</b>' : ''}</div>` : im(x.img, /tu\/((mon|tues|wednes|thurs|fri|satur|sun)day|week)$/.test(x.img) ? 'rong' : ''); };
+
 const MAN = {
   cover: { n: () => 1, ve: s => `<div class="cover"><div class="c-anh">${im(s.img)}</div><div class="c-chu"><p class="unit">Unit ${BAI[S.b].u}</p>${EN(s.h.en, 'x4')}${ZH(s.h.zh, 'x3')}<div class="the-nho">${HAI(s.q, 'x1')}</div><button class="nut-hat" data-hat="1"><span>▶</span>Sing with me!<i>我们一起唱！</i></button></div></div>`, gan(el) { el.querySelector('[data-hat]').onclick = () => di(dung().findIndex(x => x.t === 'bh' || x.t === 'song')); } },
 
@@ -61,6 +66,29 @@ const MAN = {
     return `<div class="cot giua">${s.board ? `<div class="bang">${s.board.map(b => `<div><b class="en">${esc(b.h)}</b>${im(b.img)}</div>`).join('')}</div>` : ''}<div class="hoi">${HAI(q.q, 'x3')}</div>
       <div class="chon">${q.o.map((o, j) => `<div class="the so ${mo ? (q.a.includes(j) ? 'dung' : 'mo') : ''}"><i class="sott">${j + 1}</i>${o.img ? im(o.img) : ''}${EN(o.en, o.img ? 'x1' : 'x2')}${ZH(o.zh, o.img ? 'x1' : 'x3')}</div>`).join('')}</div></div>`;
   } },
+
+  /* thẻ từ của buổi (đủ theo khung): từ mới đi từng thẻ, tranh trước chữ sau, rồi cả bảng; từ ôn (on:1) chỉ hiện cả bảng, che chữ rồi mở.
+     Nút “Chọn từ”: cô ẩn từ không cần, máy nhớ cho lần sau. Bấm vào thẻ trong bảng để phóng to. */
+  tv: { n: s => Math.max(1, tvBuoc(s).length), tiep: (s, st) => st.x != null && st.xk === S.k ? { ...st, x: null } : null, ve(s, k, st) {
+    const B = tvBuoc(s), b = B[Math.min(k, B.length - 1)], tong = s.nhom.reduce((a, g) => a + g.items.length, 0), con = tong - tvAn().length; let g;
+    const to = (x, mo, ch) => `<div class="tv-1"><div class="tv-a">${tvHinh(x)}</div><div class="tv-c">${mo ? '' : '<b class="tv-hoi">?</b>'}<div class="${mo ? '' : 'an'}">${EN(x.en, x.en.length > 12 ? 'x3' : 'x4')}${ZH(x.zh, 'x4')}${x.zh2 ? ZH(x.zh2, 'x2') : ''}${x.vd ? `<div class="tv-vd">${HAI(x.vd, 'x1')}</div>` : ''}</div>${ch}</div></div>`;
+    if (!b) g = '<p class="dem">Cô bấm “Chọn từ” để hiện lại từ.</p>';
+    else if (st.x != null && st.xk === k && b.w[st.x]) g = to(b.w[st.x], 1, '<button class="nut nho" data-dong="1">‹</button>');
+    else if (b.i != null) g = to(b.w[b.i], b.mo, `<p class="cham-n">${b.w.map((_, j) => `<i class="${j < b.i || (j === b.i && b.mo) ? 'on' : j === b.i ? 'nay' : ''}"></i>`).join('')}</p>`);
+    else { const n = b.w.length, c = n < 7 ? n : Math.ceil(n / 2); g = `<div class="tv-b"><div class="doi tv-h">${EN(b.g.h.en, 'x1')}${ZH(b.g.h.zh, 'x0')}</div><div class="tv-l" style="grid-template-columns:repeat(${c},${n < 7 ? 'minmax(0,250px)' : '1fr'})">${b.w.map((x, i) => `<div class="the" data-to="${i}"><div class="tv-n">${tvHinh(x)}</div><div class="${b.mo ? '' : 'an'}">${EN(x.en, 'x0')}${ZH(x.zh, 'x0')}</div></div>`).join('')}</div></div>`; }
+    return `${g}<button class="nut tv-chon" data-chon="1">Chọn từ · ${con}/${tong}</button>`;
+  }, gan(el, s, k, st) {
+    el.querySelectorAll('[data-to]').forEach(b => b.onclick = e => { if (!e.target.closest('.loa')) dat({ st: { ...st, x: +b.dataset.to, xk: k } }); });
+    const d = el.querySelector('[data-dong]'); if (d) d.onclick = () => dat({ st: { ...st, x: null } });
+    el.querySelector('[data-chon]').onclick = () => hop('Chọn từ dạy trong buổi này', `<p>Bỏ dấu ở từ cô không cần. Máy nhớ lựa chọn này cho lần sau.</p>${s.nhom.map((g, a) => `<h3>${esc(g.h.en)} ${esc(g.h.zh)}</h3><div class="tv-ds">${g.items.map(x => `<label><input type="checkbox" data-w="${esc(x.en)}" id="w-${a}-${esc(x.en).replace(/\W/g, '')}" ${tvAn().includes(x.en) ? '' : 'checked'}> ${esc(x.en)} <span class="zh">${esc(x.zh || '')}</span></label>`).join('')}</div>`).join('')}`, h => h.querySelectorAll('[data-w]').forEach(c => c.onchange = () => { const w = c.dataset.w, a = tvAn().filter(y => y !== w); if (!c.checked) a.push(w); luu('cday-antu-' + S.b, a); const m = nhip(trang()); if (S.k >= m) S.k = m - 1; dat({ st: { ...S.st, x: null } }); }));
+  } },
+
+  /* hiểu truyện: 5 câu mỗi truyện. Con được nghe, xem lại câu trong truyện nên không phải nhớ; trả lời xong mới hiện tranh */
+  hieu: { n: s => s.qs.length * 2, ve(s, k, st, bai) {
+    const i = Math.min(s.qs.length - 1, k >> 1), q = s.qs[i], mo = k % 2 || k >= s.qs.length * 2, x = bai.truyen[s.ref][q.c], xem = mo || st.l === i;
+    return `<div class="hieu"><div class="h-t"><div class="hoi trai">${HAI(q.q, 'x3')}</div><div class="h-o">${q.o.map((o, j) => `<div class="the so ${mo ? (q.a === j ? 'dung' : 'mo') : ''}"><i class="sott">${j + 1}</i>${o.img ? im(o.img) : ''}<div>${EN(o.en, 'x2')}${ZH(o.zh, 'x2')}</div></div>`).join('')}</div><p class="cham-n">${s.qs.map((_, j) => `<i class="${j < i || (j === i && mo) ? 'on' : j === i ? 'nay' : ''}"></i>`).join('')}</p></div>
+      <div class="h-p">${xem ? `${im(x.img)}<div>${EN(x.en, 'x0')}${ZH(x.zh, 'x0')}</div>` : `<button data-xl="1"><span>👀</span>${EN('Look back', 'x2')}${ZH('再看一看', 'x1')}</button>`}</div></div>`;
+  }, gan(el, s, k, st) { const b = el.querySelector('[data-xl]'); if (b) b.onclick = () => dat({ st: { ...st, l: k >> 1 } }); } },
 
   bridge: { n: s => 2 + s.more.length, ve(s, k) {
     const d = (a, l) => a.map(([t, g]) => `<span class="mau ${k > 0 ? 'g' + g : ''}">${esc(t)}${l === 'zh' && PY[t.replace(/。$/, '')] ? `<i class="py">${esc(PY[t.replace(/。$/, '')])}</i>` : l === 'zh' && PY[t] ? `<i class="py">${esc(PY[t])}</i>` : ''}</span>`).join(l === 'en' ? ' ' : '');
@@ -135,7 +163,7 @@ const MAN = {
   /* hát, xem video: chỉ mở khi cô bấm; giao việc nghe trước */
   song: { n: () => 1, ve(s, k, st) {
     const d = `https://www.youtube.com/watch?v=${s.yt}`;
-    return `<div class="hat"><div class="man-v">${st.mo && !window.XEM ? `<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?rel=0&autoplay=1&playsinline=1" title="${esc(s.ten)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>` : `<${window.XEM ? `a href="${d}" target="_blank" rel="noopener"` : 'button data-phat="1"'} class="phat ${s.l}"><span>▶</span><b class="${s.l}">${esc(s.ten)}</b>${window.XEM ? '<small>Bấm để mở bài hát trên YouTube (bản xem thử không phát trong trang được)</small>' : ''}</${window.XEM ? 'a' : 'button'}>`}<a class="yt" href="${d}" target="_blank" rel="noopener">YouTube ↗</a></div>
+    return `<div class="hat"><div class="man-v">${st.mo && !window.XEM ? `<iframe src="https://www.youtube-nocookie.com/embed/${s.yt}?rel=0&autoplay=1&playsinline=1&enablejsapi=1${S.am && S.am.tat ? '&mute=1' : ''}" title="${esc(s.ten)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>` : `<${window.XEM ? `a href="${d}" target="_blank" rel="noopener"` : 'button data-phat="1"'} class="phat ${s.l}"><span>▶</span><b class="${s.l}">${esc(s.ten)}</b>${window.XEM ? '<small>Bấm để mở bài hát trên YouTube (bản xem thử không phát trong trang được)</small>' : ''}</${window.XEM ? 'a' : 'button'}>`}<a class="yt" href="${d}" target="_blank" rel="noopener">YouTube ↗</a></div>
       <ol class="buoc">${s.viec.map(l => `<li><span class="b-ic">${l.ic}</span><div>${HAI(l, 'x1')}</div></li>`).join('')}</ol></div>`;
   }, gan(el, s, k, st) { const b = el.querySelector('[data-phat]'); if (b) b.onclick = () => dat({ st: { ...st, mo: 1 } }); } },
 
@@ -191,7 +219,7 @@ const HATP = (() => {
   const H = () => HAT[ma], tep = () => duong('cp/bai-hat/' + ma + (giong ? '' : '-nhac') + '.mp3');
   /* tải trọn tệp trước rồi mới phát: nhảy tới phần Anh, phần Trung luôn đúng chỗ, mạng chập chờn không ngắt giữa bài */
   const KHO = {}; let cho = Promise.resolve();
-  function moi(t, xong) { const x = new Audio(), u = tep(); a = x; x.onpause = x.onended = nut; cho = (async () => { if (!KHO[u]) { try { KHO[u] = u.startsWith('data:') ? u : URL.createObjectURL(await (await fetch(u)).blob()); } catch (e) { KHO[u] = u; } } await new Promise(z => { x.onloadedmetadata = z; x.onerror = z; x.src = KHO[u]; }); if (t) x.currentTime = t; xong && xong(); })(); }
+  function moi(t, xong) { const x = new Audio(), u = tep(); a = x; amCho(x); x.onpause = x.onended = nut; cho = (async () => { if (!KHO[u]) { try { KHO[u] = u.startsWith('data:') ? u : URL.createObjectURL(await (await fetch(u)).blob()); } catch (e) { KHO[u] = u; } } await new Promise(z => { x.onloadedmetadata = z; x.onerror = z; x.src = KHO[u]; }); if (t) x.currentTime = t; xong && xong(); })(); }
   const gio = t => cho.then(() => { a.currentTime = t; });
   const TUAN = NGAY_E.map((e, i) => [e.slice(0, 3), NGAY_Z[i]]);
   /* chữ nào thuộc ngày nào, để ô ngày sáng đúng lúc hát */
