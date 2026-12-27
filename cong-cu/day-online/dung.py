@@ -38,6 +38,10 @@ for z in r['zh']:
     for a, b in (('yí yàng', 'yíyàng'), ('yì qǐ', 'yìqǐ'), ('láijiǎng', 'lái jiǎng'), ('chuángěi', 'chuán gěi'), ('yì diǎnr', 'yìdiǎnr'), ('dìyī', 'dì-yī'), ('xué rì', 'xuérì'), ('yuè fèn', 'yuèfèn'), ('hìbúshì', 'hì bu shì'), ('shìbúshì', 'shì bu shì'), (' ／ ', ' / '), ('…', '……')): p = p.replace(a, b)
     if re.search('[。！？…]$', z): p = re.sub(r'(^|[.!?] |/ )([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])', lambda m: m[1] + m[2].upper(), p)
     PY[z] = p
+# giọng lấy lại từ kho khác hoặc cắt từ câu dài có sẵn (giong-them.json ghi rõ nguồn); 0 đồng
+THEM = json.load(open('cong-cu/day-online/giong-them.json')) if os.path.exists('cong-cu/day-online/giong-them.json') else {}
+co = {'zh:' + z for z in r['zh']} | {'en:' + e for e in r['en']}
+r['au'].update({k: v['f'] for k, v in THEM.items() if k in co})
 miss = [a for a in r['au'].values() if not os.path.exists(a)]
 net = {c: json.load(open(f'cong-cu/workbook/hanzi/{c}.json')) for c in r['ch']}
 out = '/* sinh bởi cong-cu/day-online/dung.py, đừng sửa tay. Nét chữ: Make Me a Hanzi / Arphic (cong-cu/workbook/hanzi/ARPHICPL.TXT) */\n'

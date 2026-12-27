@@ -29,6 +29,8 @@ Bài hát, câu mẫu, câu chuyển ngữ lấy từ khung `canopy-a.json`. Tra
 ## Thẻ từ, câu hỏi truyện, âm thanh (chị Duyên, 26/12/2026)
 - **Mỗi buổi phải có đủ từ của khung** (cột lop.flash) ở trang `tv`: nhóm từ mới đi từng thẻ, nhóm `on:1` là từ ôn dùng trong bài, chỉ hiện cả bảng. Từ chức năng (which, now, at…) phải có câu mẫu `vd`. Cô ẩn từ bằng nút “Chọn từ”, máy nhớ theo buổi.
 - **Mỗi truyện 5 câu hỏi** ở trang `hieu`: xen câu hỏi Anh và Trung, `c` là số thứ tự câu chứng cứ trong truyện. Không bắt con nhớ: có nút “Look back”. Trả lời xong mới hiện tranh.
+- **Truyện của buổi** lấy từ reader trên web học (chị Duyên chọn 27/12/2026): đủ tranh, đủ giọng hai tiếng; con đã nghe ở nhà nên trên lớp con đọc cùng cô. Buổi 3 The Weekend, 4 Twelve Months, 5 Tick-Tock, 6 What Day Is It? (Bông và mẹ).
+- **Giọng: không thu mới trước khi tìm hết kho cũ.** `cong-cu/day-online/giong-them.json` ghi giọng lấy lại từ kho khác hoặc cắt từ câu dài (có nguồn và giây cắt), tệp ở `tai-nguyen/cp/giong-day/`. Không dùng giọng cô Hươu cho Canopy. Khi soạn câu mẫu, ưu tiên câu đã có giọng trên web học. Câu hỏi, lời dặn thì cô nói, không cần loa.
 - **Âm thanh**: loa bấm lần nữa là dừng, bấm tiếp hoặc sang trang là im. Thanh dưới có tắt mở mọi tiếng (M), to nhỏ, đọc chậm (S); Bảng của cô cũng tắt mở được. Mở lại buổi thì tiếng luôn bật.
 - Kiểm: `node cong-cu/day-online/thu-tieng.js`.
 

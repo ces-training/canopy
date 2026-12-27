@@ -13,15 +13,15 @@
   {"t":"mood","p":0,"min":3,"vai":"co","how":"fingers","h":{"en":"How are you today?","zh":"你今天怎么样？"},"n":{"lam":["Như buổi trước, nhưng lần này một con làm người hỏi thay cô."],"noi":["An, ask your friends!"],"kho":"Con hỏi lại bạn: And you? 你呢？"},"du":1},
 
   /* ===== Từ vựng ===== */
-  {"t":"tv","p":1,"min":4,"vai":"co","how":"say","h":{"en":"Words for today","zh":"今天的词语"},"nhom":[{"h":{"en":"New words","zh":"新词"},"items":[{"en":"month","zh":"月","img":"cp/tu/month","vd":{"en":"twelve months","zh":"十二个月"}},{"en":"January","zh":"一月","img":"cp/tu/january"},{"en":"March","zh":"三月","img":"cp/tu/march"},{"en":"June","zh":"六月","img":"cp/tu/june"},{"en":"October","zh":"十月","img":"cp/tu/october"},{"en":"December","zh":"十二月","img":"cp/tu/december"},{"en":"which","zh":"哪个","im3":["cp/tu/march","cp/tu/june","cp/tu/october"],"vd":{"en":"Which month?","zh":"哪个月？"}},{"en":"calendar","zh":"日历","img":"cp/tu/calendar"},{"en":"clock","zh":"钟","img":"cp/tu/clock"},{"en":"now","zh":"现在","gio":"nay","vd":{"en":"What month is it now?","zh":"现在是几月？"}},{"en":"look at","zh":"看","img":"cp/tu/look_at","vd":{"en":"Look at the calendar.","zh":"你看日历。"}},{"en":"well done","zh":"很好","img":"canh/u1/sc_B2","vd":{"en":"Well done, Bông!","zh":"很好，Bông！"}}]},{"h":{"en":"Words we know","zh":"学过的词"},"on":1,"items":[{"en":"year","zh":"年","img":"cp/tu/year"},{"en":"birthday","zh":"生日","img":"tranh/birthday"},{"en":"today","zh":"今天","nay":1},{"en":"Monday","zh":"星期一","img":"cp/tu/monday"},{"en":"Sunday","zh":"星期天","img":"cp/tu/sunday","zh2":"星期日"},{"en":"weekend","zh":"周末","img":"cp/tu/weekend","vd":{"en":"Saturday and Sunday","zh":"星期六和星期天"}}]}],"n":{"lam":["Bấm tiếp: hiện tranh, cả lớp nói tiếng nào nhớ được. Bấm lần nữa: hiện chữ Anh, chữ Trung, cả lớp nói lại cả hai tiếng.","Con đã học các từ này trên web nên cô đi nhanh, chỉ dừng ở từ con ngập ngừng.","Từ nào không cần, cô bấm “Chọn từ” để ẩn trước giờ học. Bấm vào một thẻ trong bảng để phóng to."],"noi":["What is it?","这个用中文怎么说？"],"nhe":"Con chỉ nói một tiếng, bạn khác nói tiếng kia.","kho":"Con đặt một câu ngắn với từ vừa nói."}},
+  {"t":"tv","p":1,"min":4,"vai":"co","how":"say","h":{"en":"Words for today","zh":"今天的词语"},"nhom":[{"h":{"en":"New words","zh":"新词"},"items":[{"en":"month","zh":"月","img":"cp/tu/month","vd":{"en":"Twelve months!","zh":"一年有十二个月。"}},{"en":"January","zh":"一月","img":"cp/tu/january"},{"en":"March","zh":"三月","img":"cp/tu/march"},{"en":"June","zh":"六月","img":"cp/tu/june"},{"en":"October","zh":"十月","img":"cp/tu/october"},{"en":"December","zh":"十二月","img":"cp/tu/december"},{"en":"which","zh":"哪个","im3":["cp/tu/march","cp/tu/june","cp/tu/october"],"vd":{"en":"Which month?","zh":"哪个月？"}},{"en":"calendar","zh":"日历","img":"cp/tu/calendar"},{"en":"clock","zh":"钟","img":"cp/tu/clock"},{"en":"now","zh":"现在","gio":"nay","vd":{"en":"What month is it now?","zh":"现在是几月？"}},{"en":"look at","zh":"看","img":"cp/tu/look_at","vd":{"en":"Look at the calendar.","zh":"你看日历。"}},{"en":"well done","zh":"很好","img":"canh/u1/sc_B2","vd":{"en":"Well done, Bông!","zh":"很好，Bông！"}}]},{"h":{"en":"Words we know","zh":"学过的词"},"on":1,"items":[{"en":"year","zh":"年","img":"cp/tu/year"},{"en":"birthday","zh":"生日","img":"tranh/birthday"},{"en":"today","zh":"今天","nay":1},{"en":"Monday","zh":"星期一","img":"cp/tu/monday"},{"en":"Sunday","zh":"星期天","img":"cp/tu/sunday","zh2":"星期日"},{"en":"weekend","zh":"周末","img":"cp/tu/weekend","vd":{"en":"It's Saturday! It's the weekend!","zh":"今天星期六！是周末！"}}]}],"n":{"lam":["Bấm tiếp: hiện tranh, cả lớp nói tiếng nào nhớ được. Bấm lần nữa: hiện chữ Anh, chữ Trung, cả lớp nói lại cả hai tiếng.","Con đã học các từ này trên web nên cô đi nhanh, chỉ dừng ở từ con ngập ngừng.","Từ nào không cần, cô bấm “Chọn từ” để ẩn trước giờ học. Bấm vào một thẻ trong bảng để phóng to."],"noi":["What is it?","这个用中文怎么说？"],"nhe":"Con chỉ nói một tiếng, bạn khác nói tiếng kia.","kho":"Con đặt một câu ngắn với từ vừa nói."}},
   {"t":"code","p":1,"min":2,"vai":"co","how":"chat","h":{"en":"Month code!","zh":"几月？"},"rule":[{"ic":"👂","en":"You hear June.","zh":"六月"},{"ic":"💬","en":"Type 6","zh":""}],"items":[{"en":"June","n":6,"zh2":"六月"},{"zh":"十二月","n":12,"en2":"December"},{"en":"January","n":1,"zh2":"一月"},{"zh":"三月","n":3,"en2":"March"},{"en":"October","n":10,"zh2":"十月"}],"n":{"lam":["Con gõ số vào khung chat nhưng CHƯA gửi. Cô đếm “One, two, three, send!” thì gửi cùng lúc.","Con chưa biết gõ: giơ ngón tay hoặc viết số ra giấy."],"noi":["One, two, three, send!"],"nhe":"Đọc tiếng Trung trước, tiếng Anh sau."}},
   {"t":"fill","p":1,"min":2,"vai":"co","how":"say","set":"month","hide":[2,3,4,5,6,7,8,9,10,11],"h":{"en":"Can you find the secret?","zh":"你发现了什么？"},"n":{"lam":["Mở 一月, 二月 rồi dừng. Con tự nói tiếp cả hàng.","Tháng tiếng Anh mỗi tháng một tên. Buổi này chỉ cần nhớ năm tháng tô đậm: January, March, June, October, December."],"noi":["What’s next?","下一个是什么？"],"nhe":"Cô giơ ngón tay, con nói số rồi thêm 月.","kho":"Che hết, con nói ngược từ 十二月."}},
   {"t":"game","p":1,"min":3,"vai":"con","how":"say","ic":"⚽","h":{"en":"Count to twelve!","zh":"数到十二！"},"lines":[{"ic":"1️⃣","en":"One!","zh":""},{"ic":"2️⃣","en":"","zh":"二！"},{"ic":"3️⃣","en":"Three!","zh":""},{"ic":"🤾","en":"Pass the ball to a friend.","zh":"把球传给朋友。"}],"sec":90,"n":{"lam":["Đếm xen kẽ: số lẻ tiếng Anh, số chẵn tiếng Trung. Ném bóng tưởng tượng cho bạn.","Sai thì cả lớp cười và đếm lại từ 1, mục tiêu là đến 12.","Mười hai số này chính là chìa khoá của phần sau."],"noi":["Can we get to twelve?"],"nhe":"Vòng đầu đếm cùng một tiếng.","kho":"Bấm đồng hồ, phá kỷ lục của lớp."},"du":1},
   {"t":"code","p":1,"min":4,"vai":"co","how":"fingers","h":{"en":"Show me the NEXT day!","zh":"明天是星期几？"},"rule":[{"ic":"👂","en":"You hear Monday.","zh":"星期一"},{"ic":"✌️","en":"Show Tuesday = 2","zh":"星期二"}],"items":[{"en":"Monday","n":2,"en2":"Tuesday","zh2":"星期二"},{"zh":"星期四","n":5,"en2":"Friday","zh2":"星期五"},{"en":"Friday","n":6,"en2":"Saturday","zh2":"星期六"},{"zh":"星期二","n":3,"en2":"Wednesday","zh2":"星期三"},{"en":"Saturday","n":"☀️","en2":"Sunday","zh2":"星期天"}],"n":{"lam":["Khó hơn buổi 3 một nấc: con giơ số của NGÀY TIẾP THEO.","Đếm “One, two, three!” để cả lớp giơ cùng lúc."],"noi":["The next day!","明天呢？"],"nhe":"Cho con giơ ngày cô đọc trước, rồi mới cộng một."},"du":1},
 
   /* ===== Mẫu câu ===== */
-  {"t":"mau","p":2,"min":4,"vai":"co","how":"say","h":{"en":"Ask and answer","zh":"问一问，答一答"},"ask":{"en":"What month is it now?","zh":"现在是几月？"},"fr":{"en":"It's ＿ now.","zh":"现在是＿。"},"items":[{"img":"cp/tu/january","en":"It's January now.","zh":"现在是一月。"},{"img":"cp/tu/march","en":"It's March now.","zh":"现在是三月。"},{"img":"cp/tu/october","en":"It's October now.","zh":"现在是十月。"},{"img":"cp/tu/december","en":"It's December now.","zh":"现在是十二月。"}],"n":{"lam":["Cô hỏi, cả lớp đáp; rồi nửa lớp hỏi, nửa lớp đáp; rồi con hỏi con.","Mỗi thẻ: con nói câu trước, cô bấm tiếp cho hiện câu mẫu để đối chiếu.","Đi hết lượt tiếng Anh rồi mới sang tiếng Trung."],"nhe":"Con chỉ nói từ thay vào ô trống.","kho":"Con tự nghĩ từ mới để thay vào."}},
-  {"t":"bridge","p":2,"min":3,"vai":"co","how":"look","h":{"en":"Same or different?","zh":"什么一样？什么不一样？"},"en":[["It's",1],["October",2],["now.",3]],"zh":[["现在",3],["是",1],["十月。",2]],"full":{"en":"It's October now.","zh":"现在是十月。"},"more":[{"en":"It's June now.","zh":"现在是六月。"},{"en":"It's December now.","zh":"现在是十二月。"}],"n":{"lam":["Con tìm trước: chữ nào nghĩa là “now”? Nó đứng ở đâu?","Chốt: tiếng Trung nói 现在 đầu câu, tiếng Anh nói “now” cuối câu."],"noi":["Where is “now”?"],"kho":"Con tự đặt câu với tháng sinh của mình."}},
+  {"t":"mau","p":2,"min":4,"vai":"co","how":"say","h":{"en":"Ask and answer","zh":"问一问，答一答"},"ask":{"en":"What month is it now?","zh":"现在是几月？"},"fr":{"en":"It's ＿ now.","zh":"现在是＿。"},"items":[{"img":"cp/tu/october","en":"It's October now.","zh":"现在是十月。"},{"img":"cp/tu/december","en":"It's December now.","zh":"现在是十二月。"},{"img":"cp/tu/january","en":"It's January now.","zh":"现在是一月。"},{"img":"cp/tu/march","en":"It's March now.","zh":"现在是三月。"}],"n":{"lam":["Cô hỏi, cả lớp đáp; rồi nửa lớp hỏi, nửa lớp đáp; rồi con hỏi con.","Mỗi thẻ: con nói câu trước, cô bấm tiếp cho hiện câu mẫu để đối chiếu.","Đi hết lượt tiếng Anh rồi mới sang tiếng Trung."],"nhe":"Con chỉ nói từ thay vào ô trống.","kho":"Con tự nghĩ từ mới để thay vào."}},
+  {"t":"bridge","p":2,"min":3,"vai":"co","how":"look","h":{"en":"Same or different?","zh":"什么一样？什么不一样？"},"en":[["It's",1],["October",2],["now.",3]],"zh":[["现在",3],["是",1],["十月。",2]],"full":{"en":"It's October now.","zh":"现在是十月。"},"more":[{"en":"It's December now.","zh":"现在是十二月。"},{"en":"What month is it now?","zh":"现在是几月？"}],"n":{"lam":["Con tìm trước: chữ nào nghĩa là “now”? Nó đứng ở đâu?","Chốt: tiếng Trung nói 现在 đầu câu, tiếng Anh nói “now” cuối câu."],"noi":["Where is “now”?"],"kho":"Con tự đặt câu với tháng sinh của mình."}},
 
   /* ===== Bài tập ===== */
   {"t":"pick","p":3,"min":2,"vai":"co","how":"fingers","h":{"en":"Which one is right?","zh":"哪个对？"},"qs":[{"q":{"en":"March"},"o":[{"zh":"月三"},{"zh":"三月"},{"zh":"星期三"}],"a":[1]},{"q":{"en":"October"},"o":[{"zh":"十月"},{"zh":"十二月"},{"zh":"六月"}],"a":[0]}],"n":{"lam":["Con giơ số cùng lúc. Hỏi một con chọn khác: vì sao con chọn số đó?"],"noi":["Tell me why."]}},
@@ -37,11 +37,11 @@
   {"t":"dau","p":5,"min":6,"vai":"con","how":"write","h":{"en":"Team challenge!","zh":"比一比！"},"o":[{"l":{"en":"Say it in Chinese.","zh":"用中文说。"},"d":1,"q":{"en":"June"},"a":{"zh":"六月"}},{"l":{"en":"Say it in English.","zh":"用英语说。"},"d":1,"q":{"zh":"十二月"},"a":{"en":"December"}},{"l":{"en":"Say it in two languages.","zh":"用两种语言说。"},"d":1,"q":{"img":"cp/tu/calendar"},"a":{"en":"calendar","zh":"日历"}},{"l":{"en":"Say it in Chinese.","zh":"用中文说。"},"d":2,"q":{"en":"It's October now."},"a":{"zh":"现在是十月。"}},{"may":1,"d":1},{"l":{"en":"Say it in English.","zh":"用英语说。"},"d":2,"q":{"zh":"我的生日是六月。"},"a":{"en":"My birthday is in June."}},{"l":{"en":"Answer the question.","zh":"回答问题。"},"d":2,"q":{"en":"What month is it now?"},"a":{"song":"month"}},{"l":{"en":"Say it in two languages.","zh":"用两种语言说。"},"d":1,"q":{"img":"cp/tu/clock"},"a":{"en":"clock","zh":"钟"}},{"l":{"en":"What's next?","zh":"下一个是什么？"},"d":2,"q":{"zh":"一月，二月，……"},"a":{"en":"March","zh":"三月"}}],"n":{"lam":["Hai đội: Mặt Trời và Mặt Trăng. Bấm tên đội để đổi chỗ các con.","Một đội chọn ô, nhưng CẢ HAI đội cùng làm: viết hoặc nghĩ 10 giây, cô đếm “One, two, three!” rồi cả lớp giơ giấy hoặc nói.","Đội nào có đủ các con trả lời đúng thì cô bấm + cho đội đó. Cả hai đội cùng đúng thì cùng được sao.","Bấm tiếp: mở đáp án, bấm lần nữa: về bảng ô."],"noi":["Which number? Go, team!","加油！"],"nhe":"Đội được hội ý một lần, cô mở câu dễ (1 sao).","kho":"Con đặt câu hỏi cho đội bạn."}},
 
   /* ===== Đọc sách ===== */
-  {"t":"story","p":6,"min":1,"vai":"co","how":"say","mode":"look","h":{"en":"The Class Calendar","zh":"班级日历"},"q":{"en":"What are they looking at?","zh":"他们在看什么？"},"sc":[{"img":"canh/u1/sc_B4"},{"img":"canh/u1/sc_B3"}],"n":{"lam":["Đoán trước khi nghe: Bông giơ tay để hỏi gì?","Cho mỗi con chọn một tháng làm “tháng sinh của Bông” và viết ra giấy. Lát nữa mở xem ai đoán đúng."],"noi":["Guess! Write it down."]}},
-  {"t":"story","p":6,"min":2,"vai":"co","how":"listen","mode":"en","h":{"en":"The Class Calendar","zh":"班级日历"},"ref":"S4","n":{"lam":["Dừng lâu ở “Which month is mine?”. Con giơ giấy đoán lên, rồi cô mới sang tranh cuối."],"noi":["Show me your paper!"]}},
-  {"t":"story","p":6,"min":2,"vai":"co","how":"listen","mode":"zh","h":{"en":"The Class Calendar","zh":"班级日历"},"ref":"S4","n":{"lam":["Lượt tiếng Trung. Con giơ số mỗi khi nghe tên một tháng."],"noi":["请听！"]}},
-  {"t":"hieu","p":6,"min":3,"vai":"con","how":"fingers","ref":"S4","h":{"en":"Five questions","zh":"五个问题"},"qs":[{"q":{"en":"What month is it in the story?"},"o":[{"en":"June","zh":"六月"},{"en":"December","zh":"十二月"},{"en":"October","zh":"十月"}],"a":2,"c":0},{"q":{"zh":"谁的生日是六月？"},"o":[{"en":"Leo","zh":"","img":"nhan-vat/kids_leo_a"},{"en":"Bông","zh":"","img":"nhan-vat/kids_bong_a"},{"en":"Anna","zh":"","img":"nhan-vat/kids_anna_a"}],"a":0,"c":1},{"q":{"en":"When is Anna's birthday?"},"o":[{"en":"in March","zh":"三月"},{"en":"in December","zh":"十二月"},{"en":"in June","zh":"六月"}],"a":1,"c":1},{"q":{"en":"What does Bông look at?"},"o":[{"en":"the calendar","zh":"日历"},{"en":"the clock","zh":"钟"},{"en":"the cake","zh":"蛋糕"}],"a":0,"c":2},{"q":{"zh":"Bông的生日是几月？"},"o":[{"en":"January","zh":"一月"},{"en":"October","zh":"十月"},{"en":"March","zh":"三月"}],"a":2,"c":3}],"n":{"lam":["Cô đọc câu hỏi, đếm “One, two, three!”, cả lớp giơ số cùng lúc. Bấm tiếp: hiện đáp án, tranh và câu trong truyện.","Đây không phải bài kiểm tra trí nhớ: con nào chưa chắc thì cô bấm “Look back” cho xem lại câu đó.","Câu hỏi tiếng này, con được trả lời bằng tiếng kia. Mỗi câu mời một con nói cả câu."],"noi":["How do you know?","你怎么知道？"],"nhe":"Con chỉ giơ số, bạn bên cạnh nói hộ câu.","kho":"Con đặt thêm một câu hỏi về truyện cho cả lớp."}},
-  {"t":"story","p":6,"min":2,"vai":"con","how":"say","mode":"dub","h":{"en":"You tell the story!","zh":"你来讲故事！"},"ref":"S4","n":{"lam":["Con thay tên trong truyện bằng tên bạn trong lớp và tháng sinh thật của bạn (nhìn bảng lúc nãy)."],"noi":["Use a friend’s name!"],"nhe":"Con chỉ nói tên và tháng."},"du":1},
+  {"t":"story","p":6,"min":1,"vai":"co","how":"say","mode":"look","h":{"en":"Twelve Months","zh":"十二个月"},"q":{"en":"What are they looking at?","zh":"他们在看什么？"},"sc":[{"img":"canh/u1/sc_A9"},{"img":"canh/u1/sc_B4"}],"n":{"lam":["Con đã nghe truyện này trên web. Nhìn tranh và nhớ lại: các bạn đếm cái gì?","Mỗi con viết ra giấy: một năm có mấy tháng? Lát nữa nghe để kiểm."],"noi":["Write the number."]}},
+  {"t":"story","p":6,"min":2,"vai":"co","how":"say","mode":"en","h":{"en":"Twelve Months","zh":"十二个月"},"ref":"S4","n":{"lam":["Lượt tiếng Anh. Con đã quen truyện nên đọc cùng cô, không chỉ ngồi nghe: cô dừng trước chữ cuối, con nói tiếp.","Mỗi tranh mời một con đọc lại, các bạn làm động tác theo lời."],"noi":["Read with me!"],"nhe":"Con chỉ nói chữ cuối câu.","kho":"Con đọc cả tranh một mình, có diễn cảm."}},
+  {"t":"story","p":6,"min":2,"vai":"co","how":"listen","mode":"zh","h":{"en":"Twelve Months","zh":"十二个月"},"ref":"S4","n":{"lam":["Lượt tiếng Trung. Bấm loa cho nghe mẫu từng tranh, cả lớp đọc theo.","Con giơ ngón tay khi nghe thấy một thứ, một tháng hoặc một giờ."],"noi":["请听！","跟我读！"],"nhe":"Con chỉ đọc theo một cụm ngắn."}},
+  {"t":"hieu","p":6,"min":3,"vai":"con","how":"fingers","ref":"S4","h":{"en":"Five questions","zh":"五个问题"},"qs":[{"q":{"en":"What do they count?"},"o":[{"en":"weeks","zh":"星期"},{"en":"months","zh":"月份"},{"en":"shells","zh":"贝壳"}],"a":1,"c":0},{"q":{"en":"Which month is first?"},"o":[{"en":"January","zh":"一月"},{"en":"March","zh":"三月"},{"en":"December","zh":"十二月"}],"a":0,"c":0},{"q":{"zh":"一年有几个月？"},"o":[{"en":"seven","zh":"七个月"},{"en":"ten","zh":"十个月"},{"en":"twelve","zh":"十二个月"}],"a":2,"c":2},{"q":{"en":"What do they look at?"},"o":[{"en":"calendar","zh":"日历"},{"en":"clock","zh":"钟"},{"en":"cake","zh":"蛋糕"}],"a":0,"c":3},{"q":{"zh":"故事里，现在是几月？"},"o":[{"en":"June","zh":"六月"},{"en":"October","zh":"十月"},{"en":"December","zh":"十二月"}],"a":1,"c":4}],"n":{"lam":["Cô đọc câu hỏi, đếm “One, two, three!”, cả lớp giơ số cùng lúc. Bấm tiếp: hiện đáp án, tranh và câu trong truyện.","Đây không phải bài kiểm tra trí nhớ: con nào chưa chắc thì cô bấm “Look back” cho xem lại câu đó.","Câu hỏi tiếng này, con được trả lời bằng tiếng kia. Mỗi câu mời một con nói cả câu."],"noi":["How do you know?","你怎么知道？"],"nhe":"Con chỉ giơ số, bạn bên cạnh nói hộ câu.","kho":"Con đặt thêm một câu hỏi về truyện cho cả lớp."}},
+  {"t":"story","p":6,"min":2,"vai":"con","how":"say","mode":"dub","h":{"en":"You tell the story!","zh":"你来讲故事！"},"ref":"S4","n":{"lam":["Chữ đã ẩn. Mỗi con lồng tiếng một tranh, tự chọn tiếng Anh hay tiếng Trung.","Bấm P nếu con cần nhìn chữ gợi ý."],"noi":["Your voice, please!"],"nhe":"Hai con cùng lồng tiếng một tranh.","kho":"Thêm một câu không có trong truyện."},"du":1},
 
   /* ===== Chuyển ngữ ===== */
   {"t":"dich","p":7,"min":5,"vai":"con","how":"say","h":{"en":"Little interpreter","zh":"小翻译"},"items":[{"f":"en","en":"It's October now.","zh":"现在是十月。"},{"f":"zh","en":"Look at the calendar.","zh":"你看日历。"},{"f":"en","en":"My birthday is in June.","zh":"我的生日是六月。"},{"f":"en","kho":1,"en":"Look at the calendar! It's October now. There are twelve months in a year.","zh":"你看日历！现在是十月。一年有十二个月。"}],"n":{"lam":["Leo chỉ hiểu tiếng Anh, Xiaomei chỉ hiểu tiếng Trung. Con ở giữa nói lại cho bạn kia hiểu.","Cô đóng Leo hoặc Xiaomei, làm mặt “không hiểu” nếu con nói nhầm tiếng.","Con nói ý trước, bấm tiếp mới mở câu mẫu. Nói khác câu mẫu mà đúng ý vẫn khen.","Câu cuối có ngôi sao là thử thách cho con nói tốt; con khác nói một ý."],"noi":["Xiaomei doesn’t understand. Can you help?","帮帮Leo！"],"nhe":"Hai con cùng dịch, mỗi con nửa câu."}},
@@ -51,27 +51,32 @@
   {"t":"end","p":8,"min":1,"vai":"co","how":"look","h":{"en":"See you next time!","zh":"下次见！"},"n":{"lam":["Khen mỗi con một điều cụ thể.","Dặn buổi sau nhìn đồng hồ trong nhà."]}},
  ],
  truyen: {
- "S4": [
-  {
-   "img": "canh/u1/sc_B4",
-   "en": "Look at the class calendar. It's October now.",
-   "zh": "你看我们班的日历。现在是十月。"
-  },
-  {
-   "img": "canh/u1/sc_A9",
-   "en": "Leo's birthday month is June. Anna's month is December.",
-   "zh": "Leo的生日是六月。Anna的生日是十二月。"
-  },
-  {
-   "img": "canh/u1/sc_B3",
-   "en": "Which month is mine? Bông looks at the calendar.",
-   "zh": "我的生日是几月？Bông看日历。"
-  },
-  {
-   "img": "canh/u1/sc_B2",
-   "en": "It's March! Well done, Bông!",
-   "zh": "是三月！很好，Bông！"
-  }
- ]
-}
+  "S4": [
+   {
+    "img": "canh/u1/sc_A9",
+    "en": "Let's count the months! January, February, March… December.",
+    "zh": "我们数一数！一月、二月、三月……十二月。"
+   },
+   {
+    "img": "canh/u1/sc_A9",
+    "en": "How many months?",
+    "zh": "一年有几个月？"
+   },
+   {
+    "img": "canh/u1/sc_B2",
+    "en": "Twelve months!",
+    "zh": "一年有十二个月。"
+   },
+   {
+    "img": "canh/u1/sc_B3",
+    "en": "What month is it now?",
+    "zh": "现在是几月？"
+   },
+   {
+    "img": "canh/u1/sc_B4",
+    "en": "It's October.",
+    "zh": "现在是十月。"
+   }
+  ]
+ }
 };
