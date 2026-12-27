@@ -1,0 +1,168 @@
+{
+ "en:Five minutes, Bông!": {
+  "f": "tai-nguyen/cp/giong-day/en_85452a54f0.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_fea41cd739.mp3 [2.44–3.84s]"
+ },
+ "en:How old are you?": {
+  "f": "tai-nguyen/little-seed/audio/ls_anna_en_how_old_are_you.mp3"
+ },
+ "en:I enjoy the weekend.": {
+  "f": "tai-nguyen/cp/giong-day/en_34f9954158.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_3e4b23d142.mp3 [1.86–3.16s]"
+ },
+ "en:It's eight o'clock.": {
+  "f": "tai-nguyen/cp/giong-day/en_be80c9a871.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_be80c9a871.mp3"
+ },
+ "en:It's the weekend.": {
+  "f": "tai-nguyen/cp/giong-day/en_aba25d3ffd.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_6ee3779236.mp3 [1.56–2.85s]"
+ },
+ "en:It's twelve o'clock.": {
+  "f": "tai-nguyen/cp/giong-day/en_4a99a69d21.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_bd363fe25d.mp3 [0.00–1.74s]"
+ },
+ "en:It's two o'clock.": {
+  "f": "tai-nguyen/cp/giong-day/en_69df0b61d7.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_e4ed913d9d.mp3 [0.00–0.85s]"
+ },
+ "en:No lessons today.": {
+  "f": "tai-nguyen/cp/giong-day/en_662fe58724.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_3e4b23d142.mp3 [0.00–1.86s]"
+ },
+ "en:Well done, Bông!": {
+  "f": "tai-nguyen/cp/giong-day/en_64af7a073d.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_3afe84663c.mp3 [0.00–1.30s]"
+ },
+ "en:What time is it now?": {
+  "f": "tai-nguyen/cp/giong-day/en_38484c88ae.mp3",
+  "tu": "off/buoi/giong/en_38484c88ae.mp3"
+ },
+ "en:What's your name?": {
+  "f": "tai-nguyen/giong/en_4ec26559b5.mp3"
+ },
+ "en:Yes, that's right.": {
+  "f": "tai-nguyen/cp/giong-day/en_97fb79d2c5.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_12ee112e5a.mp3"
+ },
+ "en:apples": {
+  "f": "tai-nguyen/cp/giong-day/en_45cbd29c2c.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_450efa3294.mp3 [2.57–3.30s]"
+ },
+ "en:at eight o'clock": {
+  "f": "tai-nguyen/cp/giong-day/en_1d400abac9.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_70450358ef.mp3 [1.57–2.53s]"
+ },
+ "en:at seven o'clock": {
+  "f": "tai-nguyen/cp/giong-day/en_96ee748651.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_1873b788b2.mp3 [0.86–2.41s]"
+ },
+ "en:eight o'clock": {
+  "f": "tai-nguyen/cp/giong-day/en_81a55ac5df.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_70450358ef.mp3 [1.73–2.53s]"
+ },
+ "en:five minutes": {
+  "f": "tai-nguyen/cp/giong-day/en_9df38063da.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_ec1e6416f9.mp3 [0.00–0.71s]"
+ },
+ "en:months": {
+  "f": "tai-nguyen/cp/giong-day/en_80fa80e4a0.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_13a6ef1e17.mp3 [0.46–1.03s]"
+ },
+ "en:on Monday": {
+  "f": "tai-nguyen/cp/giong-day/en_7193ef0c8a.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_d3927056c2.mp3 [1.24–1.95s]"
+ },
+ "en:seven": {
+  "f": "tai-nguyen/giong/en_483ddb3033.mp3"
+ },
+ "en:ten": {
+  "f": "tai-nguyen/giong/en_11f15c96a9.mp3"
+ },
+ "en:twelve": {
+  "f": "tai-nguyen/cp/giong-day/en_3ad9ef4af1.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_bd363fe25d.mp3 [0.31–0.84s]"
+ },
+ "zh:一点": {
+  "f": "tai-nguyen/cp/giong-day/zh_302eb8ada8.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_b2397c5416.mp3 [1.35–1.79s]"
+ },
+ "zh:不上课。": {
+  "f": "tai-nguyen/cp/giong-day/zh_2d971ef342.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_37071b143f.mp3 [0.46–1.45s]"
+ },
+ "zh:不对。": {
+  "f": "tai-nguyen/giong/zh_e7f0d59366.mp3"
+ },
+ "zh:不对，今天星期一。": {
+  "f": "tai-nguyen/cp/giong-day/zh_f0ba862f43.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_83958d94ca.mp3 [0.00–1.69s]"
+ },
+ "zh:今天星期天。": {
+  "f": "tai-nguyen/cp/giong/zh_1ecd80d41a.mp3"
+ },
+ "zh:你几岁？": {
+  "f": "tai-nguyen/little-seed/audio/ls_anna_zh_013.mp3"
+ },
+ "zh:你叫什么名字？": {
+  "f": "tai-nguyen/giong/zh_0f4ae93b46_v2.mp3"
+ },
+ "zh:你的": {
+  "f": "tai-nguyen/cp/giong-day/zh_592cf863cb.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_592cf863cb.mp3"
+ },
+ "zh:八点": {
+  "f": "tai-nguyen/cp/giong-day/zh_a7120b3bb4.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_8ad8ffb377_v2.mp3"
+ },
+ "zh:哪个": {
+  "f": "tai-nguyen/cp/giong-day/zh_36201a48d5.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_8a7c90011b.mp3 [1.54–2.00s]"
+ },
+ "zh:对。": {
+  "f": "tai-nguyen/giong/zh_a2442d5cf9_v2.mp3"
+ },
+ "zh:很好": {
+  "f": "tai-nguyen/cp/giong-day/zh_ab7a23afa9.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_910fa7f4b4.mp3 [0.00–0.47s]"
+ },
+ "zh:很好，Bông！": {
+  "f": "tai-nguyen/cp/giong-day/zh_0573584b00.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_910fa7f4b4.mp3 [0.00–1.60s]"
+ },
+ "zh:我喜欢周末。": {
+  "f": "tai-nguyen/cp/giong-day/zh_f050702912.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_37071b143f.mp3 [1.45–2.59s]"
+ },
+ "zh:我的": {
+  "f": "tai-nguyen/cp/giong-day/zh_dfedd532ba.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_dfedd532ba.mp3"
+ },
+ "zh:点": {
+  "f": "tai-nguyen/cp/giong-day/zh_4eb8a32849.mp3",
+  "tu": "canopy/tai-nguyen/giong/zh_a4fa7116ea_v2.mp3 [0.62–1.25s]"
+ },
+ "zh:现在八点。": {
+  "f": "tai-nguyen/giong/zh_dd59b340ae_v2.mp3"
+ },
+ "zh:现在是十二月。": {
+  "f": "tai-nguyen/cp/giong-day/zh_de37360748.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_f424056228.mp3 [0.00–1.27s]"
+ },
+ "zh:画画": {
+  "f": "tai-nguyen/cp/giong-day/zh_e963bb9f1b.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_44e065abb3.mp3 [2.91–3.35s]"
+ },
+ "zh:看猴子": {
+  "f": "tai-nguyen/cp/giong-day/zh_41cece940b.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_5be6001395.mp3 [6.33–7.17s]"
+ },
+ "zh:苹果": {
+  "f": "tai-nguyen/cp/giong-day/zh_2ae4ef5026.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_2ae4ef5026.mp3"
+ },
+ "zh:还有五分钟，Bông！": {
+  "f": "tai-nguyen/cp/giong-day/zh_a265373a1d.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_eaf3260692.mp3 [2.10–4.15s]"
+ }
+}

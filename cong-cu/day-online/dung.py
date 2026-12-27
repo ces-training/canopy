@@ -24,7 +24,7 @@ for(const x of zh)if(EX['zh:'+x])au['zh:'+x]=EX['zh:'+x];for(const x of en)if(EX
 console.log(JSON.stringify({zh:[...zh],en:[...en],ch:[...ch],au,k:window.KHUNG.sd.map(b=>[b.n,b.u,b.vai,b.t,b.days])}));
 '''
 EXTRA = ['星期', '大家都有一颗星！', '开心', '累', '饿', '很好', '我很开心！', '我很累。', '我很饿。', '我很好！', '看老师！', '大声说', '用手指回答', '写一写', '打字', '站起来', '找一找', '听一听', '看一看', '和朋友说一说', '我们说了', '次', '今天', '现在',
-         '你好', '热身', '发现', '玩一玩', '故事', '写字', '我来说', '再见']
+         '你好', '热身', '发现', '玩一玩', '故事', '写字', '我来说', '再见', '再看一看']
 SO = '一 二 三 四 五 六 七 八 九 十 十一 十二'.split()
 EXTRA += [f'今天星期{x}。' for x in '一二三四五六天'] + [f'现在是{x}月。' for x in SO] + [f"现在{'两' if x == '二' else x}点。" for x in SO]
 r = json.loads(subprocess.check_output(['node', '-e', js, json.dumps(EXTRA, ensure_ascii=False)]))
@@ -38,6 +38,10 @@ for z in r['zh']:
     for a, b in (('yí yàng', 'yíyàng'), ('yì qǐ', 'yìqǐ'), ('láijiǎng', 'lái jiǎng'), ('chuángěi', 'chuán gěi'), ('yì diǎnr', 'yìdiǎnr'), ('dìyī', 'dì-yī'), ('xué rì', 'xuérì'), ('yuè fèn', 'yuèfèn'), ('hìbúshì', 'hì bu shì'), ('shìbúshì', 'shì bu shì'), (' ／ ', ' / '), ('…', '……')): p = p.replace(a, b)
     if re.search('[。！？…]$', z): p = re.sub(r'(^|[.!?] |/ )([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])', lambda m: m[1] + m[2].upper(), p)
     PY[z] = p
+# giọng lấy lại từ kho khác hoặc cắt từ câu dài có sẵn (giong-them.json ghi rõ nguồn); 0 đồng
+THEM = json.load(open('cong-cu/day-online/giong-them.json')) if os.path.exists('cong-cu/day-online/giong-them.json') else {}
+co = {'zh:' + z for z in r['zh']} | {'en:' + e for e in r['en']}
+r['au'].update({k: v['f'] for k, v in THEM.items() if k in co})
 miss = [a for a in r['au'].values() if not os.path.exists(a)]
 net = {c: json.load(open(f'cong-cu/workbook/hanzi/{c}.json')) for c in r['ch']}
 out = '/* sinh bởi cong-cu/day-online/dung.py, đừng sửa tay. Nét chữ: Make Me a Hanzi / Arphic (cong-cu/workbook/hanzi/ARPHICPL.TXT) */\n'
