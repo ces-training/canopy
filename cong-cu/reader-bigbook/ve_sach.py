@@ -22,7 +22,11 @@ NG={ # mô tả cố định, chèn nguyên văn vào từng ô
 'GRANDPA_FARMER':"the old light-skinned man with short grey hair, no glasses and no beard, in a beige polo shirt, brown trousers and a cone-shaped straw hat",
 'CHEF':"the light-skinned man with short blond hair and a short blond beard in a white chef's jacket and a tall white chef's hat",
 'NAM':"the young man with short black hair and no glasses in a light blue shirt and navy trousers",
-'DENTIST':"a young woman with short brown hair in a mint-green dentist uniform",
+'DENTIST':"the young light-skinned woman with long brown hair in a low ponytail, in a mint-green dentist dress",
+'MUM_LUNG':"the woman with black hair in a low bun, in a white nurse dress and brown shoes, with nothing on her head",
+'CHEF_LUNG':"the man with short blond hair, in a white chef's jacket and dark trousers, with nothing on his head",
+'GRANDPA_LUNG':"the old man with short grey hair, in a beige polo shirt and brown trousers, with nothing on his head",
+'DAD_LUNG':"the man with short black hair, in a dark green shirt and navy trousers, with nothing on his head",
 'PUPPY':"the small light-brown puppy with dark brown floppy ears, one brown patch around one eye and a red collar with a gold tag",
 'GIRL_BED':"a little girl of about five with short black hair and a fringe in a light yellow hospital gown",
 'OLD_LADY':"one old woman with curly white hair in a pink cardigan"}
