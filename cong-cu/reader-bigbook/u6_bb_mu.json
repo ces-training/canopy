@@ -1,0 +1,79 @@
+{
+ "en": "Whose Hat Is This?",
+ "zh": "这是谁的帽子？",
+ "p": [
+  [
+   "Oh dear! It's windy! The hats can fly!",
+   "哎呀！刮风了！帽子飞了！"
+  ],
+  [
+   "Look! A little white hat! What does she do?",
+   "看！白色的小帽子！她做什么工作？"
+  ],
+  [
+   "She is a nurse! She works at the hospital.",
+   "她是护士！她在医院工作。"
+  ],
+  [
+   "Look! A big white hat! What does he do?",
+   "看！白色的大帽子！他做什么工作？"
+  ],
+  [
+   "He is a chef! He works at the restaurant.",
+   "他是厨师！他在饭店工作。"
+  ],
+  [
+   "Look! A green hat! What does she do?",
+   "看！绿色的帽子！她做什么工作？"
+  ],
+  [
+   "She is a dentist! She looks at my teeth.",
+   "她是牙医！她看我的牙。"
+  ],
+  [
+   "Look! A yellow hat! What does he do?",
+   "看！黄色的帽子！他做什么工作？"
+  ],
+  [
+   "He is a farmer! He works with the ducks.",
+   "他是农民！他和鸭子一起工作。"
+  ],
+  [
+   "Look! A blue hat! What does he do?",
+   "看！蓝色的帽子！他做什么工作？"
+  ],
+  [
+   "He is a driver! He is my dad!",
+   "他是司机！他是我爸爸！"
+  ],
+  [
+   "Now everyone is happy. \"I love my job!\"",
+   "现在大家都很开心。“我爱我的工作！”"
+  ],
+  [
+   "Oh dear! Puppy has got Dad's hat!",
+   "哎呀！小狗拿了爸爸的帽子！"
+  ],
+  [
+   "What do you do? I'm ___. I'm a student!",
+   "你做什么工作？我叫___。我是学生！"
+  ]
+ ],
+ "tpy": "Zhè shì shéi de màozi?",
+ "py": [
+  "Āiyā! Guāfēng le! Màozi fēi le!",
+  "Kàn! Báisè de xiǎo màozi! Tā zuò shénme gōngzuò?",
+  "Tā shì hùshi! Tā zài yīyuàn gōngzuò.",
+  "Kàn! Báisè de dà màozi! Tā zuò shénme gōngzuò?",
+  "Tā shì chúshī! Tā zài fàndiàn gōngzuò.",
+  "Kàn! Lǜsè de màozi! Tā zuò shénme gōngzuò?",
+  "Tā shì yáyī! Tā kàn wǒ de yá.",
+  "Kàn! Huángsè de màozi! Tā zuò shénme gōngzuò?",
+  "Tā shì nóngmín! Tā hé yāzi yìqǐ gōngzuò.",
+  "Kàn! Lánsè de màozi! Tā zuò shénme gōngzuò?",
+  "Tā shì sījī! Tā shì wǒ bàba!",
+  "Xiànzài dàjiā dōu hěn kāixīn. “Wǒ ài wǒ de gōngzuò!”",
+  "Āiyā! Xiǎogǒu ná le bàba de màozi!",
+  "Nǐ zuò shénme gōngzuò? Wǒ jiào ___. Wǒ shì xuésheng!"
+ ]
+}

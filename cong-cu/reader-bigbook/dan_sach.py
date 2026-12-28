@@ -4,7 +4,7 @@ import json,os,sys,html,re
 from PIL import Image,ImageDraw
 H=os.path.dirname(os.path.abspath(__file__));O,RA=sys.argv[1:3];os.makedirs(RA+'/i',exist_ok=True);E=html.escape
 WB=os.path.join(H,'..','workbook');TN=os.path.join(H,'..','..','tai-nguyen');GOC=os.path.join(H,'..','tranh-truyen','goc')
-d=json.load(open(os.path.join(H,'u6_py.json')))
+d=json.load(open(os.path.join(H,'u6_py.json')));d['bb']=json.load(open(os.path.join(H,'u6_bb_mu.json')))   # bản cũ «ngày đổi việc» (28/12) chị không duyệt: cảnh lệch nghề
 def luu(im,k): im.convert('RGB').save(f'{RA}/i/{k}.jpg',quality=90);return f'i/{k}.jpg'
 def o(k): return Image.open(f'{O}/{k}.png').convert('RGB').resize((1010,1010),Image.LANCZOS)
 def rem(im,x0,x1):
@@ -27,7 +27,22 @@ def khung():
     return B
 T={'r1':[f'r1-{i:02}' for i in range(1,13)],'r2':[f'r2-{i:02}' for i in range(1,13)]}
 A={k:[luu(o(x),x) for x in v] for k,v in T.items()}
-bb={1:o('bb-01'),2:rem(o('bb-03'),488,996),3:o('bb-03'),4:rem(o('bb-05'),496,996),5:o('bb-05'),6:rem(o('bb-07'),420,996),7:o('bb-07'),8:rem(o('bb-09'),0,372),9:o('bb-09'),10:rem(o('bb-11'),500,996),11:o('bb-11'),12:o('bb-12'),13:ghep(['tr_26_1-c','tr_27_0-b','tr_25_0-b','o/bb-13f']),14:khung()}
+def mu(k,gio=0):
+    """trang đoán: một chiếc mũ to trên trời, Bông và cún nhìn lên"""
+    B=Image.new('RGBA',(1010,1010));D=ImageDraw.Draw(B)
+    for y in range(1010): D.line([(0,y),(1010,y)],fill=(tuple(round(a+(b-a)*min(1,y/780)) for a,b in zip((150,208,238),(232,246,250)))+(255,)))
+    for x,y,s in((60,120,1),(770,70,1.1),(820,420,.7)):
+        for dx,dy,r in((0,24,30),(44,4,44),(96,18,36),(130,30,24)): D.ellipse([x+(dx-r)*s,y+(dy-r)*s,x+(dx+r)*s,y+(dy+r)*s],fill='white')
+    D.ellipse([-300,800,1310,1500],fill=(143,190,84,255),outline=(66,24,30,255),width=5)
+    m=Image.open(f'{O}/../mu_{k}.png');s=min(520/m.width,420/m.height);m=m.resize((round(m.width*s),round(m.height*s)),Image.LANCZOS);B.alpha_composite(m,(505-m.width//2,300-m.height//2))
+    for f,x,h in(('kids_bong_a',250,400),('pets_cun_dung_a',560,215)):
+        im=Image.open(f'{TN}/nhan-vat/{f}.webp').convert('RGBA');im=im.resize((round(im.width*h/im.height),h),Image.LANCZOS);B.alpha_composite(im,(x,965-h))
+    return B
+def web(k): return Image.open(f'{GOC}/{k}.webp').convert('RGB').resize((1010,1010),Image.LANCZOS)
+def cho(s):
+    B=Image.new('RGB',(1010,1010),(238,240,242));from_=__import__('PIL.ImageFont',fromlist=['x']);ImageDraw.Draw(B).multiline_text((505,505),s,fill=(110,110,120),font=from_.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',46),anchor='mm',align='center',spacing=18);return B
+nk=o('bb-07b') if os.path.exists(f'{O}/bb-07b.png') else cho('Tranh chờ vẽ:\nphòng khám răng,\nBông ngồi ghế há miệng,\nnha sĩ soi răng')
+bb={1:o('bb-01'),2:mu('y_ta'),3:web('tr_27_0-b'),4:mu('dau_bep'),5:web('tr_26_1-c'),6:mu('nha_si'),7:nk,8:mu('non'),9:o('bb-13f'),10:mu('lai_xe'),11:o('bb-11'),12:ghep(['tr_26_1-c','tr_27_0-b','o/bb-11','o/bb-13f']),13:o('r1-02'),14:khung()}
 A['bb']=[luu(bb[i],f'bbp-{i:02}') for i in range(1,15)]
 BIA={'r1':luu(o('r1-04'),'bia1'),'r2':luu(o('r2-01'),'bia2'),'bb':luu(o('bb-01'),'bia3')}
 Image.open(os.path.join(H,'..','truyen-web','ces-logo.webp')).save(RA+'/logo.png')
