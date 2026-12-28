@@ -1,18 +1,18 @@
-# U9R1; 40; Reader tuần 1; The Cow Says Oink!; 牛说“哼哼”！
-> Con nào cũng kêu sai tiếng vì cả nông trại mặc đồ của nhau. Ông thì mặc đồ ngựa.
-> Con mặc áo của người khác trong nhà, kêu tiếng một con vật cho mọi người đoán.
-Bông and Leo are on Grandpa's farm. | Bông和Leo在爷爷的农场。 | Cổng nông trại, có dây treo đầy quần áo.
-"Good morning, cow!" "Oink! Oink!" | “早上好，牛！”“哼哼！” | Con bò tròn, thấp, đuôi xoăn.
-"You're not a cow! You're a fat pig!" | “你不是牛！你是胖胖的猪！” | Lợn cởi áo khoác đen trắng, cười.
-"Good morning, sheep!" "Moo! Moo!" | “早上好，羊！”“哞！哞！” | Con cừu to quá khổ, có sừng.
-"You're not a sheep! You're a big cow!" | “你不是羊！你是大大的牛！” | Bò mặc áo len trắng, len bung.
-"Good morning, chicken!" "Baa! Baa!" | “早上好，鸡！”“咩！咩！” | Con gà bốn chân.
-"You're not a chicken! You're a thin sheep!" | “你不是鸡！你是瘦瘦的羊！” | Cừu gầy đeo mỏ giấy.
-"Good morning, Grandpa!" "Quack! Quack!" | “早上好，爷爷！”“嘎嘎！” | Người thấp tịt đội nón lá, áo dài chấm đất.
-"You're not Grandpa! You're the duck!" | “你不是爷爷！你是鸭子！” | Vịt thò đầu khỏi áo ông.
-"Where is Grandpa?" They look in the barn. | “爷爷在哪儿？”他们去谷仓里看看。 | Hai bạn đẩy cửa kho.
-There is an old horse. It has got Grandpa's shoes! | 有一匹老马。它穿着爷爷的鞋！ | Con ngựa đứng bằng hai chân, đi dép ông.
-"Good morning, Grandpa!" "Moo! Oh, sorry! Neigh!" | “早上好，爷爷！”“哞！啊，对不起！咴咴！” | Ông bỏ đầu ngựa ra, cả nông trại cười lăn.
+# U9R1; 40; Reader tuần 1; The Fat Sheep; 胖胖的羊
+> Con cừu béo nhất nông trại bước ra khỏi kho thì gầy tong. Ông vừa cắt lông cho nó.
+> Con tả ba con vật: "The pig is fat. The sheep is…"
+Bông and Leo are on Grandpa's farm. | Bông和Leo在爷爷的农场。 | Cổng nông trại, trời nắng gắt.
+"Look! The pig is fat!" says Leo. | “看！猪很胖！”Leo说。 | Lợn hồng nằm trong bùn.
+"The cow is fat, too!" says Bông. | “牛也很胖！”Bông说。 | Bò sữa nhai cỏ.
+"Wow! This sheep is very, very fat!" | “哇！这只羊很胖很胖！” | Con cừu tròn như quả bóng, chỉ thấy mặt và bốn chân.
+It's hot today. The sheep is tired. | 今天很热。羊很累。 | Cừu thè lưỡi, mồ hôi nhỏ giọt.
+"Don't worry, sheep! Come with me!" says Grandpa. | “别担心，羊！和我一起来吧！”爷爷说。 | Ông dắt cừu vào kho, cửa đóng lại.
+Bzzz! Bzzz! What is it? | 嗡！嗡！是什么？ | Hai bạn áp tai vào cửa kho, lông trắng bay ra khe cửa.
+Bông and Leo open the barn door. | Bông和Leo打开谷仓的门。 | Ánh nắng tràn vào kho.
+"Oh dear! Where is the fat sheep?" | “哎呀！胖胖的羊在哪儿？” | Hai bạn nhìn quanh.
+"This sheep is very thin!" says Leo. | “这只羊很瘦！”Leo说。 | Con cừu trụi lông, chân khẳng khiu, cười tươi.
+"It's our fat sheep! Its coat is here!" says Grandpa. | “是我们胖胖的羊！它的大衣在这儿！”爷爷说。 | Ông đứng cạnh đống lông trắng cao ngang người, tay cầm tông đơ.
+"Now it's not hot. Thank you, Grandpa!" "Baa!" | “现在它不热了。谢谢爷爷！”“咩！” | Cừu nhảy tung tăng. Bông đội thử nắm lông như tóc giả.
 
 # U9R2; 42; Reader tuần 2; Who Is in the Middle?; 谁在中间？
 > Con nào cũng đòi đứng giữa bức tranh nên làm đổ hết màu. Chỉ vịt con xám còn sạch nên được đứng giữa.
@@ -99,7 +99,7 @@ It's night. "What can you see, Mr Nam?" | 晚上了。“Nam老师，你能看�
 What can you see? I can see ___. My name is ___. | 你能看见什么？我能看见___。我叫___。 | Khung ảnh tròn như ống nhòm. | Từng bạn nhìn qua ống và nói.
 
 # U11R1; 48; Reader tuần 1; Stop, Box!; 停，盒子！
-> Chiếc hộp tự đi khắp nhà. Bên trong là cún, mèo và vịt đang chơi xe buýt.
+> Chiếc hộp tự đi khắp nhà. Bên trong là anh trai và cún đang chơi xe buýt.
 > Con trốn trong hộp giấy, người nhà nói hộp ở đâu.
 There is a box next to the sofa. | 沙发旁边有一个盒子。 | Hộp giấy to, dưới đáy có bóng.
 Now the box is in front of the door! | 现在盒子在门前面！ | Bông quay lại, dụi mắt.
@@ -109,9 +109,9 @@ Now the box is behind the tree! | 现在盒子在树后面！ | Ngoài vườn, 
 "Leo, stand in front of the box!" | “Leo，站在盒子前面！” | Leo giang tay chặn.
 "I'm behind the box. What's in it?" | “我在盒子后面。里面有什么？” | Bông áp tai nghe. Có tiếng khúc khích.
 Bông opens the box. | Bông打开盒子。 | Tay nhấc nắp.
-"Woof! Meow! Quack!" | “汪！喵！嘎嘎！” | Cún, mèo, vịt ngồi thành hàng, cún cầm đĩa làm vô lăng.
-"It's not a box. It's our bus!" says Puppy. | “这不是盒子，是我们的公共汽车！”小狗说。 | Bên trong vẽ cửa sổ, có vé xe.
-Leo and Bông sit in the box, too. | Leo和Bông也坐在盒子里面。 | Năm hành khách, hộp căng phồng.
+"Woof! Ha ha ha!" | “汪！哈哈哈！” | Anh trai và cún ngồi bên trong, anh cầm chiếc đĩa làm vô lăng.
+"It's not a box. It's our bus!" says Brother. | “这不是盒子，是我们的公共汽车！”哥哥说。 | Bên trong vẽ cửa sổ, có vé xe, đáy hộp khoét lỗ cho chân.
+Leo and Bông sit in the box, too. | Leo和Bông也坐在盒子里面。 | Bốn hành khách, hộp căng phồng.
 "Stop!" says Mom. "Where is my box?" | “停！”妈妈说，“我的盒子在哪儿？” | Mẹ cầm đống đồ. Mười cái chân thò ra dưới hộp, đứng im.
 
 # U11R2; 50; Reader tuần 2; Look Behind the Door!; 看看门后面！
@@ -131,21 +131,21 @@ There is a new red bike! | 有一辆新的红色自行车！ | Xe đạp đỏ, 
 "Thank you, Mom! Teddy can sit behind me!" | “谢谢妈妈！小熊可以坐在我后面！” | Bông đội mũ bảo hiểm, gấu ngồi sau. Leo vẫn ôm chổi.
 
 # U11BB; 50; Big book; Put It in the Box!; 放在盒子里面！
-> Thầy Nam nói một đằng, vịt làm một nẻo. Lớp phải nói đúng món đồ đang ở đâu.
+> Thầy Nam nói một đằng, rô-bốt làm một nẻo. Lớp phải nói đúng món đồ đang ở đâu.
 > Chơi thật với gấu bông và hộp: cô ra lệnh, một bạn cố tình làm sai, lớp sửa.
-The classroom is not clean. The duck wants to clean it! | 教室不干净。鸭子想打扫教室！ | Lớp bừa bộn sau giờ học. Vịt đeo tạp dề. | Hỏi "What can you see?".
+The classroom is not clean. The robot wants to clean it! | 教室不干净。机器人想打扫教室！ | Lớp bừa bộn sau giờ học. Rô-bốt đồ chơi của Leo nháy đèn. | Hỏi "What can you see?".
 "Put the teddy in the box, please!" | “请把小熊放在盒子里面！” | Thầy Nam chỉ vào hộp. | Lớp chỉ tay theo.
-Stop! Where is the teddy? It's on top of the box! | 停！小熊在哪儿？在盒子上边！ | Gấu ngồi trên nắp, vịt tự hào. | Lớp hô "Stop!" · "停！"
+Stop! Where is the teddy? It's on top of the box! | 停！小熊在哪儿？在盒子上边！ | Gấu ngồi trên nắp, rô-bốt tự hào. | Lớp hô "Stop!" · "停！"
 "Put the books next to the clock, please!" | “请把书放在钟旁边！” | Chồng sách và đồng hồ. | Nhóm Anh ra lệnh.
 Stop! Where are the books? They're under the clock! | 停！书在哪儿？在钟下面！ | Đồng hồ lắc lư trên tháp sách. | Nhóm Trung trả lời.
-"Put the shoes behind the door, please!" | “请把鞋放在门后面！” | Sáu chiếc giày. | Mời một bạn đóng vịt.
+"Put the shoes behind the door, please!" | “请把鞋放在门后面！” | Sáu chiếc giày. | Mời một bạn đóng rô-bốt.
 Stop! Where are the shoes? They're in front of the door! | 停！鞋在哪儿？在门前面！ | Leo vấp giày, bay vào. | Hỏi "Is Leo OK?".
 "Put the socks in the cupboard, please!" | “请把袜子放在柜子里面！” | Rổ tất đủ màu. | Hỏi màu từng chiếc.
-Stop! Where are the socks? They're on the duck! | 停！袜子在哪儿？在鸭子身上！ | Vịt đi tất ở chân, cánh và mỏ. | Lớp đếm tất.
+Stop! Where are the socks? They're on the robot! | 停！袜子在哪儿？在机器人身上！ | Rô-bốt đeo tất ở tay, chân và ăng-ten. | Lớp đếm tất.
 "Leo, stand next to me, please!" | “Leo，请站在我旁边！” | Thầy mệt, dựa bảng. | Cả lớp đứng dậy cạnh bạn mình.
-Stop! Where is Leo? He's in the box! | 停！Leo在哪儿？在盒子里面！ | Leo ngồi trong hộp với gấu, vịt đóng nắp. | Hỏi "Who put him there?".
+Stop! Where is Leo? He's in the box! | 停！Leo在哪儿？在盒子里面！ | Leo ngồi trong hộp với gấu, rô-bốt đóng nắp. | Hỏi "Who put him there?".
 "Look! Now the classroom is clean!" says Mr Nam. | “看！现在教室很干净！”Nam老师说。 | Sàn sạch bong. Mọi thứ nằm trong một chiếc hộp căng phồng. | Hỏi "Where is everything?".
-"Quack!" says the duck. Boom! | “嘎嘎！”鸭子说。嘭！ | Hộp bung, đồ bay lại khắp phòng. | Cả lớp hô "Boom!".
+"Beep!" says the robot. Boom! | “嘀！”机器人说。嘭！ | Hộp bung, đồ bay lại khắp phòng. | Cả lớp hô "Boom!".
 Where are you? I'm next to ___. My name is ___. | 你在哪儿？我在___旁边。我叫___。 | Khung ảnh có chỗ cho hai người. | Từng bạn đứng cạnh một bạn khác và nói.
 
 # U12R1; 52; Reader tuần 1; Stone Soup; 石头汤
@@ -158,7 +158,7 @@ It's cold. Leo is hungry. He has got a big stone. | 天气很冷。Leo饿了。�
 "It's very good, but I'd like some meat." | “很好喝，可是我想要肉。” | Mùi thơm bay sang lều bên.
 "Here you are!" says Xiaomei. | “给你！”Xiaomei说。 | Xiaomei mang thịt, cún đi theo.
 "It's so good, but I'd like some vegetables." | “真好喝，可是我想要蔬菜。” | Nồi sôi, nhiều màu.
-"Here you are!" says Grandpa. | “给你！”爷爷说。 | Ông mang cả giỏ rau, vịt cầm củ cà rốt.
+"Here you are!" says Grandpa. | “给你！”爷爷说。 | Ông mang cả giỏ rau, cún nhìn theo củ cà rốt.
 "Would you like some soup?" "Yes, please!" | “你们想喝汤吗？”“想！谢谢！” | Mọi người chìa bát.
 They eat and they are very happy. | 大家吃得很开心。 | Bên lửa trại, ai cũng húp.
 "This is a fantastic stone!" says the chef. | “这块石头真棒！”厨师说。 | Đầu bếp cầm kính lúp soi hòn đá.
@@ -180,39 +180,39 @@ Where is the meatball? It's in Puppy! | 肉丸在哪儿？在小狗的肚子里�
 "Can I have twenty meatballs, please?" says Leo. | “请给我二十个肉丸，好吗？”Leo说。 | Leo giơ đũa như đấu sĩ.
 "Here you are!" The waiter has got a big hat now. | “给你！”服务员现在有一顶大帽子。 | Chú phục vụ đội nồi lên đầu, cả nhà mở ô.
 
-# U12BB; 54; Big book; The Animal Restaurant; 动物饭店
-> Ai cũng sợ hổ gọi món gì, hổ lại chỉ ăn rau. Chuột bé nhất gọi cái bánh to nhất.
-> Mở nhà hàng trong lớp: một bạn phục vụ, các bạn làm con vật gọi món.
-Bông is the waiter. Leo is the chef. The animals are hungry! | Bông是服务员，Leo是厨师。动物们饿了！ | Nhà hàng trong vườn, thú xếp hàng ngoài cửa. | Hỏi "Who is the chef?".
-"Monkey, what would you like to eat?" | “猴子，你想吃什么？” | Bông cầm thực đơn. | Lớp đoán món.
-"I'd like ten bananas, please!" | “我想吃十个香蕉！” | Khỉ treo ngược trên đèn. | Lớp đếm mười.
-"Elephant, what would you like to eat?" | “大象，你想吃什么？” | Voi ngồi, ghế gãy. | Nhóm Anh hỏi.
-"I'd like fifteen watermelons, please!" | “我想吃十五个西瓜！” | Leo lau mồ hôi, dưa chất đống theo hàng năm. | Nhóm Trung đáp.
-"Tiger, what would you like to eat?" | “老虎，你想吃什么？” | Hổ nhe răng. Các con vật trốn dưới bàn. | Đọc run run. Lớp đoán "Meat!".
-"I'd like vegetables, please!" | “我想吃蔬菜！” | Hổ đeo khăn ăn, cười hiền. | Chờ lớp cười, hỏi "Is the tiger scary?".
-"Mouse, what would you like to eat?" | “老鼠，你想吃什么？” | Chuột đứng trên lọ muối. | Hỏi nhỏ xíu.
-"I'd like a very, very big cake, please!" | “我想吃一个很大很大的蛋糕！” | Bong bóng ý nghĩ: bánh cao bằng nhà. | Lớp nói từ rất nhỏ tới rất to.
-"Here you are!" "Thank you very much!" | “给你们！”“太谢谢你们了！” | Bàn tiệc đầy ắp. | Hai nhóm đưa và nhận đồ thật.
-"How much is it?" "It's twenty!" | “多少钱？”“二十块！” | Bông đưa hoá đơn dài chấm đất. | Hỏi "Have the animals got money?".
-"Oh dear! We haven't got money!" | “哎呀！我们没有钱！” | Các con vật lộn túi rỗng. | Lớp nghĩ cách trả.
-"Don't worry! We can help!" | “别担心！我们可以帮你们！” | Voi rửa bát bằng vòi, khỉ lau đèn, hổ quét nhà, chuột đánh bóng thìa. | Mỗi nhóm diễn một việc.
+# U12BB; 54; Big book; Our Little Restaurant; 我们的小饭店
+> Các bạn mở nhà hàng ở nhà, ai gọi món cũng được mang ra ngay. Bố cắn vào mới biết là đồ chơi.
+> Mở nhà hàng trong lớp: một bạn phục vụ, các bạn khác gọi món.
+Today our home is a restaurant! Bông is the waiter. Leo is the chef. | 今天我们家是饭店！Bông是服务员，Leo是厨师。 | Phòng khách kê bàn, Bông đeo tạp dề, Leo đội mũ giấy. | Hỏi "Who is the chef?".
+"Grandma, what would you like to eat?" | “奶奶，您想吃什么？” | Bông cầm thực đơn tự vẽ. | Lớp đoán món.
+"I'd like some noodles, please!" | “我想吃面条！” | Bà đeo kính xem thực đơn. | Lớp làm động tác ăn mì.
+"Grandpa, what would you like to eat?" | “爷爷，您想吃什么？” | Ông gõ thìa nhè nhẹ. | Nhóm Anh hỏi.
+"I'd like a bowl of soup, please!" | “我想喝一碗汤！” | Ông xoa bụng. | Nhóm Trung đáp.
+"Dad, what would you like to eat?" | “爸爸，你想吃什么？” | Bố đi làm về, đói meo. | Mời một bạn đóng Bông.
+"I'd like twenty dumplings, please!" | “我想吃二十个饺子！” | Bong bóng ý nghĩ: hai mươi chiếc xếp hàng năm. | Lớp đếm đến hai mươi.
+"Mom, what would you like to drink?" | “妈妈，你想喝什么？” | Mẹ còn mặc đồ y tá. | Hỏi khác chỗ nào: eat hay drink.
+"I'd like some lemon tea, please!" | “我想喝柠檬茶！” | Mẹ duỗi chân. | Lớp nhắc lại nối nhau.
+"Here you are!" "Thank you very much!" | “给你们！”“太谢谢你们了！” | Bốn đĩa thức ăn trông rất đẹp, hơi quá bóng. | Cho lớp soi xem đồ ăn có gì lạ.
+"Oh dear! My dumpling is a toy!" says Dad. | “哎呀！我的饺子是玩具！”爸爸说。 | Bố cắn bánh nhựa, mặt nhăn. Ông nhấc sợi mì bằng len. | Hỏi "Can you eat a toy?".
+"Don't worry! Let's cook together!" says Mom. | “别担心！我们一起做饭吧！”妈妈说。 | Cả nhà trong bếp, bột dính mũi Leo. | Mỗi nhóm diễn một việc bếp.
+Now everyone eats. They are very happy! | 现在大家一起吃饭。他们很开心！ | Bàn ăn thật bốc khói. Cún gặm bánh đồ chơi dưới gầm bàn. | Hỏi "What has Puppy got?".
 What would you like to eat? I'd like ___. My name is ___. | 你想吃什么？我想吃___。我叫___。 | Khung ảnh và chiếc đĩa trống để vẽ món. | Từng bạn gọi món với cô phục vụ.
 
 # T28; 56; Reader ôn toàn khoá; Where Is Grandpa's Duck?; 爷爷的鸭子在哪儿？
-> Vịt đi khắp thành phố để mua quà. Về nhà, sau lưng vịt là mười một vịt con.
-> Con vẽ bản đồ đường đi của vịt, dán tên nơi chốn và người làm nghề.
-Oh dear! Where is Grandpa's duck? | 哎呀！爷爷的鸭子在哪儿？ | Ổ trống trong kho, ông lo lắng.
-"The duck takes my bus," says the driver. | “鸭子坐了我的公共汽车。”司机说。 | Bố Bông chỉ chiếc ghế có lông vịt.
-"It buys a red hat," says the employee. | “它买了一顶红帽子。”员工说。 | Cửa hàng, hộp mũ trống.
-"It reads a book in the library," says Mr Nam. | “它在图书馆看了一本书。”Nam老师说。 | Quyển sách mở, có dấu chân ướt.
-"It eats noodles here. It's not on my menu!" says the chef. | “它在这儿吃了面条。它不在我的菜单上！”厨师说。 | Đầu bếp xua tay, ông thở phào.
-"It isn't here," say the giraffe and the elephant. | “它不在这儿。”长颈鹿和大象说。 | Hươu cao cổ nhìn xa giúp.
-It's dark. Grandpa is sad. | 天黑了。爷爷很难过。 | Ông và Bông ngồi ghế đá, mệt.
-They go home. | 他们回家了。 | Đường về, hai cái bóng dài.
-"Quack!" "Look! There, in the barn!" | “嘎嘎！”“看！在谷仓里！” | Ánh đèn trong kho.
-The duck has got a red hat and a lot of presents. | 鸭子有一顶红帽子和很多礼物。 | Vịt đứng che phía sau, vẻ bí mật.
-"What is behind you, Duck?" | “鸭子，你后面有什么？” | Ông cúi nhìn. Những cái mỏ bé thò ra.
-Eleven little ducklings! "Hello, Grandpa!" | 十一只小鸭子！“爷爷好！” | Mười một vịt con, mỗi con một chiếc mũ đỏ bé xíu.
+> Cả nhà tìm con vịt khắp nông trại. Vịt nằm trong hộp sau cửa, ấp nở mười một con vịt con.
+> Con giấu một món đồ chơi, bố mẹ hỏi: "Is it in…? Is it behind…?"
+On Saturday, Bông takes a bus to Grandpa's farm. | 星期六，Bông坐公共汽车去爷爷的农场。 | Xe buýt của bố chạy qua cánh đồng.
+Oh dear! Where is Grandpa's duck? | 哎呀！爷爷的鸭子在哪儿？ | Ổ rơm bên ao trống trơn, ông lo lắng.
+In the barn? No! The horse is in the barn. | 在谷仓里吗？不在！马在谷仓里。 | Ngựa ngó ra.
+Behind the tree? No! The pig is behind the tree. | 在树后面吗？不在！猪在树后面。 | Lợn trốn không kín, thò cái mông.
+In the river? No! There are a lot of fish. | 在河里吗？不在！河里有很多鱼。 | Bông vén quần nhìn xuống nước.
+Under the table? No! Puppy has got a sausage! | 在桌子下面吗？不在！小狗有香肠！ | Cún giật mình, miệng ngậm xúc xích.
+It's night. Look at the moon! | 晚上了。看月亮！ | Ông soi đèn pin quanh sân.
+Grandpa is sad. He doesn't want his soup. | 爷爷很难过。他不想喝汤。 | Bát súp nguội, Bông ôm vai ông.
+"Quack!" "What's that?" asks Bông. | “嘎嘎！”“那是什么？”Bông问。 | Hai ông cháu cùng quay lại.
+"Look! Behind the door, in the box!" | “看！在门后面，在盒子里！” | Chiếc hộp cũ có lót áo len của ông, vịt nằm trong.
+"What have you got, Duck?" | “鸭子，你有什么？” | Vịt đứng dậy, dưới bụng động đậy.
+Eleven little ducklings! "Hello, ducklings!" | 十一只小鸭子！“你们好，小鸭子！” | Mười một vịt con vàng, xếp hàng năm và một con chạy tới tay ông.
 
 # T29; 58; Reader lễ hội: Trung thu; Who Is on the Moon?; 谁在月亮上？
 > Cùng một mặt trăng: Trung Quốc thấy thỏ ngọc, Việt Nam thấy chú Cuội, Anh thấy khuôn mặt. Cún thấy bánh.
