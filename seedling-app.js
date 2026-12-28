@@ -542,6 +542,6 @@ document.getElementById('sdHelp').onclick = () => parentPanel();
 document.getElementById('muteIc').textContent = MUTE ? '🔇' : '🔊';
 updStars(); qSide();
 function sdBoot() { (function splash() { const sp = document.createElement('div'); sp.className = 'splash';
-  sp.innerHTML = `<button class="splash-in" type="button"><img src="tai-nguyen/nhan-vat/huou_huou1_a.webp" alt=""><b>Chạm để bắt đầu</b><small>Bật loa để nghe thầy Nam và các bạn nhé 🔊</small></button>`;
+  sp.innerHTML = `<button class="splash-in" type="button"><img src="tai-nguyen/cp/nhan-vat/thay_nam_a.webp" alt=""><b>Chạm để bắt đầu</b><small>Bật loa để nghe thầy Nam và các bạn nhé 🔊</small></button>`;
   document.body.appendChild(sp); sp.onclick = () => { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch (e) {} sp.remove(); route(); }; })();
 route(); }

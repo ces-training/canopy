@@ -9,7 +9,7 @@ Trần chi TRAN; lỗi 402/403 thì dừng ngay."""
 import sys, os, re, json, time, base64, io, urllib.request, urllib.error
 from PIL import Image, ImageDraw
 H = os.path.dirname(os.path.abspath(__file__)); G = os.path.join(H, '..', '..'); LV = os.environ.get('CANOPY_VE', '/tmp/claude-0/s/250010202848/scratchpad/ve'); os.makedirs(LV, exist_ok=True)
-MODEL = 'gemini-3.1-flash-image'; GIA = 0.076; TRAN = 2.50; N = 4
+MODEL = 'gemini-3.1-flash-image'; TRAN = 2.50; N = int(os.environ.get('LUOI', 4)); CO, GIA = ('4K', 0.076) if N > 2 else ('2K', 0.050)   # LUOI=2: tờ 2×2 cỡ 2K cho vài ô vẽ lại
 NV = {  # tên trong mô tả: (tệp mẫu, mô tả cố định)
  "Bong's mum": ('fam_bong_me', "a woman with long straight black hair in a coral-coloured dress"),
  "Bong's dad": ('fam_bong_bo', "a man with short black hair and square glasses in a dark green shirt and navy trousers"),
@@ -139,7 +139,7 @@ def gui(ds):
         n = ds[i:i + 4]; R = []
         for s in n:
             r = base64.b64encode(open(os.path.join(LV, f'mau-{s}.jpg'), 'rb').read()).decode()
-            R.append({'request': {'contents': [{'role': 'user', 'parts': [{'text': open(os.path.join(LV, f'lenh-{s}.txt')).read()}, {'inlineData': {'mimeType': 'image/jpeg', 'data': r}}]}], 'generationConfig': {'responseModalities': ['IMAGE'], 'imageConfig': {'aspectRatio': '1:1', 'imageSize': '4K'}}}, 'metadata': {'key': str(s)}})
+            R.append({'request': {'contents': [{'role': 'user', 'parts': [{'text': open(os.path.join(LV, f'lenh-{s}.txt')).read()}, {'inlineData': {'mimeType': 'image/jpeg', 'data': r}}]}], 'generationConfig': {'responseModalities': ['IMAGE'], 'imageConfig': {'aspectRatio': '1:1', 'imageSize': CO}}}, 'metadata': {'key': str(s)}})
         r = goi('POST', f'models/{MODEL}:batchGenerateContent', {'batch': {'display_name': 'canopy-truyen-' + '-'.join(n), 'input_config': {'requests': {'requests': R}}}})
         cong('lô tờ ' + ' '.join(n), GIA * len(n)); p = os.path.join(LV, 'lo.json'); L = json.load(open(p)) if os.path.exists(p) else {}; L[r['name']] = n; json.dump(L, open(p, 'w')); print(r['name'], n)
 def tim(o, k):
@@ -167,8 +167,9 @@ def ranh(a, n):
     return r + [L]
 def cat(ds):
     import numpy as np
+    global N
     for s in ds or [x for x in to() if os.path.exists(os.path.join(LV, f'to-{x}.png'))]:
-        im = Image.open(os.path.join(LV, f'to-{s}.png')).convert('RGB'); w = (np.asarray(im) > 243).all(2); Y, X = ranh(w.mean(1), N), ranh(w.mean(0), N); os.makedirs(os.path.join(LV, 'o'), exist_ok=True)
+        im = Image.open(os.path.join(LV, f'to-{s}.png')).convert('RGB'); N = round(len(to()[s]['o']) ** .5); w = (np.asarray(im) > 243).all(2); Y, X = ranh(w.mean(1), N), ranh(w.mean(0), N); os.makedirs(os.path.join(LV, 'o'), exist_ok=True)
         g = lambda R, i: ((R[i][1] if i else 0) + 3, (R[i + 1][0] if i < N - 1 else R[N]) - 3)
         for i, k in enumerate(to()[s]['o']):
             y, x = g(Y, i // N), g(X, i % N); o = im.crop((x[0], y[0], x[1], y[1])); m = min(o.size); o = o.crop(((o.width - m) // 2, (o.height - m) // 2, (o.width + m) // 2, (o.height + m) // 2)); o.save(os.path.join(LV, 'o', k.replace('/', '-') + '.png'))

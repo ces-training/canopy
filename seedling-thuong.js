@@ -69,7 +69,7 @@ function rewardDay(n) {
   const out = { html: '', lines: [] }; jMark(); addStars(PTS.dayDone);
   const j = jGet(), m = jMetrics(), parts = [];
   if (SURPRISE_AT.includes(m.les) && !j.gifts[m.les]) { const it = surprisePick(); surpriseGive(it); j.gifts[m.les] = it.k + ':' + it.id;
-    parts.push(`<div class="rw-gift"><img class="rw-huou" src="tai-nguyen/nhan-vat/huou_huou1_a.webp" alt=""><div class="rw-letter"><small>💌 Thư của thầy Nam</small><b>Cô thấy con đã học đều ${m.les} ngày. Cô tặng con một món quà bất ngờ!</b>
+    parts.push(`<div class="rw-gift"><img class="rw-huou" src="tai-nguyen/cp/nhan-vat/thay_nam_a.webp" alt=""><div class="rw-letter"><small>💌 Thư của thầy Nam</small><b>Cô thấy con đã học đều ${m.les} ngày. Cô tặng con một món quà bất ngờ!</b>
       <span class="rw-item">${it.fr ? `<span class="ava-mini big fr-${it.fr}" style="background-image:url('${avaBg()}')"><img src="${it.img}" alt=""></span>` : `<img class="${it.bg ? 'bg' : ''}" src="${it.img}" alt="">`}<em>${esc(it.n)}</em></span>
       <a class="rw-go" href="#/qua/${it.k === 'egg' ? 'quai-vat' : (it.k === 'star' ? '' : 'avatar')}">Xem trong Phòng đổi quà →</a></div></div>`); out.lines.push(KHEN.surprise); }
   const nb = badgesNew();
@@ -118,7 +118,7 @@ async function coSync(force) {
 }
 function coShow(list) {
   const tot = list.reduce((a, x) => a + x.n, 0), ov = document.createElement('div'); ov.className = 'ls-cele';
-  ov.innerHTML = `<div class="ls-cele-box sx-cele" role="dialog"><img class="ls-cele-img sx-coimg" src="tai-nguyen/nhan-vat/huou_huou2_a.webp" alt=""><div class="ls-cele-stars">${SVG.star}${SVG.star}${SVG.star}</div>
+  ov.innerHTML = `<div class="ls-cele-box sx-cele" role="dialog"><img class="ls-cele-img sx-coimg" src="tai-nguyen/cp/nhan-vat/thay_nam_a.webp" alt=""><div class="ls-cele-stars">${SVG.star}${SVG.star}${SVG.star}</div>
     <h3>Thầy cô thưởng con ${tot} sao!</h3><ul class="sx-cols">${list.map(a => `<li><b>+${a.n} ⭐</b> ${esc(a.why || 'Thầy cô thưởng con')}</li>`).join('')}</ul>
     <div class="row"><button class="ls-cele-go" type="button"><span aria-hidden="true">⭐</span><b>Cảm ơn cô!</b></button></div></div>`;
   document.body.appendChild(ov); ov.querySelector('button').onclick = () => { ov.remove(); route(); }; confetti(40); sfx.win(); bumpStars();

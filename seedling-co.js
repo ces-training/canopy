@@ -20,7 +20,7 @@ async function viewCo() {
   coDraw();
 }
 function coLogin(err) {
-  coFrame(`<div class="co-login"><img src="tai-nguyen/nhan-vat/huou_huou2_a.webp" alt=""><div><h3>Cô nhập mã PIN của lớp</h3>
+  coFrame(`<div class="co-login"><img src="tai-nguyen/cp/nhan-vat/thay_nam_a.webp" alt=""><div><h3>Cô nhập mã PIN của lớp</h3>
     <p>${API_ON ? 'Mã PIN của lớp nằm ở tab CaiDat trong Sheet quản lý.' : 'Bản xem thử: mã PIN là <b>2468</b>.'}</p>${err ? `<p class="co-err">${esc(err)}</p>` : ''}
     <div class="row"><input id="coPin" class="q-gate-in" type="password" inputmode="numeric" autocomplete="off" aria-label="Mã PIN"><button class="btn g" id="coPinOk" type="button">Vào bảng</button></div></div></div>`);
   const inp = document.getElementById('coPin'), go = () => { CO.pin = inp.value.trim(); try { sessionStorage.setItem('sdl-co-pin', CO.pin); } catch (e) {} viewCo(); };

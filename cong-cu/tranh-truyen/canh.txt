@@ -151,7 +151,7 @@ c: Leo holds out a toy microphone to Xiaomei. Xiaomei shakes her head with a smi
 E: a b c c
 Z: a b c c
 ## 18.0
-a: School stage with colourful curtains. Leo dances, Anna sings into a microphone, and Bong paints at an easel.
+a: School stage with colourful curtains. On the left Bong paints a flower at an easel, in the middle Anna sings into a microphone, and on the right Leo dances.
 b: School stage with colourful curtains. Bong shows her finished picture of a rainbow, and Xiaomei sits next to her with headphones and reads a comic book.
 E: a b
 Z: a b
@@ -296,7 +296,7 @@ d: Evening street. Xiaomei, Xiaomei's mum and Xiaomei's dad step off a blue bus 
 E: a c d 31.0/b
 Z: b c 31.0/b
 ## 32.1
-a: A street to school. Leo looks out of the window of a yellow bus, Anna rides a bike in a helmet, and Bong walks on the pavement.
+a: A street to school. At the back Leo looks out of the window of a yellow bus. In front on the left Anna rides a bike and wears a blue helmet, and in front on the right Bong walks on the pavement.
 b: Anna in a helmet rides her bike up to the school gate and smiles.
 E: a a b
 Z: a a b

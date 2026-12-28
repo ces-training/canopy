@@ -69,7 +69,7 @@ window.viewOrders = function () {
   const rows = s.orders.length ? s.orders.map(o => `<li class="q-ord st-${o.st}"><img src="${o.kind === 'hb' ? Q_IMG + 'hocbong.webp' : Q_IMG + 'gift_' + o.id + '.webp'}" alt="">
       <span><b>${esc(o.n)}</b><small>${o.code} · ${new Date(o.at).toLocaleDateString('vi-VN')} · ${o.p} ⭐</small>${o.note ? `<small>${esc(o.note)}</small>` : ''}</span>
       <em>${Q_ST[o.st] || o.st}</em></li>`).join('') : '<li class="q-ord none">Con chưa có phiếu nào. Quà thật và học bổng sẽ hiện ở đây.</li>';
-  qFrame('🧾 Phiếu & cách kiếm sao', `<div class="q-ords"><h4>Sao cô thưởng ở lớp <small>⭐ ${coSum()}</small></h4><ul>${aw.length ? aw.map(a => `<li class="q-ord"><img src="tai-nguyen/nhan-vat/huou_huou2_a.webp" alt=""><span><b>+${a.n} ⭐ · ${esc(a.why || 'Cô thưởng')}</b><small>${new Date(a.at).toLocaleDateString('vi-VN')}</small></span></li>`).join('') : '<li class="q-ord none">Sao cô thưởng trên lớp sẽ hiện ở đây.</li>'}</ul>
+  qFrame('🧾 Phiếu & cách kiếm sao', `<div class="q-ords"><h4>Sao cô thưởng ở lớp <small>⭐ ${coSum()}</small></h4><ul>${aw.length ? aw.map(a => `<li class="q-ord"><img src="tai-nguyen/cp/nhan-vat/thay_nam_a.webp" alt=""><span><b>+${a.n} ⭐ · ${esc(a.why || 'Cô thưởng')}</b><small>${new Date(a.at).toLocaleDateString('vi-VN')}</small></span></li>`).join('') : '<li class="q-ord none">Sao cô thưởng trên lớp sẽ hiện ở đây.</li>'}</ul>
       <h4>Phiếu của con</h4><ul>${rows}</ul>${s.orders.length ? '<button class="btn y sm" id="qRefresh" type="button">🔄 Xem trạng thái mới</button>' : ''}</div>
     <div class="q-rules"><h4>Sao đến từ đâu?</h4><ol>
       <li><b>Mỗi bước học xong</b>: 1 sao cho mỗi thẻ, câu hỏi hay lượt nói con làm xong (đúng hay chưa đúng đều được).</li>

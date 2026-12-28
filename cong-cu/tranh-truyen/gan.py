@@ -3,6 +3,7 @@
 Truyện b.0, b.1 = truyện của hai ngày web trước buổi b (ngay.json)."""
 import json, os, re
 H = os.path.dirname(os.path.abspath(__file__)); D = 'tai-nguyen/canh/'
+RIENG = {'on', 'sun', 'how old', 'how many', 'older', 'like'}   # trước đây dùng chung hình với từ khác
 def tep(k): return D + (k if k[:3] == 'u1/' else 'tr/' + k.replace('/', '-').replace('.', '_') if k[:3] != 'tu/' else k) + '.webp'
 def truyen():
     T, k = {}, None
@@ -33,6 +34,7 @@ def ap(SD, stat, G, fidl, has):
         elif isinstance(o, dict):
             loai = o['type'] if isinstance(o.get('type'), str) else loai
             if loai != 'truyen' and 'img' in o and not o['img'] and o.get('en') in W: has(tep(W[o['en']])); o['img'] = tep(W[o['en']]); n['tu'] += 1
+            if loai in ('the', 'nen', 'goi') and o.get('en') in RIENG and o.get('img') and o['img'] != tep(W[o['en']]): has(tep(W[o['en']])); o['img'] = tep(W[o['en']]); n['tu'] += 1
             if 'a_zh' in o and o.get('zh') and not o['a_zh']:
                 p = G + fidl('zh', o['zh']) + '.mp3'; has(p); o['a_zh'] = p; n['giong'] += 1; SD['aumap']['zh:' + o['zh']] = p
             for v in o.values(): di(v, loai)
