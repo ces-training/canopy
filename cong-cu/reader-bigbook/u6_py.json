@@ -1,0 +1,222 @@
+{
+ "r1": {
+  "loai": "Reader tuần 1",
+  "en": "Puppy's New Job",
+  "zh": "小狗的新工作",
+  "p": [
+   [
+    "Everyone has got a job. Puppy wants a job, too!",
+    "大家都有工作。小狗也想工作！"
+   ],
+   [
+    "Puppy is a driver. He sits on the bus.",
+    "小狗是司机。它坐在车上。"
+   ],
+   [
+    "Oh dear! The driver is sleeping!",
+    "哎呀！司机在睡觉！"
+   ],
+   [
+    "Puppy is a chef. He works at a restaurant.",
+    "小狗是厨师。它在饭店工作。"
+   ],
+   [
+    "Oh dear! Where is the dinner?",
+    "哎呀！晚饭在哪儿？"
+   ],
+   [
+    "Puppy is a farmer. He works with Grandpa.",
+    "小狗是农民。它和爷爷一起工作。"
+   ],
+   [
+    "Oh dear! The ducks are scared!",
+    "哎呀！鸭子害怕了！"
+   ],
+   [
+    "Puppy goes home. He is sad.",
+    "小狗回家了。它很难过。"
+   ],
+   [
+    "\"Don't worry!\" says Mom. \"Come with me!\"",
+    "“别担心！”妈妈说，“和我一起去吧！”"
+   ],
+   [
+    "A little girl is at the hospital. She's sad.",
+    "医院里有一个小女孩。她很难过。"
+   ],
+   [
+    "Puppy sits next to her. She smiles!",
+    "小狗坐在她旁边。她笑了！"
+   ],
+   [
+    "\"Good job, Puppy!\" Puppy loves his job!",
+    "“真棒，小狗！”小狗爱它的工作！"
+   ]
+  ],
+  "tpy": "Xiǎogǒu de xīn gōngzuò",
+  "py": [
+   "Dàjiā dōu yǒu gōngzuò. Xiǎogǒu yě xiǎng gōngzuò!",
+   "Xiǎogǒu shì sījī. Tā zuò zài chē shang.",
+   "Āiyā! Sījī zài shuìjiào!",
+   "Xiǎogǒu shì chúshī. Tā zài fàndiàn gōngzuò.",
+   "Āiyā! Wǎnfàn zài nǎr?",
+   "Xiǎogǒu shì nóngmín. Tā hé yéye yìqǐ gōngzuò.",
+   "Āiyā! Yāzi hàipà le!",
+   "Xiǎogǒu huíjiā le. Tā hěn nánguò.",
+   "“Bié dānxīn!” Māma shuō, “Hé wǒ yìqǐ qù ba!”",
+   "Yīyuàn lǐ yǒu yí ge xiǎo nǚhái. Tā hěn nánguò.",
+   "Xiǎogǒu zuò zài tā pángbiān. Tā xiào le!",
+   "“Zhēn bàng, xiǎogǒu!” Xiǎogǒu ài tā de gōngzuò!"
+  ]
+ },
+ "r2": {
+  "loai": "Reader tuần 2",
+  "en": "This Isn't My Bag!",
+  "zh": "这不是我的包！",
+  "p": [
+   [
+    "It's Monday morning. Four blue bags!",
+    "星期一早上。四个蓝色的包！"
+   ],
+   [
+    "\"Let's go! Goodbye!\"",
+    "“我们走吧！再见！”"
+   ],
+   [
+    "Dad is a driver. He opens the bag.",
+    "爸爸是司机。他打开包。"
+   ],
+   [
+    "\"Oh dear! A white hat! This isn't my bag!\"",
+    "“哎呀！白色的帽子！这不是我的包！”"
+   ],
+   [
+    "Mom is a nurse. She opens the bag.",
+    "妈妈是护士。她打开包。"
+   ],
+   [
+    "\"Oh dear! Books and pencils! This isn't my bag!\"",
+    "“哎呀！书和铅笔！这不是我的包！”"
+   ],
+   [
+    "Grandpa is a farmer. He opens the bag.",
+    "爷爷是农民。他打开包。"
+   ],
+   [
+    "\"Oh dear! A black hat! This isn't my bag!\"",
+    "“哎呀！黑色的帽子！这不是我的包！”"
+   ],
+   [
+    "Bông is a student. She opens the bag.",
+    "Bông是学生。她打开包。"
+   ],
+   [
+    "\"Quack!\" \"Oh dear! It's a duck!\"",
+    "“嘎嘎！”“哎呀！是一只鸭子！”"
+   ],
+   [
+    "\"Don't worry! Let's draw the duck!\" says Mr Nam.",
+    "“别担心！我们画鸭子吧！”Nam老师说。"
+   ],
+   [
+    "\"Whose duck is this?\" \"It's Grandpa's!\"",
+    "“这是谁的鸭子？”“是爷爷的！”"
+   ]
+  ],
+  "tpy": "Zhè bú shì wǒ de bāo!",
+  "py": [
+   "Xīngqīyī zǎoshang. Sì ge lánsè de bāo!",
+   "“Wǒmen zǒu ba! Zàijiàn!”",
+   "Bàba shì sījī. Tā dǎkāi bāo.",
+   "“Āiyā! Báisè de màozi! Zhè bú shì wǒ de bāo!”",
+   "Māma shì hùshi. Tā dǎkāi bāo.",
+   "“Āiyā! Shū hé qiānbǐ! Zhè bú shì wǒ de bāo!”",
+   "Yéye shì nóngmín. Tā dǎkāi bāo.",
+   "“Āiyā! Hēisè de màozi! Zhè bú shì wǒ de bāo!”",
+   "Bông shì xuésheng. Tā dǎkāi bāo.",
+   "“Gāgā!” “Āiyā! Shì yì zhī yāzi!”",
+   "“Bié dānxīn! Wǒmen huà yāzi ba!” Nam lǎoshī shuō.",
+   "“Zhè shì shéi de yāzi?” “Shì yéye de!”"
+  ]
+ },
+ "bb": {
+  "loai": "Big book",
+  "en": "What Does He Do?",
+  "zh": "他做什么工作？",
+  "p": [
+   [
+    "Today is a funny day! Everyone has got a new job!",
+    "今天真好玩！大家都有新工作！"
+   ],
+   [
+    "Look! He works at the hospital. What does he do?",
+    "看！他在医院工作。他做什么工作？"
+   ],
+   [
+    "Is he a doctor? No! He is a chef!",
+    "他是医生吗？不是！他是厨师！"
+   ],
+   [
+    "Look! She works at the shop. What does she do?",
+    "看！她在商店工作。她做什么工作？"
+   ],
+   [
+    "Is she an employee? No! She is a nurse!",
+    "她是员工吗？不是！她是护士！"
+   ],
+   [
+    "Look! She works at the restaurant. What does she do?",
+    "看！她在饭店工作。她做什么工作？"
+   ],
+   [
+    "Is she a chef? No! She is a dentist!",
+    "她是厨师吗？不是！她是牙医！"
+   ],
+   [
+    "Look! He works at the school. What does he do?",
+    "看！他在学校工作。他做什么工作？"
+   ],
+   [
+    "Is he a teacher? No! He is a farmer! Quack!",
+    "他是老师吗？不是！他是农民！嘎嘎！"
+   ],
+   [
+    "Look! He is on the bus. What does he do?",
+    "看！他在车上。他做什么工作？"
+   ],
+   [
+    "Is he a driver? Yes! He is my dad!",
+    "他是司机吗？对！他是我爸爸！"
+   ],
+   [
+    "Oh dear! You are a chef! You work at the restaurant!",
+    "哎呀！你是厨师！你在饭店工作！"
+   ],
+   [
+    "Now everyone is happy. \"I love my job!\"",
+    "现在大家都很开心。“我爱我的工作！”"
+   ],
+   [
+    "What do you do? I'm ___. I'm a student!",
+    "你做什么工作？我叫___。我是学生！"
+   ]
+  ],
+  "tpy": "Tā zuò shénme gōngzuò?",
+  "py": [
+   "Jīntiān zhēn hǎowán! Dàjiā dōu yǒu xīn gōngzuò!",
+   "Kàn! Tā zài yīyuàn gōngzuò. Tā zuò shénme gōngzuò?",
+   "Tā shì yīshēng ma? Bú shì! Tā shì chúshī!",
+   "Kàn! Tā zài shāngdiàn gōngzuò. Tā zuò shénme gōngzuò?",
+   "Tā shì yuángōng ma? Bú shì! Tā shì hùshi!",
+   "Kàn! Tā zài fàndiàn gōngzuò. Tā zuò shénme gōngzuò?",
+   "Tā shì chúshī ma? Bú shì! Tā shì yáyī!",
+   "Kàn! Tā zài xuéxiào gōngzuò. Tā zuò shénme gōngzuò?",
+   "Tā shì lǎoshī ma? Bú shì! Tā shì nóngmín! Gāgā!",
+   "Kàn! Tā zài chē shang. Tā zuò shénme gōngzuò?",
+   "Tā shì sījī ma? Duì! Tā shì wǒ bàba!",
+   "Āiyā! Nǐ shì chúshī! Nǐ zài fàndiàn gōngzuò!",
+   "Xiànzài dàjiā dōu hěn kāixīn. “Wǒ ài wǒ de gōngzuò!”",
+   "Nǐ zuò shénme gōngzuò? Wǒ jiào ___. Wǒ shì xuésheng!"
+  ]
+ }
+}
