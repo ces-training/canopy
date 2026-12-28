@@ -166,9 +166,10 @@ SUA={'u1r1-01':bay_banh,'u1r1-02':cua_trong,'t01-10':xoa((575,140,625,215)),'u3r
 'u8bb-10':doi_mau((0,0,1000,1000),70,98,(107,.45),50,1.75),'u9r2-06':bung_trang,'u5r1-11':meo_nau,'u12bb-13':cun_nau,'u4r1-09':dem_cua,'u10bb-12':doi_mau((60,620,320,830),72,98,(107,.42),45,1.8),
 'u8bb-06':che_la([(150,452,-38,120,60,(76,140,66)),(290,352,150,140,62,(98,165,84)),(300,460,190,140,60,(76,140,66)),(170,345,42,125,58,(110,176,92))]),
 't10-07':bot_do(120,130,480,400),'t10-10':bot_do(200,150,800,700)}
-NHAN={'u2r1-02':lich('Today','1st'),'u2r1-03':lich('Today','2nd'),'u2r1-05':lich('Today','3rd'),'u2r1-08':lich('Today','4th'),'u2r2-01':lich('October','3'),'u2r2-06':lich('December','4'),
+NHAN={'u2r1-02':lich('Today','1st',x=806),'u2r1-03':lich('Today','2nd',x=806),'u2r1-05':lich('Today','3rd',x=806),'u2r1-08':lich('Today','4th',x=806),'u2r2-01':lich('October','3',x=470),'u2r2-06':lich('December','4',x=215),
 'u2bb-03':lich('December','4'),'u2bb-05':lich('June','8'),'u2bb-07':lich('March','1'),'u2bb-09':lich('January','2'),'u2bb-11':noi(viet(797,172,'October',44,'white'),viet(797,365,'5',190,NAU)),'u2bb-12':lich('October','5'),
-'u3r1-01':goc_gio(7),'u3r1-11':goc_gio(8),**{f'u3r2-{n:02}':goc_gio(g) for n,g in{1:7,2:8,3:12,4:4,5:6,7:9,11:7}.items()},**{f'u3bb-{n:02}':goc_gio(g) for n,g in{3:7,5:8,7:12,9:3,11:6}.items()},'u7bb-01':goc_gio(8),'u7r2-10':goc_gio(1)}
+'u3r1-01':goc_gio(7,x=560),'u3r1-11':goc_gio(8,x=898),**{f'u3r2-{n:02}':goc_gio(g,x=x) for n,g,x in((1,7,600),(2,8,898),(3,12,898),(4,4,310),(5,6,898),(7,9,320),(11,7,898))},**{f'u3bb-{n:02}':goc_gio(g) for n,g in{3:7,5:8,7:12,9:3,11:6}.items()},'u7bb-01':goc_gio(8),'u7r2-10':goc_gio(1,x=505)}
+# reader có logo CES góc trên trái ở mọi trang nên đồng hồ, lịch đặt sang chỗ trống khác (x)
 def sua(k,im,nhan=True):
     if k in SUA: im=SUA[k](im)
     if nhan and k in NHAN: im=NHAN[k](im)
