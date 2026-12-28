@@ -241,7 +241,7 @@ c: The same kitchen. Leo's dad in a chef's white jacket and tall white hat smile
 E: a b c
 Z: a b
 ## 27.0
-a: A family photo in a wooden frame. Bong's dad in a driver's cap and jacket, Bong's mum in a white nurse uniform, a teenage girl with a black bob and a school bag, and Bong stand together and smile.
+a: A family photo in a wooden frame. Bong's dad in a driver's cap and jacket, Bong's mum in a white nurse uniform, Bong's brother with a school bag on his back, and Bong stand together and smile.
 b: Hospital room. Bong's mum in a white nurse uniform gives a cup of water to a little boy in bed.
 E: a b
 Z: a a
@@ -531,8 +531,8 @@ E: u1/sc_A1 a
 Z: u1/sc_A1 a
 ## 55.1
 a: Park on a sunny day. Anna sings on a small round stage under the trees.
-b: Hospital corridor. Anna hugs Anna's mum, who wears a white doctor's coat with a stethoscope over her yellow dress.
-c: Restaurant in the evening. A smiling man with dark brown skin in a chef's white jacket and tall white hat hugs Anna, and Anna's mum laughs.
+b: Hospital corridor. Anna hugs Anna's dad, who wears a white doctor's coat with a stethoscope.
+c: Restaurant in the evening. A smiling man with dark brown skin in a chef's white jacket and tall white hat hugs Anna, and Anna's dad laughs.
 E: a b c
 Z: b c
 ## 56.0

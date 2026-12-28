@@ -13,6 +13,7 @@ MODEL = 'gemini-3.1-flash-image'; GIA = 0.076; TRAN = 2.50; N = 4
 NV = {  # tên trong mô tả: (tệp mẫu, mô tả cố định)
  "Bong's mum": ('fam_bong_me', "a woman with long straight black hair in a coral-coloured dress"),
  "Bong's dad": ('fam_bong_bo', "a man with short black hair and square glasses in a dark green shirt and navy trousers"),
+ "Bong's brother": ('fam_bong_anh_trai', "a boy of about eleven with short black hair in a blue t-shirt and dark blue shorts"),
  "Bong's grandma": ('fam_bong_ba', "an old woman with a grey hair bun in a purple cardigan and black trousers"),
  "Bong's grandpa": ('fam_bong_ong', "an old man with short grey hair in a beige polo shirt and brown trousers"),
  "Leo's mum": ('fam_leo_me', "a woman with wavy blond hair in a navy blouse and navy trousers"),
