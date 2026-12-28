@@ -5,7 +5,7 @@ import ve_sach as S;from nguoi import NG,TEP,GOC
 from PIL import Image
 H,LV=S.H,S.LV
 C={};MAU={}
-for f in sorted(glob.glob(H+'/canh/*.txt')):
+for f in sorted(glob.glob(H+'/canh/[0-9]*.txt')):
     for l in open(f,encoding='utf8'):
         l=l.strip()
         if l.startswith('## '): k,m=l[3:].split(' mau: ');k=k.lower();MAU[k]=m.split()
@@ -44,7 +44,7 @@ def lenh(o,ds):
     s=("A 4x4 grid of 16 separate children's picture-book illustrations on one square sheet, 4 rows and 4 columns, separated by thin plain white gutters, no borders and no frames, every panel a square of the same size. "
     "Two reference images are attached. Reference image one is the character sheet. "+hai+', '.join(TEP[x][1] for x in ds)+". Copy their faces, hair, skin colour, body shape and clothes exactly. "
     "Reference image two shows six finished pictures from the same book series. Copy their drawing style exactly, the clean dark outline, the flat bright colours, the soft simple shading, the face style, the head size and the amount of background detail. Do not copy their people into other panels. "
-    "Every person and animal looks the same in all 16 panels and keeps the same clothes, unless the panel names other clothes. Draw exactly the people and animals named in the panel, each one once, and nobody else. The number at the end of each panel description is the exact total. "
+    "Every person and animal looks the same in all 16 panels and keeps the same clothes, unless the panel names other clothes. Small figures far away wear the same clothes too, and the man with square glasses always wears his glasses. Draw exactly the people and animals named in the panel, each one once, and nobody else. The number at the end of each panel description is the exact total. "
     "Every person has two arms, two hands with five fingers and two legs. Every animal has one head, one tail and the right number of legs. "
     "Every panel is one complete scene with a full background, seen from a medium distance, with the main characters large, whole and near the middle, and never cut by the edge of the panel. Read each panel description to the end and show its own action, its own objects and its own faces, even when two panels share a place. Eyes are open unless the panel says closed or asleep. Panels that name the same place show the same room, the same furniture and the same colours. "
     "No text, no letters, no numbers, no speech bubbles, no question marks and no panel numbers anywhere. All signs, books, papers, calendars, boards, buses and badges are blank. ")

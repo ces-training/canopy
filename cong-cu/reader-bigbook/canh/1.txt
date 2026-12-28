@@ -13,7 +13,7 @@
 12 = The same living room. {GPA} now wears the round black glasses on his eyes and hugs {BONG}, both very happy. {WCAT} sits on the sofa with a long blue scarf wrapped around its neck. One man, one girl, one cat.
 ## U1R1 mau: 51.0/b 22.1/d o/r1-01 8.0/a 12.0/a o/r1-09
 1 = Kitchen of a home. On a long white wooden table seven small round cakes stand in one straight row, each on its own small plate, from left to right red, orange, yellow, green, light blue, dark blue and purple. {MUM} stands behind the table and smiles with open arms. One woman, seven cakes.
-2 = The same kitchen with the white table. {BONG} sits at the table and happily eats one small red cake with a spoon. Behind her, in the half-open door, a dark shadow of a man can be seen on the wall. One girl.
+2 = The same kitchen with the white table. {BONG} sits at the table and happily eats one small red cake with a spoon. Behind her the kitchen door is half open and nobody is there. One girl.
 3 = The same kitchen with the white table. {BONG} sits at the table and takes a big bite of one small orange cake that she holds in both hands. One girl.
 4 = The same kitchen with the white table. {BONG} sits at the table and eats one small yellow cake with a spoon, cream on her nose. One big brown slipper lies on the floor in the open door behind her. One girl, one slipper.
 5 = The same kitchen with the white table. On the table stands one small empty plate with a few green crumbs. {BONG} stands behind the table and looks at the empty plate, very surprised, both hands on her cheeks. One girl, no cake.

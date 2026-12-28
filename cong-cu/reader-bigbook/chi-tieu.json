@@ -18,5 +18,35 @@
   "t": "28/12 16:41",
   "viec": "gemini-nano-banana-2.1 lô tờ u6lung1 u6lung2",
   "usd_uoc_tinh": 0.0504
+ },
+ {
+  "t": "28/12 19:37",
+  "viec": "gemini-nano-banana-2.1 lô tờ c-u1r1 c-u7r2",
+  "usd_uoc_tinh": 0.1134
+ },
+ {
+  "t": "28/12 19:41",
+  "viec": "gemini-nano-banana-2.1 lô tờ c-t01 c-u1r2 c-u2r1 c-u2r2 c-t10 c-u3r1 c-u3r2 c-u4r1 c-u4r2 c-u1bb",
+  "usd_uoc_tinh": 0.567
+ },
+ {
+  "t": "28/12 19:41",
+  "viec": "gemini-nano-banana-2.1 lô tờ c-u3bb c-u5r1 c-u5r2 c-u7r1 c-u8r1 c-u8r2 c-t19 c-u11r1 c-u11r2 c-u11bb",
+  "usd_uoc_tinh": 0.567
+ },
+ {
+  "t": "28/12 19:41",
+  "viec": "gemini-nano-banana-2.1 lô tờ c-u9r1 c-u9r2 c-t28 c-u10r1 c-u10r2 c-u12r1 c-u12r2 c-u12bb c-t29 c-t30",
+  "usd_uoc_tinh": 0.567
+ },
+ {
+  "t": "28/12 19:52",
+  "viec": "gemini-nano-banana-2.1 lô tờ s-a s-b s-c",
+  "usd_uoc_tinh": 0.1701
+ },
+ {
+  "t": "28/12 19:59",
+  "viec": "gemini-nano-banana-2.1 lô tờ s-d",
+  "usd_uoc_tinh": 0.0252
  }
 ]

@@ -21,10 +21,10 @@ def tep(k,n):
     if k=='u6bb': x=U6BB[n];return f'{GOC}/tr_{x.replace(".","_")}.webp' if x[0].isdigit() else f'{O}/{x}.png'
     if k[:2]=='u6': return f'{O}/{k[2:]}-{n:02}.png'
     x=them.THAY.get(f'{k}-{n:02}',f'{k}-{n:02}');return f'{O}/{x}.png'
-def anh(k,n,b):
+def anh(k,n,b,nhan=True):
     if b['big'] and n==len(b['p']): return khung()
     im=Image.open(tep(k,n)).convert('RGB')
-    return them.sua(f'{k}-{n:02}',im).resize((1010,1010),Image.LANCZOS)
+    return them.sua(f'{k}-{n:02}',im,nhan).resize((1010,1010),Image.LANCZOS)
 CSS=open(os.path.join(WB,'wb.css'),encoding='utf-8').read().replace('url(fonts/','url(file://'+F).replace('@page{size:A4;margin:0}','')
 CSS+='''*{box-sizing:border-box}body{margin:0}.p{position:relative;overflow:hidden;break-after:page;background:#fff;color:#2a1a1c}.p:last-child{break-after:auto}
 .a5{width:148mm;height:210mm;padding:7mm 7mm 0}.a5 .t{width:134mm;height:134mm;border-radius:4mm;display:block}.e{font:700 18pt/1.28 Andika}.z{font:500 17pt/1.4 'Noto Sans CJK SC',Andika}.y{font:400 11pt/1.35 Andika;color:#6b5558}
@@ -47,8 +47,9 @@ def chu(s,big):
 def sach(k,b):
     A=[]
     for n in range(1,len(b['p'])+1): f=f'i/{k}-{n:02}.jpg';anh(k,n,b).save(f'{RA}/{f}',quality=90);A.append(f)
+    anh(k,them.BIA[k],b,False).save(f'{RA}/i/{k}-bia.jpg',quality=90)
     big=b['big'];kho='a4' if big else 'a5';dai=' dai' if len(b['en'])>17 else ''
-    im=f'<div class="kh"><img class="t" src="i/{k}-{them.BIA.get(k,4 if not big else 1):02}.jpg"><img class="lg" src="logo.png"></div>'
+    im=f'<div class="kh"><img class="t" src="i/{k}-bia.jpg"><img class="lg" src="logo.png"></div>'
     n=f'<div class="k">ANH – TRUNG – KIDS · CANOPY<br>{b["nhan"]} · {"Big book" if big else "Reader"}</div><div class="n{dai}">{E(cong(b["en"]))}</div><div class="zz">{E(b["zh"])}</div><div class="y">{E(b["tpy"])}</div>';t='<div class="ten">My name: <i></i></div>'
     P=[f'<div class="p bia {kho}">'+(f'{im}<div class="c">{n}{t}</div>' if big else n+im+t)+'</div>']
     for i,((e,z),y) in enumerate(zip(b['p'],b['py'])):
