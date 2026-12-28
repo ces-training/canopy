@@ -29,11 +29,11 @@ CSS=open(os.path.join(WB,'wb.css'),encoding='utf-8').read().replace('url(fonts/'
 CSS+='''*{box-sizing:border-box}body{margin:0}.p{position:relative;overflow:hidden;break-after:page;background:#fff;color:#2a1a1c}.p:last-child{break-after:auto}
 .a5{width:148mm;height:210mm;padding:7mm 7mm 0}.a5 .t{width:134mm;height:134mm;border-radius:4mm;display:block}.e{font:700 18pt/1.28 Andika}.z{font:500 17pt/1.4 'Noto Sans CJK SC',Andika}.y{font:400 11pt/1.35 Andika;color:#6b5558}
 .a5 .c{height:58mm;display:flex;flex-direction:column;justify-content:center;gap:1.6mm;text-align:center}.so{position:absolute;bottom:4mm;font:700 10pt Andika;color:#9b8689}.a5 .so{right:8mm}.a5.chan .so{right:auto;left:8mm}
-.a4{width:297mm;height:210mm;display:flex;gap:9mm;align-items:center;padding:7mm 9mm 7mm 7mm}.a4 .t{width:196mm;height:196mm;border-radius:5mm;flex:none}.a4 .c{flex:1;min-width:0;display:flex;flex-direction:column;gap:5mm}.a4 .e{font-size:23pt}.a4 .z{font-size:22pt;word-break:keep-all;overflow-wrap:anywhere}.a4 .y{font-size:14pt}.a4 .so{right:9mm}
+.a4{width:297mm;height:210mm;display:flex;gap:9mm;align-items:center;padding:7mm 9mm 7mm 7mm}.a4 .t{width:196mm;height:196mm;border-radius:5mm;flex:none}.a4 .c{flex:1;min-width:0;display:flex;flex-direction:column;gap:5mm}.a4 .e{font-size:23pt}.a4 .z{font-size:22pt;}.a4 .y{font-size:14pt}.a4 .so{right:9mm}
 .bia{background:#fff6e2;text-align:center}.bia.a5{display:flex;flex-direction:column;align-items:center;gap:2.5mm;padding-top:8mm}.bia .k{font:800 11pt 'Baloo 2';color:#b8141c}.bia .n{font:800 29pt/1.05 'Baloo 2';color:#e3262e}.bia .n.dai{font-size:24pt}.bia .zz{font:500 19pt 'Noto Sans CJK SC',Andika}.bia .t{border:1mm solid #ffc72c}.bia.a5 .t{width:122mm;height:122mm}.kh{position:relative;flex:none}.lg{position:absolute;left:4mm;top:4mm;width:15mm;background:#fff;border-radius:3mm;padding:1mm}
 .ten{font:400 12pt Andika;display:flex;gap:3mm;align-items:flex-end;width:110mm;margin-top:auto;margin-bottom:9mm}.ten i{flex:1;border-bottom:.35mm solid #666;height:6mm}
 .bia.a4 .c{align-items:center;text-align:center;gap:4mm}.bia.a4 .n{font-size:38pt}.bia.a4 .n.dai{font-size:31pt}.bia.a4 .zz{font-size:25pt}.bia.a4 .ten{width:80mm;margin:12mm 0 0}.bia.a4 .lg{width:19mm}
-.sau{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5mm;text-align:center;background:#fff6e2}.sau svg{width:46mm;height:46mm}.sau .n{font:800 20pt/1.1 'Baloo 2';color:#e3262e}.sau .zz{font:500 15pt 'Noto Sans CJK SC',Andika}.sau .k{font:700 12pt 'Baloo 2','Noto Sans CJK SC'}.trang{background:#fff}'''
+.sau{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5mm;text-align:center;background:#fff6e2}.sau svg{width:46mm;height:46mm}.sau .n{font:800 20pt/1.1 'Baloo 2';color:#e3262e}.sau .zz{font:500 15pt 'Noto Sans CJK SC',Andika}.sau .k{font:700 12pt 'Baloo 2','Noto Sans CJK SC'}.trang{background:#fff}.w{white-space:nowrap}'''
 def cong(s):
     o_='';m=False
     for ch in s:
@@ -44,16 +44,25 @@ def chu(s,big):
     s=cong(s)
     if big: s=re.sub(r'(?<=[.!?。！？”])\s*(?=[^\s.!?。！？”])','\n',s) if not re.search('_',s) else re.sub(r'(?<=[.!?。！？])\s*(?=[^\s.!?。！？”])','\n',s)
     return E(s).replace('\n','<br>').replace('___','<span style="display:inline-block;width:2.6em;border-bottom:.4mm solid #333"></span>').replace('&quot;','"')
+def tu(h):
+    """giữ nguyên từ tiếng Trung và dấu câu đi liền, chỉ xuống dòng giữa hai từ"""
+    import jieba,logging;jieba.setLogLevel(logging.ERROR);o=[]
+    for m in re.split(r'(<[^>]+>|&[a-z]+;)',h):
+        if m[:1] in '<&' and m: o.append((m,0));continue
+        for t in jieba.cut(m):
+            if o and o[-1][1] and (re.match(r'^[，。！？：；、…”’\s]+$',t) or re.search(r'[“‘]$',o[-1][0])): o[-1]=(o[-1][0]+t,1)
+            else: o.append((t,1))
+    return ''.join(f'<span class="w">{t}</span><wbr>' if w else t for t,w in o)
 def sach(k,b):
     A=[]
     for n in range(1,len(b['p'])+1): f=f'i/{k}-{n:02}.jpg';anh(k,n,b).save(f'{RA}/{f}',quality=90);A.append(f)
     anh(k,them.BIA[k],b,False).save(f'{RA}/i/{k}-bia.jpg',quality=90)
     big=b['big'];kho='a4' if big else 'a5';dai=' dai' if len(b['en'])>17 else ''
     im=f'<div class="kh"><img class="t" src="i/{k}-bia.jpg"><img class="lg" src="logo.png"></div>'
-    n=f'<div class="k">ANH – TRUNG – KIDS · CANOPY<br>{b["nhan"]} · {"Big book" if big else "Reader"}</div><div class="n{dai}">{E(cong(b["en"]))}</div><div class="zz">{E(b["zh"])}</div><div class="y">{E(b["tpy"])}</div>';t='<div class="ten">My name: <i></i></div>'
+    n=f'<div class="k">ANH – TRUNG – KIDS · CANOPY<br>{b["nhan"]} · {"Big book" if big else "Reader"}</div><div class="n{dai}">{E(cong(b["en"]))}</div><div class="zz">{tu(E(b["zh"]))}</div><div class="y">{E(b["tpy"])}</div>';t='<div class="ten">My name: <i></i></div>'
     P=[f'<div class="p bia {kho}">'+(f'{im}<div class="c">{n}{t}</div>' if big else n+im+t)+'</div>']
     for i,((e,z),y) in enumerate(zip(b['p'],b['py'])):
-        P.append(f'<div class="p {kho}{" chan" if i%2 else ""}"><img class="t" src="{A[i]}"><div class="c"><div class="e">{chu(e,big)}</div><div><div class="z">{chu(z,big)}</div><div class="y">{chu(y,False)}</div></div></div><div class="so">{i+1}</div></div>')
+        P.append(f'<div class="p {kho}{" chan" if i%2 else ""}"><img class="t" src="{A[i]}"><div class="c"><div class="e">{chu(e,big)}</div><div><div class="z">{tu(chu(z,big))}</div><div class="y">{chu(y,False)}</div></div></div><div class="so">{i+1}</div></div>')
     qr=io.BytesIO();segno.make(LINK%b['so'],error='m').save(qr,kind='svg',xmldecl=False,svgns=True,border=2,dark='#2a1a1c',light='#ffffff',omitsize=True)
     P.append(f'<div class="p sau {kho}"><div class="n">{E(cong(b["en"]))}</div><div class="zz">{E(b["zh"])}</div>{qr.getvalue().decode()}<div class="k">Listen · 听一听</div></div>')
     return P,kho
