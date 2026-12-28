@@ -34,6 +34,33 @@ NV = {  # tên trong mô tả: (tệp mẫu, mô tả cố định)
  "Xiaomei": ('kids_xiaomei', "a girl with two black hair buns with red flowers, a red Chinese-style dress and black leggings"),
  "Vu": ('nv_vu', "a boy with short black hair, a yellow t-shirt and blue shorts"),
 }
+NGAN = {  # (nhận dạng, quần áo) chèn ngay trong từng ô: không chèn thì máy lẫn người (tờ thử 28/12 lẫn 8/16 ô)
+ "Bong's mum": ("the light-skinned woman with long straight black hair", "a coral-coloured dress"), "Bong's dad": ("the light-skinned man with short black hair and square glasses, no beard", "a dark green shirt and navy trousers"),
+ "Bong's brother": ("the older boy with short straight black hair", "a blue t-shirt and dark blue shorts"), "Bong's grandma": ("the old woman with a grey hair bun", "a purple cardigan and black trousers"), "Bong's grandpa": ("the old light-skinned man with short grey hair, no beard", "a beige polo shirt and brown trousers"),
+ "Leo's mum": ("the light-skinned woman with long wavy blond hair", "a navy blouse and navy trousers"), "Leo's dad": ("the light-skinned man with light hands, short blond hair and a short blond beard", "a blue shirt and grey trousers"), "Leo's sister": ("the teenage girl with a long blond ponytail", "a pink hoodie and blue jeans"),
+ "Anna's mum": ("the light-skinned woman with long straight black hair", "a yellow dress"), "Anna's dad": ("the man with dark brown skin and very short black hair", "a light blue shirt and beige trousers"), "Anna's sister": ("the teenage girl with brown skin and a curly dark brown bun", "an orange sweater and jeans"), "Anna's grandpa": ("the old man with dark brown skin, grey hair and a grey beard", "a brown cardigan"),
+ "Xiaomei's mum": ("the light-skinned woman with black hair in a low bun", "a light blue blouse and navy trousers"), "Xiaomei's dad": ("the light-skinned man with short black hair, no glasses", "a grey suit jacket and white shirt"), "Xiaomei's brother": ("the boy with short black hair", "a white shirt with a red scarf"),
+ "Vu's brother": ("the tall older boy with messy black hair", "a green t-shirt and grey trousers"), "Mr Nam": ("the young man with short black hair, no glasses", "a light blue shirt and navy trousers"),
+ "Bong": ("the light-skinned girl with a high dark brown ponytail tied up with a red band and no flower", "a short-sleeved red t-shirt with one big yellow star and blue jeans"), "Leo": ("the boy with curly light-brown hair", "an olive-green jacket and dark grey trousers"), "Anna": ("the brown-skinned girl with long loose wavy brown hair and a red flower clip", "a long-sleeved red coat with a white lace collar and dark blue jeans"),
+ "Xiaomei": ("the girl with two black hair buns with red flowers", "a red Chinese-style dress"), "Vu": ("the boy with short black hair", "a yellow t-shirt and blue shorts")}
+KHAC = re.compile(r"^,? (?:who wears |wears |in |with [a-z ]{3,30} in |and [A-Z][\w' ]+ in )(?:a |an |new |her |his )*[\w' -]*(pyjamas|uniform|coat|cap|jacket|costume|ao dai|shirt|scarves|apron)")
+def ro(mt):
+    """chèn nhận dạng sau lần nhắc đầu của mỗi người trong ô"""
+    chung = 'all in helmets' in mt and '' ; ds = ai(mt); ra = mt
+    for n in ds:
+        m = re.search(rf"\b{re.escape(n)}\b(?!'s )", ra)
+        if not m: continue
+        a, b = NGAN[n]; khac = any(KHAC.match(ra[x.end():]) for x in re.finditer(rf"\b{re.escape(n)}\b", ra)) or bool(re.search(rf"\b{re.escape(n)}\b[^.]*\b(wears|in) (a|an|her|his)? ?[^.,]*(pyjamas|costume|uniform|ao dai|white coat)", ra) and len(ds) == 1)
+        ra = ra[:m.end()] + f" ({a}{'' if khac else ', in ' + b})" + ra[m.end():]
+    return ra
+LAI = {"Bong": "the ponytail girl", "Anna": "the girl with the flower clip", "Leo": "the curly-haired boy", "Xiaomei": "the girl with two hair buns", "Mr Nam": "the teacher", "Vu": "the boy in yellow"}
+def tenbo(mt):
+    """bỏ hẳn tên người, chỉ còn mô tả (dùng cho tờ vẽ lại: máy hay gán nhầm tên Bông và Anna)"""
+    ra = re.sub(r"\b(Bong|Leo|Anna|Xiaomei)'s (living room|bedroom|home|hands)", lambda m: {'hands': 'the hands of ' + m[1]}.get(m[2], 'a ' + m[2]), mt); ds = ai(ra); R = ro(ra)
+    for n in ds:
+        a, b = NGAN[n]; R = R.replace(f"{n} ({a}, in {b})", f"{a} in {b}", 1).replace(f"{n} ({a})", a, 1)
+        R = re.sub(rf"\b{re.escape(n)}\b(?!'s)", LAI.get(n, a.split(' with ')[0]), R)
+    return re.sub(r'(^|[.] )([a-z])', lambda m: m[1] + m[2].upper(), R)
 DOI = "Everyone keeps the same clothes in every panel unless the panel names other clothes such as pyjamas, a uniform, a doctor's coat, a chef's jacket or a costume."
 def doc():
     T, C, k = {}, {}, None
@@ -42,6 +69,9 @@ def doc():
         if l.startswith('## '): k = l[3:].strip(); T[k] = {}
         elif l[:3] in ('E: ', 'Z: '): T[k][l[0]] = [x if '/' in x else f'{k}/{x}' for x in l[3:].split()]
         elif re.match(r'^[a-e]: ', l): C[f'{k}/{l[0]}'] = l[3:]
+    for l in open(os.path.join(H, 'tu.txt'), encoding='utf8'):
+        m = re.match(r'^(.+?) = (\w+): (.+)$', l.strip())
+        if m and l[0] != '#': C['tu/' + m[2]] = m[3]
     return T, C
 def ai(mt):
     t, r = mt, []
@@ -57,11 +87,13 @@ def mau(ten, ra):
     for i, f in enumerate(('trang/ls_class', 'trang/ls_school', 'trang/ls_park')):
         im = Image.open(os.path.join(G, 'tai-nguyen', f + '.webp')).convert('RGB'); im = im.resize((round(im.width * 285 / im.height), 285)); B.paste(im, (8 + i * 420, hang * h1 + 8))
     B.save(ra, quality=90)
-def lenh(ks, C):
+def lenh(ks, C, bo=False):
     ten = [n for n in NV if any(n in ai(C[k]) for k in ks)]; ten.sort(key=lambda n: ["Bong", "Leo", "Anna", "Xiaomei", "Mr Nam"].index(n) if n in ("Bong", "Leo", "Anna", "Xiaomei", "Mr Nam") else 9)
     t = f"A {N}x{N} grid of {N * N} separate children's picture-book illustrations on one square sheet, {N} rows and {N} columns, separated by thin plain white gutters, no borders, no frames, every panel a square of the same size. Same flat colourful clean-outline cartoon style and the same characters in every panel, matching the reference image exactly. The reference image shows these people in reading order: {', '.join(ten)}; and in its bottom row a classroom, a school yard and a park to reuse as backgrounds. "
-    t += ' '.join(f"{n} is {NV[n][1]}." for n in ten) + ' ' + DOI + " The children look about eight years old. Every person has exactly two arms, two legs and five fingers on each hand, and every four-legged animal has exactly four legs and one tail. Draw only the people and animals named in the panel. Every panel is a complete scene with a full background, seen from a medium distance so that faces and actions are large and clear. No text, no letters, no numbers, no speech bubbles and no panel numbers anywhere. A calendar is a grid of small empty squares with one yellow star on one square. "
-    for i, k in enumerate(ks): t += f"Panel {i + 1} (row {i // N + 1}, column {i % N + 1}): {C[k]} "
+    if bo: t = t.replace(', '.join(ten), '; '.join(NGAN[n][0] for n in ten)) + "The ponytail girl and the girl with the flower clip are two different girls and never swap hair, skin or clothes. "
+    else: t += ' '.join(f"{n} is {NV[n][1]}." for n in ten) + ' '
+    t += DOI + " The children look about eight years old. Every person has exactly two arms, two legs and five fingers on each hand, and every four-legged animal has exactly four legs and one tail. Draw only the people and animals named in the panel. Every panel is a complete scene with a full background, seen from a medium distance so that faces and actions are large and clear. The people in one panel must match the descriptions in brackets of that same panel exactly, with the same skin colour on face and hands. All shop, zoo, library and book signs are plain and empty. No text, no letters, no numbers, no speech bubbles and no panel numbers anywhere. A calendar is a grid of small empty squares with one yellow star on one square. "
+    for i, k in enumerate(ks): t += f"Panel {i + 1} (row {i // N + 1}, column {i % N + 1}): {(tenbo if bo else ro)(C[k])}{' Every sign, gate and shop front is blank, with no words.' if re.search('shop|zoo gate|library|cinema|restaurant|street|station|airport|school gate|town', C[k]) else ''} "
     return t.strip(), ten
 def to():
     p = os.path.join(H, 'to.json'); return json.load(open(p)) if os.path.exists(p) else {}
@@ -84,13 +116,23 @@ def kiem():
                 for x in L:
                     if x not in C and not (x.startswith('u1/') and os.path.exists(f'{G}/tai-nguyen/canh/{x}.webp')): print('không có cảnh', k, x); loi += 1
     for k in C:
-        if k not in dung: print('cảnh không dùng', k); loi += 1
+        if k not in dung and k[:3] != 'tu/': print('cảnh không dùng', k); loi += 1
         if len(ai(C[k])) > 4: print('trên 4 người', k)
         if re.search(r'"|\bcircle|\bring\b|highlight', C[k]): print('từ dễ thành chữ/vòng', k)
     print(len(C), 'cảnh; lỗi', loi); return C
-def dung_to(ks, C, so_to):
+def nhom(ks, C):
+    """xếp ô thành tờ sao cho mỗi tờ ít nhân vật nhất (tờ đông người thì máy lẫn mặt)"""
+    from collections import Counter
+    L = list(ks); ra = []; A = {k: set(ai(C[k])) for k in L}
+    while L:
+        dem = Counter(n for k in L for n in A[k]); s = min(L, key=lambda k: (min([dem[n] for n in A[k]] or [999]), -len(A[k]))); to_ = [s]; L.remove(s); U = set(A[s])
+        while len(to_) < N * N and L:
+            k = min(L, key=lambda k: (len(A[k] - U), min([dem[n] for n in A[k]] or [999]), L.index(k))); to_.append(k); L.remove(k); U |= A[k]
+        ra.append(sorted(to_, key=ks.index))
+    return ra
+def dung_to(ks, C, so_to, bo=False):
     T = to(); ks = ks + [ks[-1]] * 0
-    t, ten = lenh(ks, C); mau(ten, os.path.join(LV, f'mau-{so_to}.jpg')); open(os.path.join(LV, f'lenh-{so_to}.txt'), 'w').write(t); T[str(so_to)] = {'o': ks, 'ai': ten}; ghi(T)
+    t, ten = lenh(ks, C, bo); mau(ten, os.path.join(LV, f'mau-{so_to}.jpg')); open(os.path.join(LV, f'lenh-{so_to}.txt'), 'w').write(t); T[str(so_to)] = {'o': ks, 'ai': ten}; ghi(T)
 def gui(ds):
     if sum(x['usd_uoc_tinh'] for x in so()) + GIA * len(ds) > TRAN: sys.exit('Vượt trần chi')
     for i in range(0, len(ds), 4):
@@ -140,5 +182,8 @@ if __name__ == '__main__':
     elif v == 'gui': gui(d)
     elif v == 'lay': lay()
     elif v == 'cat': cat(d)
+    elif v == 'nhom':   # nhom <tệp danh sách ô>: xếp phần còn lại thành các tờ mới
+        C = doc()[1]; ks = open(d[0]).read().split(); T = {s: x for s, x in to().items() if os.path.exists(os.path.join(LV, f'to-{s}.png'))}; ghi(T); n = max(map(int, T)) + 1
+        for g in nhom(ks, C): dung_to(g, C, n, len(d) > 1); print(n, len(g), to()[str(n)]['ai']); n += 1
     elif v == 'lai': dung_to(d, doc()[1], max(map(int, to())) + 1); print('tờ', max(map(int, to())))
     else: print(__doc__)

@@ -7,7 +7,9 @@ Chạy được nhiều lần: chỗ nào đã sửa thì bỏ qua. canopy-data.
 2b) hình đại diện người nói Xiaomei -> Leo ở bản Trung của ngày 1, 3, 11, 13, 37 cho khớp bản Anh
 3) tranh cảnh Unit 1 (ngày 5–12) thay tranh nền chung ls_class.webp (chị duyệt 18/12/2026, trần 0,50 USD)
 4) sửa nhẹ truyện ngày 9 (khung 3 thêm lý do "Oh no!", khung 4 chỉ còn câu bánh) và ngày 7 (khung 1 đếm đủ tháng cho khớp lời Trung), chị duyệt 19/12/2026;
-   giọng mới do cong-cu/lo-dot1/sua_ngay7_ngay9.py thu và ghép"""
+   giọng mới do cong-cu/lo-dot1/sua_ngay7_ngay9.py thu và ghép
+5) gia đình khớp nhau (chị duyệt 28/12/2026): ngày 53 Bông có anh trai (không phải chị gái); ngày 110 bố Anna là bác sĩ (mẹ là cô giáo như ngày 54–55)
+6) tranh cho mọi truyện (cong-cu/tranh-truyen/canh.txt) và cho các từ chưa có hình (tu.txt); 12 câu Trung chưa có giọng"""
 import json, os, hashlib, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, 'canopy-data.js')
@@ -115,5 +117,27 @@ if am is not None:
     body = json.dumps({k: v for k, v in SD.items() if k != 'aumap'}, ensure_ascii=False)
     for old in ('en:' + OLD9, 'zh:还有五分钟，Bông！十二点，我们吃蛋糕。', 'en:' + OLD7):        # bỏ khoá cũ nếu không còn chỗ nào dùng chữ này
         if old in am and json.dumps(old[3:], ensure_ascii=False)[1:-1] not in body: am.pop(old); stat['ngay9'] += 1
+# ---- 5) gia đình Bông, gia đình Anna
+DOI = [('en', 'She works at a hospital. My older sister is a student. I love my family!', 'She works at a hospital. My older brother is a student. I love my family!', None, None),
+       ('zh', '这是我家的照片。我爸爸是司机。我妈妈是护士，她在医院工作。我姐姐是学生。', '这是我家的照片。我爸爸是司机。我妈妈是护士，她在医院工作。我哥哥是学生。', ('Wǒ jiějie shì', 'Wǒ gēge shì'), None),
+       ('en', 'Her mom is a doctor. She works at the hospital. In the evening, they go to a restaurant.', 'Her dad is a doctor. He works at the hospital. In the evening, they go to a restaurant.', None, None),
+       ('en', 'Her mom is a doctor. She works at the hospital.', 'Her dad is a doctor. He works at the hospital.', None, None),
+       ('zh', '星期六，Anna去公园。她喜欢唱歌。然后她去医院。她妈妈是医生，在医院工作。', '星期六，Anna去公园。她喜欢唱歌。然后她去医院。她爸爸是医生，在医院工作。', ('Tā māma', 'Tā bàba'), None),
+       ('zh', '她妈妈是医生，在医院工作。', '她爸爸是医生，在医院工作。', ('Tā māma', 'Tā bàba'), None),
+       ('zh', '晚上，她们去饭店。厨师是Anna的叔叔！', '晚上，他们去饭店。厨师是Anna的叔叔！', None, 'zh_e2a9b39e84.mp3')]   # 她们/他们 đọc như nhau: giữ giọng cũ
+def doi(o):
+    for l, cu, moi, pyd, f in DOI:
+        g = G + (f or fidl(l, moi) + '.mp3')
+        for k, ak in ((l, 'a_' + l), ('t', 'a')):
+            if o.get(k) == cu:
+                has(g); o[k] = moi; stat['gia_dinh'] = stat.get('gia_dinh', 0) + 1
+                if o.get(ak): o[ak] = g
+                if pyd and o.get('py'): o['py'] = o['py'].replace(*pyd)
+        if f'{l}:{cu}' in o: o.pop(f'{l}:{cu}'); o[f'{l}:{moi}'] = g
+walk(SD, doi)
+# ---- 6) tranh truyện, tranh từ, giọng còn thiếu
+sys.path.insert(0, os.path.join(ROOT, 'cong-cu', 'tranh-truyen'))
+import gan
+gan.ap(SD, stat, G, fidl, has)
 open(P, 'w', encoding='utf8').write(head + json.dumps(SD, ensure_ascii=False, separators=(',', ':')) + tail)
 print('đã áp:', stat)

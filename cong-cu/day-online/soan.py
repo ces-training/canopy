@@ -83,7 +83,7 @@ def truyen(T, sua):
         for j, x in enumerate(L):
             t = x[l]; y = {l: t}
             if x.get('who') in tb.VAI: y['who'] = tb.VAI[x['who']][1]
-            if '/u' in x['img'] and co(x['img']) and 'canh/u' in x['img']: y['img'] = x['img']
+            if 'canh/' in x['img'] and co(x['img']): y['img'] = x['img']   # tranh cảnh vẽ thật (cong-cu/tranh-truyen); chưa có thì ghép
             else:
                 v = sua.get(f"{'E' if l == 'en' else 'Z'}{j}"); v = [P('x@' + m)['img'] for m in v.split(',') if m] if v is not None else vat(t, l == 'zh'); nn = sua.get(f"n{'E' if l == 'en' else 'Z'}{j}"); y['gh'] = {'nv': nguoi(x, t) if nn is None else [f'nhan-vat/{q}_a' for q in nn.split(',') if q], 'vat': v}
                 for q in y['gh']['nv']:

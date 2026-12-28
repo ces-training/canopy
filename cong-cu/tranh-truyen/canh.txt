@@ -16,7 +16,7 @@ Z: a b c c d
 ## 2.0
 a: A child's bedroom with a bed, a table and a toy shelf. Anna stands in the middle and looks around with a worried face, both hands open.
 b: The same bedroom. Leo looks at the table top, where there is only a fruit bowl. Anna shakes her head.
-c: The same bedroom. Leo kneels on the floor and points at a yellow toy duck under the bed. Anna bends down to look.
+c: The same bedroom. Leo kneels on the floor and points under the bed. A small yellow toy duck sits in the dark space right under the bed, between the bed legs. Anna bends down to look.
 d: The same bedroom. Anna hugs the yellow toy duck. On the table there are two glasses of orange juice and a loaf of bread, and Leo holds one glass.
 E: a b b c d
 Z: a a b b c d
@@ -41,7 +41,7 @@ Z: a a b b c c
 a: Bong and Leo sit at a table at home and make a birthday card with coloured paper, crayons and glue.
 b: A sunny street in front of a house. Leo holds a red kite with a ribbon bow on it and looks at Anna's mum, who walks by with a very big handbag.
 c: At the house door Anna's mum carries a white coconut cake covered with coconut flakes, and three balloons float above her. Bong points at the cake, delighted.
-d: A birthday party in a living room. A white cake with six candles in one straight row stands on the table. Anna blows the candles. Bong and Leo clap behind her, all in party hats.
+d: A birthday party in a living room. A white cake with six candles in one straight row stands on the table. Anna sits in the middle and blows at the cake. Bong claps on the left and Leo claps on the right, all with party hats.
 E: a b c d
 Z: a b c d
 ## 8.1
@@ -51,14 +51,14 @@ c: Living room with balloons. Anna plays a small guitar. Xiaomei and Leo sit at 
 E: a a b c
 Z: a a b c
 ## 9.0
-a: Living room with balloons. Leo holds out a colourful skateboard with a bow, Bong holds out a football with a bow, and Anna stands between them with both hands on her cheeks.
+a: Living room with balloons. Leo holds out a colourful skateboard with a bow, Bong holds out a round black and white soccer ball with a bow, and Anna stands between them with both hands on her cheeks.
 b: Playground. Anna kicks a football on the grass, and a hockey stick leans on the bench behind her.
 c: A calm river bank. Anna's dad sits on a small stool and holds a fishing rod. Anna sits beside him with a little bucket.
 E: a b c
 Z: a b
 ## 9.1
 a: Bong's bedroom. Bong hops on one foot, one foot in a red sneaker and the other foot bare, and looks around puzzled.
-b: Bong's bedroom. Bong lies on the floor and finds a red sneaker and a white sock under the bed.
+b: Bong's bedroom. Bong kneels next to the bed and pulls one red sneaker and one white sock out from under it, happy.
 c: Bong's bedroom. Bong sits at her desk next to a wall calendar with one star, smiling, a thought cloud above her with Anna and a birthday cake in it.
 E: a b c
 Z: a b c
@@ -121,7 +121,7 @@ d: Library corner. Xiaomei sits on a cushion and reads a big picture book.
 E: a a a b c d
 Z: a a a b c d
 ## 15.1
-a: Leo's living room with an open kitchen. Leo dances, Leo's mum cooks at the stove, Leo's dad in a blue shirt watches television, and Leo's sister listens to music with headphones.
+a: Leo's living room with an open kitchen. In front Leo dances, at the back Leo's mum cooks at the stove, on the left Leo's dad in a blue shirt sits on a sofa and watches television, and on the right Leo's sister listens to music with headphones.
 b: Leo's living room. Leo, Leo's mum, Leo's dad in a blue shirt and Leo's sister play a board game together on the rug.
 E: a a b
 Z: a b
@@ -139,7 +139,7 @@ d: Park. Leo throws a baseball. Bong in a blue baseball cap jumps and catches it
 E: a b c d d
 Z: a c d d
 ## 17.0
-a: Park on a sunny day. Bong and Anna play badminton in front, Leo bounces a basketball on the left, and Xiaomei flies a kite on the right.
+a: Park on a sunny day. In front Bong and Anna play badminton with rackets. Behind them on the left Leo bounces a basketball, and behind them on the right Xiaomei flies a kite.
 b: Park. Anna takes a photo of Bong, Leo and Xiaomei with a camera. They pose and smile.
 c: Leo's bedroom in the evening. Leo plays a computer game at his desk, and paper and crayons lie next to the computer.
 E: a b c
@@ -205,7 +205,7 @@ E: a b c
 Z: a b
 ## 23.1
 a: Inside a shop. Leo carries a small basket with milk, bread and apples.
-b: Park. Leo runs and plays with Bong and Anna and a football.
+b: Park. Leo, Bong and Anna run after one round black and white soccer ball.
 E: 14.0/a a b 14.0/b
 Z: 14.0/a b
 ## 24.0
@@ -255,7 +255,7 @@ a: A restaurant in the evening. Anna's sister in a chef's white jacket and tall 
 E: 27.1/a 27.1/b a a
 Z: 27.1/a 27.1/b a
 ## 28.1
-a: Classroom. Anna, Leo and Bong stand in a row, and each holds up one framed photo. Anna's photo shows a doctor, Leo's photo shows a chef, and Bong's photo shows a driver.
+a: Classroom. Anna, Leo and Bong stand in a row, and each holds up one framed photo. The photo in Anna's hands shows a dark-skinned man in a white doctor's coat, the photo in Leo's hands shows a blond man with a beard in a tall white chef's hat, and the photo in Bong's hands shows a man with black hair and glasses in a driver's cap.
 E: a 26.1/c 27.1/a
 Z: a 26.1/c 27.1/a
 ## 29.0
@@ -284,7 +284,7 @@ b: An airport. Xiaomei's dad with a briefcase walks to a white plane and waves g
 E: a b
 Z: a b a
 ## 31.1
-a: Morning street in front of a small house. A smiling man drives a red car, a woman in a blouse and a helmet rides a motorbike, and Vu waves to them.
+a: Morning street in front of a small house. A smiling light-skinned man with black hair drives a red car, a woman in a blouse and a helmet rides a motorbike, and Vu waves to them.
 b: Vu sits at the window of a yellow bus and waves to Vu's brother, who walks along the path to a park.
 E: a b b
 Z: a b
@@ -425,7 +425,7 @@ Z: a b
 ## 45.0
 a: Mountain forest path in the morning. Leo and Leo's dad in a blue shirt walk through the trees with small backpacks.
 b: Edge of the forest. Bong waves from far away. Leo holds one hand behind his ear to listen.
-c: Green park on a mountain. Leo, Bong and Leo's dad in a blue shirt walk together and look at the trees with joy.
+c: Green park on a mountain. Leo, Bong and Leo's dad in a blue shirt and without glasses walk together and look at the trees with joy.
 E: a b c
 Z: a b c
 ## 45.1
@@ -449,7 +449,7 @@ b: Living room. Leo laughs and points at a red ball on top of a closed cardboard
 E: a b
 Z: a b
 ## 47.1
-a: Playroom. Anna kneels and puts a brown teddy bear under a small chair.
+a: Playroom. A brown teddy bear sits on the floor right under the seat of a big wooden chair, between the four chair legs. Anna kneels next to the chair and points at the bear.
 b: Playroom. Anna stands with one hand up like a stop sign. Leo stands right behind her and peeks over her shoulder.
 E: a b
 Z: a b
@@ -470,7 +470,7 @@ E: a b
 Z: a b
 ## 49.1
 a: Playroom. Leo puts a brown teddy bear into an open cardboard box. Anna watches.
-b: Playroom. Anna puts the brown teddy bear on top of a closed cardboard box.
+b: Playroom. A cardboard box is closed with tape. The brown teddy bear sits on the flat closed lid. Anna stands next to it and claps.
 c: Bedroom at night. The brown teddy bear lies under a small blanket on the floor next to the bed. Leo and Anna tiptoe away.
 E: a b c
 Z: a c
@@ -553,7 +553,7 @@ Z: a b
 ## 57.1
 a: Living room in the evening. Bong's grandma holds a plate with four round mooncakes in one row. Bong claps.
 b: Garden table under the moon. Bong, Leo, Bong's mum and Bong's dad eat mooncakes together.
-c: Night street. A red and gold lion dance with a big drum. Bong and Leo hold lanterns and watch with wide eyes.
+c: Night street. A red and gold lion dance with a big drum on the right. On the left Bong and Leo stand side by side, hold lanterns and watch with wide eyes.
 E: a b c
 Z: a c
 ## 58.0
@@ -568,11 +568,11 @@ E: a b b
 Z: a b
 ## 59.0
 a: Living room in winter. Bong and Bong's mum hang coloured balls on a big Christmas tree.
-b: Living room in winter. Bong stands on a small ladder and puts a gold star on top of the big Christmas tree, and Bong's mum holds the ladder. Many presents lie under the tree.
+b: Living room in winter. Bong stands on a small ladder and puts one gold star on the very top of the big Christmas tree, the only star in the picture. Bong's mum holds the ladder. Many presents lie under the tree.
 E: a b b
 Z: b b
 ## 59.1
-a: Living room at night with a fireplace. Father Christmas with a red hat and white beard gives a big present to Leo.
+a: Living room at night with a fireplace. One old Father Christmas with a red hat and white beard stands on the left and gives a big present to Leo on the right.
 b: Living room with a fireplace. Leo hugs a brown teddy bear from an open present box, and Father Christmas waves.
 c: Snowy garden. Leo and Bong in scarves and gloves build a snowman with a carrot nose.
 E: a b c
