@@ -23,15 +23,19 @@ function dongHo(h, c, tay) {
   return `<svg class="dh ${c || ''}" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" class="v"/>${v}<g class="kp"><line x1="100" y1="100" x2="100" y2="38"/></g><g class="kg" style="transform:rotate(${a}deg)"${tay ? ' data-tay="1"' : ''}><line x1="100" y1="100" x2="100" y2="58"/><circle cx="100" cy="54" r="11" class="nam"/></g><circle cx="100" cy="100" r="7" class="t"/></svg>`;
 }
 const chonTen = (x, on) => `<div class="ten-ds">${S.kids.map((k, i) => `<button data-ten="${x}|${i}" class="${on(i) ? 'on' : ''}">${esc(k)}</button>`).join('') || '<em>Bấm “+ Tên con” ở thanh dưới trước.</em>'}</div>`;
-const chuTruyen = (s, bai) => s.sc || bai.truyen[s.ref];
+/* truyện: mảng [{img,en,zh}] (Unit 1) hoặc {E:[câu Anh],Z:[câu Trung]} vì lời hai tiếng trên web học chia khác nhau */
+const chuTruyen = (s, bai) => { if (s.sc) return s.sc; const T = bai.truyen[s.ref]; return Array.isArray(T) ? T : s.mode === 'zh' ? T.Z : T.E; };
+const canhCua = (bai, ref, c) => { const T = bai.truyen[ref]; if (Array.isArray(T)) return T[c]; const e = T.E[c[0]], z = T.Z[c[1]]; return { ...(e || z), en: e ? e.en : '', zh: z ? z.zh : '' }; };
+/* tranh truyện: tranh vẽ sẵn, hoặc ghép nhân vật (nv) với tranh từ của câu (vat) */
+const canh = (x, c) => x.gh ? `<div class="ghep ${c || ''} v${x.gh.vat.length}">${x.gh.vat.length ? `<div class="gh-v">${x.gh.vat.map(p => im(p)).join('')}</div>` : ''}<div class="gh-n">${x.gh.nv.map(p => im(p)).join('')}</div></div>` : im(x.img, c);
 
 /* thẻ từ: từ cô đã ẩn, các bước bấm, hình của từ (tranh · đồng hồ · tờ lịch hôm nay · vài tranh nhỏ) */
 const tvAn = () => doc('cday-antu-' + S.b, []);
 const tvBuoc = s => { const an = tvAn(), B = []; s.nhom.forEach(g => { const w = g.items.filter(x => !an.includes(x.en)); if (!w.length) return; if (g.on) B.push({ g, w, mo: 0 }); else w.forEach((_, i) => B.push({ g, w, i, mo: 0 }, { g, w, i, mo: 1 })); B.push({ g, w, mo: 1 }); }); return B; };
-const tvHinh = x => { if (x.nay) { const d = new Date(), t = homNay(); return `<div class="to-lich"><b>${THANG_E[t.m].slice(0, 3)}</b><strong>${d.getDate()}</strong><i>${NGAY_E[t.d]}</i></div>`; } return x.gio ? dongHo(x.gio === 'nay' ? homNay().h + 1 : x.gio) : x.im3 ? `<div class="im3">${x.im3.map(p => im(p)).join('')}${x.im3.length > 2 ? '<b>?</b>' : ''}</div>` : im(x.img, /tu\/((mon|tues|wednes|thurs|fri|satur|sun)day|week)$/.test(x.img) ? 'rong' : ''); };
+const tvHinh = x => { if (x.ic) return `<div class="tv-ic">${x.ic}</div>`; if (x.nay) { const d = new Date(), t = homNay(); return `<div class="to-lich"><b>${THANG_E[t.m].slice(0, 3)}</b><strong>${d.getDate()}</strong><i>${NGAY_E[t.d]}</i></div>`; } return x.gio ? dongHo(x.gio === 'nay' ? homNay().h + 1 : x.gio) : x.im3 ? `<div class="im3">${x.im3.map(p => im(p)).join('')}${x.im3.length > 2 ? '<b>?</b>' : ''}</div>` : im(x.img, /tu\/((mon|tues|wednes|thurs|fri|satur|sun)day|week)$/.test(x.img) ? 'rong' : ''); };
 
 const MAN = {
-  cover: { n: () => 1, ve: s => `<div class="cover"><div class="c-anh">${im(s.img)}</div><div class="c-chu"><p class="unit">Unit ${BAI[S.b].u}</p>${EN(s.h.en, 'x4')}${ZH(s.h.zh, 'x3')}<div class="the-nho">${HAI(s.q, 'x1')}</div><button class="nut-hat" data-hat="1"><span>▶</span>Sing with me!<i>我们一起唱！</i></button></div></div>`, gan(el) { el.querySelector('[data-hat]').onclick = () => di(dung().findIndex(x => x.t === 'bh' || x.t === 'song')); } },
+  cover: { n: () => 1, ve: s => `<div class="cover"><div class="c-anh">${im(s.img)}</div><div class="c-chu"><p class="unit">${BAI[S.b].u ? 'Unit ' + BAI[S.b].u : esc(BAI[S.b].nh || '')}</p>${EN(s.h.en, 'x4')}${ZH(s.h.zh, 'x3')}<div class="the-nho">${HAI(s.q, 'x1')}</div><button class="nut-hat" data-hat="1"><span>▶</span>Sing with me!<i>我们一起唱！</i></button></div></div>`, gan(el) { el.querySelector('[data-hat]').onclick = () => di(dung().findIndex(x => x.t === 'bh' || x.t === 'song')); } },
 
   today: { n: s => s.show.length * 2, ve(s, k) {
     const t = homNay(), i = Math.min(s.show.length - 1, k >> 1), hien = k % 2 || k >= s.show.length * 2, w = s.show[i];
@@ -54,7 +58,7 @@ const MAN = {
       : `<div class="tai"><span>👂</span>${loa(l, t).replace('loa', 'loa to')}</div><p class="dem">One, two, three!</p>`}<p class="cham-n">${s.items.map((_, j) => `<i class="${j < i || (j === i && mo) ? 'on' : j === i ? 'nay' : ''}"></i>`).join('')}</p></div>`;
   }, doc: (s, k) => k && s.items[(k - 1) >> 1] && (s.items[(k - 1) >> 1].en || s.items[(k - 1) >> 1].zh) },
 
-  game: { n: () => 1, ve: s => `<div class="tro"><div class="tro-ic">${s.ic}</div><ol class="buoc">${s.lines.map(l => `<li><span class="b-ic">${l.ic}</span><div>${HAI(l, 'x2')}</div></li>`).join('')}</ol></div>${s.bank ? `<div class="kho">${s.bank.map(b => `<div>${im(b.img)}${EN(b.en, 'x0')}${ZH(b.zh, 'x0')}</div>`).join('')}</div>` : ''}` },
+  game: { n: () => 1, ve: s => `<div class="tro"><div class="tro-ic">${s.ic}</div><ol class="buoc">${s.lines.map(l => `<li><span class="b-ic">${l.ic}</span><div>${HAI(l, 'x2')}</div></li>`).join('')}</ol></div>${s.bank ? `<div class="kho">${s.bank.map(b => `<div>${b.img ? im(b.img) : ""}${EN(b.en, 'x0')}${ZH(b.zh, 'x0')}</div>`).join('')}</div>` : ''}` },
 
   fill: { n: s => 1 + s.hide.length, ve(s, k, st) {
     const E = s.set === 'day' ? NGAY_E : THANG_E, Z = s.set === 'day' ? NGAY_Z : THANG_Z, mo = st.mo || {};
@@ -85,9 +89,9 @@ const MAN = {
 
   /* hiểu truyện: 5 câu mỗi truyện. Con được nghe, xem lại câu trong truyện nên không phải nhớ; trả lời xong mới hiện tranh */
   hieu: { n: s => s.qs.length * 2, ve(s, k, st, bai) {
-    const i = Math.min(s.qs.length - 1, k >> 1), q = s.qs[i], mo = k % 2 || k >= s.qs.length * 2, x = bai.truyen[s.ref][q.c], xem = mo || st.l === i;
+    const i = Math.min(s.qs.length - 1, k >> 1), q = s.qs[i], mo = k % 2 || k >= s.qs.length * 2, x = canhCua(bai, s.ref, q.c), xem = mo || st.l === i;
     return `<div class="hieu"><div class="h-t"><div class="hoi trai">${HAI(q.q, 'x3')}</div><div class="h-o">${q.o.map((o, j) => `<div class="the so ${mo ? (q.a === j ? 'dung' : 'mo') : ''}"><i class="sott">${j + 1}</i>${o.img ? im(o.img) : ''}<div>${EN(o.en, 'x2')}${ZH(o.zh, 'x2')}</div></div>`).join('')}</div><p class="cham-n">${s.qs.map((_, j) => `<i class="${j < i || (j === i && mo) ? 'on' : j === i ? 'nay' : ''}"></i>`).join('')}</p></div>
-      <div class="h-p">${xem ? `${im(x.img)}<div>${EN(x.en, 'x0')}${ZH(x.zh, 'x0')}</div>` : `<button data-xl="1"><span>👀</span>${EN('Look back', 'x2')}${ZH('再看一看', 'x1')}</button>`}</div></div>`;
+      <div class="h-p">${xem ? `${canh(x)}<div>${EN(x.en, 'x0')}${ZH(x.zh, 'x0')}</div>` : `<button data-xl="1"><span>👀</span>${EN('Look back', 'x2')}${ZH('再看一看', 'x1')}</button>`}</div></div>`;
   }, gan(el, s, k, st) { const b = el.querySelector('[data-xl]'); if (b) b.onclick = () => dat({ st: { ...st, l: k >> 1 } }); } },
 
   bridge: { n: s => 2 + s.more.length, ve(s, k) {
@@ -106,7 +110,7 @@ const MAN = {
   story: { n: (s, bai) => chuTruyen(s, bai).length, ve(s, k, st, bai) {
     const A = chuTruyen(s, bai), i = Math.min(k, A.length - 1), x = A[i], an = s.mode === 'dub' && !st.hien;
     const tay = s.mode === 'look' ? `<div class="hoi trai">${HAI(s.q, 'x3')}</div>` : `${x.who ? `<p class="ai">${esc(x.who)}</p>` : ''}${an ? `<div class="long"><span>🎤</span><p class="en">Your voice!</p><button class="nut" data-hien="1">?</button></div>` : (s.mode === 'dub' ? HAI(x, 'x2') : s.mode === 'en' ? EN(x.en, 'x3') : ZH(x.zh, 'x3'))}`;
-    return `<div class="truyen">${im(x.img, 'tr')}<div class="tr-c">${tay}<p class="cham-n">${A.map((_, j) => `<i class="${j < i ? 'on' : j === i ? 'nay' : ''}"></i>`).join('')}</p></div></div>`;
+    return `<div class="truyen">${canh(x, 'tr')}<div class="tr-c">${tay}<p class="cham-n">${A.map((_, j) => `<i class="${j < i ? 'on' : j === i ? 'nay' : ''}"></i>`).join('')}</p></div></div>`;
   }, gan(el, s, k, st) { const b = el.querySelector('[data-hien]'); if (b) b.onclick = () => dat({ st: { ...st, hien: 1 } }); } },
 
   write: { n: s => 3, ve(s, k) {
@@ -149,9 +153,15 @@ const MAN = {
     return `<div class="luoi">${s.items.map((o, i) => { const mat = i === x && b === 1; return `<div class="the ${i === x && b === 2 ? 'dung' : ''}">${mat ? '<div class="emo trong">?</div>' : im(o.img)}<div class="${b === 1 ? 'an' : b === 2 && i !== x ? 'an' : ''}">${EN(o.en, 'x1')}${ZH(o.zh, 'x1')}</div></div>`; }).join('')}</div>`;
   } },
 
+  /* lật ô đoán tranh: mỗi từ 3 nhịp (hé 2 ô, hé 5 ô, mở hết kèm chữ) */
+  lat: { n: s => s.items.length * 3, ve(s, k) {
+    const i = Math.min(s.items.length - 1, Math.floor(k / 3)), b = k - i * 3, o = s.items[i], T = [4, 0, 8, 2, 6, 1, 3, 5, 7].map(x => (x * (i % 2 ? 7 : 1) + i) % 9), mo = b >= 2 ? T : T.slice(0, b ? 5 : 2);
+    return `<div class="lat"><div class="lat-a">${im(o.img)}<div class="lat-o">${[...Array(9)].map((_, j) => `<i class="${mo.includes(j) ? 'mo' : ''}"></i>`).join('')}</div></div><div class="lat-c">${b >= 2 ? EN(o.en, 'x4') + ZH(o.zh, 'x4') : HAI({ en: 'What is it?', zh: '这是什么？' }, 'x3')}<p class="cham-n">${s.items.map((_, j) => `<i class="${j < i || (j === i && b >= 2) ? 'on' : j === i ? 'nay' : ''}"></i>`).join('')}</p></div></div>`;
+  } },
+
   cast: { n: () => 1, ve(s, k, st, bai) {
     const v = st.v || {}; return `<div class="kich"><div class="vai">${s.roles.map((r, i) => `<button data-v="${i}" class="${st.mo === i ? 'on' : ''}">${im(r.img)}<b>${esc(r.n)}</b><em>${esc(v[i] != null ? S.kids[v[i]] || '' : '')}</em></button>`).join('')}</div>${st.mo != null ? chonTen('v', i => v[st.mo] === i) : ''}<div class="kieu">${s.styles.map((x, i) => `<button data-k="${i}" class="${st.k === i ? 'on' : ''}"><span>${x.ic}</span><em class="en">${esc(x.en)}</em><em class="zh">${esc(x.zh)}</em><i class="py">${esc(PY[x.zh])}</i></button>`).join('')}</div></div>
-      <div class="loi">${bai.truyen[s.ref].map(x => `<p><b>${esc(x.who)}</b><span class="en">${esc(x.en)}</span><span class="zh">${esc(x.zh)}<i class="py">${esc(PY[x.zh])}</i></span></p>`).join('')}</div>`;
+      ${(L => { const p = x => `<p><b>${esc(x.who || '')}</b>${x.en ? `<span class="en">${esc(x.en)}</span>` : ''}${x.zh ? `<span class="zh">${esc(x.zh)}<i class="py">${esc(PY[x.zh] || '')}</i></span>` : ''}</p>`; return Array.isArray(L) ? `<div class="loi">${L.map(p).join('')}</div>` : `<div class="loi hai-cot"><div>${L.E.map(p).join('')}</div><div>${L.Z.map(p).join('')}</div></div>`; })(bai.truyen[s.ref])}`;
   }, gan(el, s, k, st) {
     el.querySelectorAll('[data-v]').forEach(b => b.onclick = () => dat({ st: { ...st, mo: st.mo === +b.dataset.v ? null : +b.dataset.v } }));
     el.querySelectorAll('[data-k]').forEach(b => b.onclick = () => dat({ st: { ...st, k: +b.dataset.k } }));

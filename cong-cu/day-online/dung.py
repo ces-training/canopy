@@ -36,6 +36,11 @@ for z in r['zh']:
     p = re.sub(r"(?<=xīngqī)y[íì]", 'yī', p)
     if '一个月' not in z: p = re.sub(r'\by[íì] yuè', 'yīyuè', p)
     for a, b in (('yí yàng', 'yíyàng'), ('yì qǐ', 'yìqǐ'), ('láijiǎng', 'lái jiǎng'), ('chuángěi', 'chuán gěi'), ('yì diǎnr', 'yìdiǎnr'), ('dìyī', 'dì-yī'), ('xué rì', 'xuérì'), ('yuè fèn', 'yuèfèn'), ('hìbúshì', 'hì bu shì'), ('shìbúshì', 'shì bu shì'), (' ／ ', ' / '), ('…', '……')): p = p.replace(a, b)
+    # chữ nhiều âm theo ngữ cảnh và cách viết liền
+    for h, a_, b_ in (('弹', 'dàn', 'tán'), ('长高', 'cháng gāo', 'zhǎng gāo'), ('还给', 'huángěi', 'hái gěi'), ('白天鹅', "báitiān é", "bái tiān'é"), ('不好听的话', 'bù hǎo tīng dehuà', 'bù hǎotīng de huà'), ('好听的话', 'dehuà', 'de huà'), ('大海里', 'dà hǎilǐ', 'dàhǎi li'), ('快乐', 'rìkuàilè', 'rì kuàilè'), ('快乐', 'dànkuàilè', 'dàn kuàilè'), ('中国', 'zhōngguó', 'Zhōngguó'), ('北京', 'běijīng', 'Běijīng'), ('上海', 'shànghǎi', 'Shànghǎi'), ('越南', 'yuènán', 'Yuènán'), ('做作业', 'zuòzuo yè', 'zuò zuòyè'), ('做作业', 'Zuòzuo yè', 'Zuò zuòyè'), ('四条', 'sìtiáo', 'sì tiáo'), ('太阳', 'tài yang', 'tàiyáng'), ('太阳', 'Tài yang', 'Tàiyáng')):
+        if h in z: p = p.replace(a_, b_)
+    p = re.sub(r'([:,.!?]?)" ?([^"]*?) ?"', lambda m: (m[1] + ' ' if m[1] else ' ') + '“' + m[2].strip() + '”', p).replace('  ', ' ').strip()
+    p = re.sub(r'([”.,!?])(?=[a-zA-ZÀ-ỹ])', r'\1 ', p)
     if re.search('[。！？…]$', z): p = re.sub(r'(^|[.!?] |/ )([a-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ])', lambda m: m[1] + m[2].upper(), p)
     PY[z] = p
 # giọng lấy lại từ kho khác hoặc cắt từ câu dài có sẵn (giong-them.json ghi rõ nguồn); 0 đồng

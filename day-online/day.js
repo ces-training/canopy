@@ -82,6 +82,11 @@ function nhinCo() { if ($('.nhin')) return an('.nhin'); const d = document.creat
 
 /* ---------- vẽ ---------- */
 function phut() { const a = dung(); let t = 0; for (let j = 0; j < S.i; j++) t += a[j].min; const s = a[S.i]; return { ke: t, den: t + s.min, tong: a.reduce((x, y) => x + y.min, 0), qua: S.t0 ? (Date.now() - S.t0) / 6e4 : 0 }; }
+/* chữ dài hơn khung thì tự thu nhỏ vừa đủ, không để tràn hay đè tiêu đề */
+const vua = () => { const nd = $('#hop .nd'); if (!nd || nd.classList.contains('bh')) return;
+  for (let v = 0; v < 4; v++) { const R = nd.getBoundingClientRect(), H = $('#hop').getBoundingClientRect(), T = H.width / 1280; let t = 1e9, b = -1e9, l = 1e9, r = -1e9;
+    nd.querySelectorAll('*').forEach(e => { if (e.closest('svg, .ghep, .tv-chon, .lat-a, .tv-a')) return; const q = e.getBoundingClientRect(); if (q.width) { t = Math.min(t, q.top); b = Math.max(b, q.bottom); l = Math.min(l, q.left); r = Math.max(r, q.right); } });
+    const z = Math.min(1, (R.height + 6 * T) / (b - t), (H.width - 40 * T) / (r - l)); if (z > .995) return; [...nd.children].forEach(c => { c.style.zoom = (+c.style.zoom || 1) * z * .99; }); } };
 function ve() {
   if (!S) return trangChu(); if (CO) return veCo();
   const s = trang(), bai = BAI[S.b], a = dung(), h = HOW[s.how], m = MAN[s.t]; document.body.className = 'day' + (S.py ? '' : ' khong-py'); document.documentElement.lang = 'en';
@@ -98,7 +103,7 @@ function ve() {
     <div class="cu">${[['xx', 'xx', 'Gọi tên, ưu tiên con ít nói nhất (R)'], ['gio', 'gio', 'Đồng hồ đếm ngược (T)'], ['but', 'but', 'Bút vẽ lên màn (D)'], ['bang', 'bang', 'Bảng trắng (B)'], ['mat', 'mat', 'Nhìn cô, tạm che màn (F)'], ['ghi', 'ghi', 'Gợi ý cho cô (N)'], ['luoi', 'tq', 'Toàn buổi: xem, bỏ, thêm trang (O)'], ['cua', 'cua', 'Mở Bảng của cô ở cửa sổ riêng'], ['full', 'full', 'Toàn màn hình']].map(x => `<button data-x="${x[1]}" title="${x[2]}" aria-label="${x[2]}" class="${x[1] === 'but' && !anBut && !S.bang || x[1] === 'bang' && S.bang || x[1] === 'ghi' && ghi ? 'on' : ''}">${IC[x[0]]}</button>`).join('')}</div>
     <div class="cu am" id="am"></div><div class="di"><button data-x="lui" aria-label="Lùi">‹</button><button data-x="toi" class="chinh" aria-label="Tiếp">›</button></div>`;
   amVe(); $('#ghi').hidden = !ghi; if (ghi) $('#ghi').innerHTML = goiY(s);
-  co();
+  co(); if (!giu) vua();
 }
 const docCau = s => { const f = MAN[s.t].doc, x = f && f(s, S.k); return x ? `<p class="doc"><b>Cô đọc:</b> ${esc(x)}${PY[x] ? ` <i>(${esc(PY[x])})</i>` : ''}</p>` : ''; };
 const goiY = s => `<div><p class="g-t"><b>${s.min}′ · ${s.vai === 'con' ? 'Con làm chủ, cô lùi lại' : 'Cô dẫn'}</b></p>${docCau(s)}<ul>${s.n.lam.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${s.n.cach ? `<p><b>Chọn một cách, hoặc cách của cô:</b></p><ul>${s.n.cach.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div><div>${s.n.noi ? `<p class="g-noi"><b>Cô nói:</b> ${s.n.noi.map(esc).join(' · ')}</p>` : ''}${s.n.nhe ? `<p><b>Con chưa nói được:</b> ${esc(s.n.nhe)}</p>` : ''}${s.n.kho ? `<p><b>Con nói tốt rồi:</b> ${esc(s.n.kho)}</p>` : ''}</div>`;
