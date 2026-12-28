@@ -81,6 +81,6 @@ for _w, _z, _v in [
  ("would", "想", "I would like noodles.|我想吃面条。"), ("there are", "有", "There are two cats.|有两只猫。"), ("much", "多", "Thank you very much!|太谢谢你了！"), ("month", "月", "What month is it?|现在是几月？"), ("its", "它的", "Its tail is long.|它的尾巴很长。"), ("by", "坐", "by bus|坐公共汽车"), ("board", "白板", "Look at the board.|看白板。"),
  ("first", "先", "First, I go to the shop.|我先去商店。"), ("then", "然后", "Then, I go to the park.|然后去公园。")]:
     TU[_w] = (_z,) + tuple(TU.get(_w, ())[1:]); VD.setdefault(_w, _v); TRUU.add(_w)
-TU["handbag"] = ("手提包", "tranh/bag"); TRUU.discard("handbag")
+IC["handbag"] = "👜"
 BIA = dict(enumerate("canh/u1/w_kids_c sunny - - - - the_3rd have_a_birthday sport make_a_card get_up sleep weekend wake_up painting ride_a_bike play_football sing calendar breakfast town go_to_the_shop_to_buy_things play_in_the_sand go_to_the_zoo firefighter go_to_the_hospital_to_work my_older_sister_is_a_chef love bus ride_a_motorbike beijing train zoo_animals neck zoo giraffe street library in_the_barn pig farm ugly beach the_moon_and_the_stars mountain river teddy_in_the_box cat_in_the_tree behind_the_door house_and_trees dumplings help menu restaurant weekend town mid_autumn_festival happy_halloween christmas lunar_new_year".split(), 1))
 VD.update({"can": "You can see the moon.|可以看见月亮。", "where": "Where is the cat?|猫在哪儿？"}); TRUU |= {"can", "where"}

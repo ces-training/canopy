@@ -164,5 +164,1352 @@
  "zh:还有五分钟，Bông！": {
   "f": "tai-nguyen/cp/giong-day/zh_a265373a1d.mp3",
   "tu": "canopy/tai-nguyen/cp/giong/zh_eaf3260692.mp3 [2.10–4.15s]"
+ },
+ "en:And you?": {
+  "f": "tai-nguyen/cp/giong/en_3e9765810e.mp3"
+ },
+ "en:Anna": {
+  "f": "tai-nguyen/giong/en_75a1102d08.mp3"
+ },
+ "en:By car.": {
+  "f": "tai-nguyen/cp/giong-day/en_3edb6b00d5.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_qb4_l2_en.mp3 [1.86–2.78s]"
+ },
+ "en:Bông": {
+  "f": "tai-nguyen/cp/giong-day/en_3db48fe97c.mp3",
+  "tu": "goc/seedling/tai-nguyen/bigbook/u8/am/en_p8.mp3"
+ },
+ "en:Can I pick the flowers?": {
+  "f": "tai-nguyen/cp/giong-day/en_4347bb69e9.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_e5eb0f485c.mp3 [0.00–2.03s]"
+ },
+ "en:Can you help me?": {
+  "f": "tai-nguyen/cp/giong-day/en_a42a0bd26e.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_46212ec9fd.mp3 [0.00–0.91s]"
+ },
+ "en:Catch the ball!": {
+  "f": "tai-nguyen/cp/giong/en_0b90274bc1.mp3"
+ },
+ "en:Dad": {
+  "f": "tai-nguyen/giong/en_bef27178b3.mp3"
+ },
+ "en:Do you like singing?": {
+  "f": "tai-nguyen/cp/giong-day/en_4cca8c5ceb.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_72ebda25e7.mp3 [0.00–1.31s]"
+ },
+ "en:Don't worry!": {
+  "f": "tai-nguyen/cp/giong/en_eb1263fc30.mp3"
+ },
+ "en:First, I go to the shop.": {
+  "f": "tai-nguyen/cp/giong-day/en_0f5f990c75.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_51e06f79f4.mp3 [0.00–1.98s]"
+ },
+ "en:Go away!": {
+  "f": "tai-nguyen/giong/en_857a5b9534.mp3"
+ },
+ "en:Good night!": {
+  "f": "tai-nguyen/cp/giong-day/en_95bac95710.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_4dd1967873.mp3"
+ },
+ "en:Goodbye!": {
+  "f": "tai-nguyen/giong/en_7be81be608.mp3"
+ },
+ "en:Grandma": {
+  "f": "tai-nguyen/giong/en_223883f0dc.mp3"
+ },
+ "en:Grandpa": {
+  "f": "tai-nguyen/cp/giong-day/en_b7cb4e0449.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_318ff85e93.mp3"
+ },
+ "en:Happy Halloween!": {
+  "f": "tai-nguyen/cp/giong/en_2415c2dd79.mp3"
+ },
+ "en:Happy Mid-Autumn Festival!": {
+  "f": "tai-nguyen/cp/giong-day/en_bc9bd4ac1b.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_d302ab714c.mp3 [5.55–7.46s]"
+ },
+ "en:Happy New Year!": {
+  "f": "tai-nguyen/cp/giong/en_49317f7097.mp3"
+ },
+ "en:He is a chef.": {
+  "f": "tai-nguyen/cp/giong-day/en_ca694ace67.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d1_qb4_l2_en.mp3"
+ },
+ "en:He is a doctor.": {
+  "f": "tai-nguyen/cp/giong/en_7203ab0230.mp3"
+ },
+ "en:He is a driver.": {
+  "f": "tai-nguyen/cp/giong-day/en_055f684022.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d1_qb6_l2_en.mp3"
+ },
+ "en:He is sad.": {
+  "f": "tai-nguyen/cp/giong-day/en_8acc2ac65e.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_8acc2ac65e.mp3"
+ },
+ "en:He works at a hospital.": {
+  "f": "tai-nguyen/cp/giong-day/en_84440cfe97.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d5_story_s04_en.mp3"
+ },
+ "en:Here you are!": {
+  "f": "tai-nguyen/cp/giong-day/en_43523098cb.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_671907405b.mp3"
+ },
+ "en:Here you are.": {
+  "f": "tai-nguyen/cp/giong-day/en_671907405b.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_671907405b.mp3"
+ },
+ "en:How are you?": {
+  "f": "tai-nguyen/cp/giong-day/en_47a1286b07.mp3",
+  "tu": "preb/media/pre-b/u1/clips/how_are_you.mp3"
+ },
+ "en:How do I go to school?": {
+  "f": "tai-nguyen/cp/giong-day/en_f27f634e36.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d3_ps_v3_1_hoi_en.mp3"
+ },
+ "en:How do you go to Beijing?": {
+  "f": "tai-nguyen/cp/giong-day/en_e68202f391.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_qb5_l1_en.mp3"
+ },
+ "en:How do you go to school?": {
+  "f": "tai-nguyen/cp/giong-day/en_31a9ce7f0d.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_qb1_l1_en.mp3"
+ },
+ "en:How do you go to the zoo?": {
+  "f": "tai-nguyen/cp/giong-day/en_9f198549aa.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_qb4_l1_en.mp3"
+ },
+ "en:How does he go to work?": {
+  "f": "tai-nguyen/cp/giong-day/en_5dd07620db.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d3_qb4_l1_en.mp3"
+ },
+ "en:How's the weather?": {
+  "f": "tai-nguyen/cp/giong-day/en_5815cc50b2.mp3",
+  "tu": "preb/media/pre-b/u10/clips/qa_how_s_the_weather_v2.mp3"
+ },
+ "en:I also take a walk.": {
+  "f": "tai-nguyen/cp/giong-day/en_fac1cc1d5e.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_c778306bdf.mp3 [2.06–3.45s]"
+ },
+ "en:I get up at seven o'clock.": {
+  "f": "tai-nguyen/cp/giong-day/en_eb31422e9c.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_b89f94a394.mp3 [0.00–1.59s]"
+ },
+ "en:I like dancing.": {
+  "f": "tai-nguyen/cp/giong-day/en_7ba5992916.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_251b3e53d8.mp3 [0.00–1.17s]"
+ },
+ "en:I like drawing.": {
+  "f": "tai-nguyen/cp/giong-day/en_8a78b0fd91.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_38ae04e6f9.mp3 [1.49–2.68s]"
+ },
+ "en:I like reading.": {
+  "f": "tai-nguyen/cp/giong-day/en_64f19581db.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_907820a296.mp3 [0.00–1.16s]"
+ },
+ "en:I love my job": {
+  "f": "tai-nguyen/cp/giong/en_79c4333140.mp3"
+ },
+ "en:I take a bus to school.": {
+  "f": "tai-nguyen/cp/giong-day/en_651fa2a7a1.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_qb1_l2_en.mp3"
+ },
+ "en:I take a bus to the zoo.": {
+  "f": "tai-nguyen/cp/giong-day/en_f88aa93db9.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_1e69f098d8.mp3 [2.41–4.31s]"
+ },
+ "en:I'd like noodles, please.": {
+  "f": "tai-nguyen/cp/giong-day/en_929f766f80.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_cd73232f4e.mp3 [1.18–2.93s]"
+ },
+ "en:I'm Leo.": {
+  "f": "tai-nguyen/cp/giong-day/en_92011d9cbf.mp3",
+  "tu": "preb/media/pre-b/u2/clips/pb_rd_02_1_2.mp3"
+ },
+ "en:I'm hungry!": {
+  "f": "tai-nguyen/cp/giong-day/en_1b02528d43.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_1b02528d43.mp3"
+ },
+ "en:I'm six years old.": {
+  "f": "tai-nguyen/cp/giong-day/en_3f619710ef.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_6aa614b1a1.mp3 [1.45–3.02s]"
+ },
+ "en:I'm six.": {
+  "f": "tai-nguyen/cp/giong-day/en_1766316cac.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_1766316cac.mp3"
+ },
+ "en:It hasn't got legs.": {
+  "f": "tai-nguyen/cp/giong-day/en_9072d73050.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_a7d75dcb0c.mp3 [0.00–1.87s]"
+ },
+ "en:It is rainy.": {
+  "f": "tai-nguyen/cp/giong-day/en_0d761b417a.mp3",
+  "tu": "off/buoi/giong/en_0d761b417a.mp3"
+ },
+ "en:It is very tall.": {
+  "f": "tai-nguyen/cp/giong-day/en_287adea5d3.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_3f85bd41d1.mp3 [3.90–5.93s]"
+ },
+ "en:It's a giraffe.": {
+  "f": "tai-nguyen/cp/giong-day/en_9ba9d30140.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_f09c439950.mp3 [1.64–3.04s]"
+ },
+ "en:It's blue.": {
+  "f": "tai-nguyen/cp/giong-day/en_f449d852fd.mp3",
+  "tu": "off/buoi/giong/en_2423f90b01.mp3"
+ },
+ "en:It's cold!": {
+  "f": "tai-nguyen/cp/giong-day/en_c9f2e53330.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_059609ede5.mp3"
+ },
+ "en:It's cold.": {
+  "f": "tai-nguyen/cp/giong-day/en_059609ede5.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_059609ede5.mp3"
+ },
+ "en:It's fun.": {
+  "f": "tai-nguyen/cp/giong-day/en_733551a67f.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_5c7d43c621.mp3"
+ },
+ "en:It's hot.": {
+  "f": "tai-nguyen/cp/giong-day/en_2fe8145b17.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_2fe8145b17.mp3"
+ },
+ "en:It's red.": {
+  "f": "tai-nguyen/cp/giong-day/en_5ac8f28379.mp3",
+  "tu": "preb/media/pre-b/u11/snd/its_red.mp3"
+ },
+ "en:It's sunny.": {
+  "f": "tai-nguyen/cp/giong-day/en_945042682a.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_945042682a.mp3"
+ },
+ "en:Its tail is long.": {
+  "f": "tai-nguyen/cp/giong-day/en_5ca9b7e791.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_0d266d5c6a.mp3 [2.20–3.75s]"
+ },
+ "en:Juice!": {
+  "f": "tai-nguyen/giong/en_935098e043.mp3"
+ },
+ "en:Leo": {
+  "f": "tai-nguyen/cp/giong-day/en_8fcc8426a9.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_0e943cabcd.mp3"
+ },
+ "en:Leo reads comics in his room.": {
+  "f": "tai-nguyen/cp/giong-day/en_0c6db84e3b.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_3a2f3362c4.mp3 [0.00–2.28s]"
+ },
+ "en:Leo takes a bus to the zoo.": {
+  "f": "tai-nguyen/cp/giong-day/en_a18b017d8a.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_f851cdebde.mp3 [0.00–2.40s]"
+ },
+ "en:Leo's family": {
+  "f": "tai-nguyen/cp/giong-day/en_6a2d939e9d.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_bb46ef82b6.mp3 [0.95–1.95s]"
+ },
+ "en:Let's play!": {
+  "f": "tai-nguyen/cp/giong-day/en_0f54ba3597.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_0f54ba3597.mp3"
+ },
+ "en:Look at the board.": {
+  "f": "tai-nguyen/cp/giong-day/en_ca58c307dd.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_ca58c307dd.mp3"
+ },
+ "en:Merry Christmas!": {
+  "f": "tai-nguyen/cp/giong/en_6b3afd3258.mp3"
+ },
+ "en:Mom": {
+  "f": "tai-nguyen/cp/giong/en_576d0c7fc2.mp3"
+ },
+ "en:My dad is a driver.": {
+  "f": "tai-nguyen/cp/giong-day/en_50943c9b9d.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d5_story_s01_en.mp3"
+ },
+ "en:My mom is a teacher.": {
+  "f": "tai-nguyen/cp/giong-day/en_a10be24464.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d5_story_s05_en.mp3"
+ },
+ "en:No!": {
+  "f": "tai-nguyen/giong/en_0f7f848574.mp3"
+ },
+ "en:No, I don't.": {
+  "f": "tai-nguyen/cp/giong-day/en_3aa6c0b0c5.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_3aa6c0b0c5.mp3"
+ },
+ "en:No, he doesn't.": {
+  "f": "tai-nguyen/cp/giong-day/en_514d18c136.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_514d18c136.mp3"
+ },
+ "en:Saturday evening": {
+  "f": "tai-nguyen/cp/giong-day/en_2c42feaf93.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d3_s2_en.mp3 [0.66–2.14s]"
+ },
+ "en:She is a teacher.": {
+  "f": "tai-nguyen/cp/giong-day/en_da95257f61.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d1_qb1_l2_en.mp3"
+ },
+ "en:She is my mother.": {
+  "f": "tai-nguyen/cp/giong-day/en_7a5f3bb3d8.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_7a5f3bb3d8.mp3"
+ },
+ "en:She works at a hospital.": {
+  "f": "tai-nguyen/cp/giong-day/en_1cda56b4d8.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d5_s3_en.mp3"
+ },
+ "en:Sorry!": {
+  "f": "tai-nguyen/giong/en_d860bfaca9.mp3"
+ },
+ "en:Thank you, chef!": {
+  "f": "tai-nguyen/cp/giong/en_88be7312ce.mp3"
+ },
+ "en:That goat is hers.": {
+  "f": "tai-nguyen/cp/giong-day/en_e17c98beb5.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_6b6fc5a3ab.mp3 [1.99–3.64s]"
+ },
+ "en:The giraffe has got a long neck.": {
+  "f": "tai-nguyen/cp/giong-day/en_4193a78cac.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_81d16ec2ca.mp3 [0.00–2.61s]"
+ },
+ "en:The little duckling is happy.": {
+  "f": "tai-nguyen/cp/giong-day/en_529b2ae11f.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_d63db4be71.mp3 [3.22–5.04s]"
+ },
+ "en:Then, I go to the park.": {
+  "f": "tai-nguyen/cp/giong-day/en_a5c1b165ac.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_51e06f79f4.mp3 [1.98–4.02s]"
+ },
+ "en:There are two apples.": {
+  "f": "tai-nguyen/cp/giong-day/en_a2fc52e471.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_3a08299f80.mp3 [1.85–3.58s]"
+ },
+ "en:This is a cow.": {
+  "f": "tai-nguyen/cp/giong-day/en_f4c8e8fb13.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_79ee34bf5b.mp3 [2.10–3.49s]"
+ },
+ "en:Trick or treat!": {
+  "f": "tai-nguyen/cp/giong/en_d2e813529b.mp3"
+ },
+ "en:We take a bus to the restaurant.": {
+  "f": "tai-nguyen/cp/giong-day/en_522f60fc9f.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d6_story_s04_en.mp3 [1.81–4.73s]"
+ },
+ "en:Well done!": {
+  "f": "tai-nguyen/cp/giong/en_2795c8e54f.mp3"
+ },
+ "en:What animal is it?": {
+  "f": "tai-nguyen/cp/giong-day/en_3c73390277.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_6850b4fc23.mp3 [6.96–8.24s]"
+ },
+ "en:What can you see?": {
+  "f": "tai-nguyen/cp/giong-day/en_71ad6afaf2.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_976b7d1385.mp3 [0.00–1.13s]"
+ },
+ "en:What does Anna's dad do?": {
+  "f": "tai-nguyen/cp/giong-day/en_c610a634e9.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_d7b05f2c29.mp3 [0.00–2.05s]"
+ },
+ "en:What does Anna's mom do?": {
+  "f": "tai-nguyen/cp/giong-day/en_2a035f4ab5.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d5_nl5_q2_en.mp3"
+ },
+ "en:What does Bông say to Grandpa?": {
+  "f": "tai-nguyen/cp/giong-day/en_c3debb119c.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_c3debb119c.mp3"
+ },
+ "en:What does he do?": {
+  "f": "tai-nguyen/cp/giong/en_d529dc9910.mp3"
+ },
+ "en:What does your dad do?": {
+  "f": "tai-nguyen/cp/giong-day/en_0aec5d711a.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d3_qb1_l1_en.mp3"
+ },
+ "en:What does your mom do?": {
+  "f": "tai-nguyen/cp/giong-day/en_385e647aee.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d3_qb2_l1_en.mp3"
+ },
+ "en:What time do you get up?": {
+  "f": "tai-nguyen/cp/giong-day/en_8e88e83b94.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_539f8c55d8.mp3 [0.00–0.90s]"
+ },
+ "en:What would you like to eat?": {
+  "f": "tai-nguyen/cp/giong-day/en_31052c040c.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_65b3f1c601.mp3 [1.20–2.74s]"
+ },
+ "en:Where are you going?": {
+  "f": "tai-nguyen/cp/giong-day/en_5ac7af379c.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d1_qb1_l1_en.mp3"
+ },
+ "en:Where do you go on Saturday?": {
+  "f": "tai-nguyen/cp/giong-day/en_5bbcfbe3d9.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d3_qb3_l1_en.mp3"
+ },
+ "en:Where do you go on Sunday?": {
+  "f": "tai-nguyen/cp/giong-day/en_62afcfb2af.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d3_qb4_l1_en.mp3"
+ },
+ "en:Where does Leo go?": {
+  "f": "tai-nguyen/cp/giong-day/en_7b5ec4686a.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d3_ps_v1_1_hoi_en.mp3"
+ },
+ "en:Where does he work?": {
+  "f": "tai-nguyen/cp/giong-day/en_c4a35779f0.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_qb2_l1_en.mp3"
+ },
+ "en:Where does she work?": {
+  "f": "tai-nguyen/cp/giong-day/en_81ec23e0bc.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_qb1_l1_en.mp3"
+ },
+ "en:Where does the chef work?": {
+  "f": "tai-nguyen/cp/giong-day/en_1d5c2e38ca.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d5_s2_en.mp3"
+ },
+ "en:Where does the doctor work?": {
+  "f": "tai-nguyen/cp/giong-day/en_8dbf92621e.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_744a3e8e0e.mp3 [0.00–1.82s]"
+ },
+ "en:Where is the ball?": {
+  "f": "tai-nguyen/cp/giong-day/en_c9b68715f0.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_c9b68715f0.mp3"
+ },
+ "en:Where is the cat?": {
+  "f": "tai-nguyen/cp/giong-day/en_587269b2f3.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_e7dd8b3feb.mp3 [0.00–1.44s]"
+ },
+ "en:Where is the teddy bear?": {
+  "f": "tai-nguyen/cp/giong-day/en_ac35c0cca3.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_8401d6e3e8.mp3 [0.00–1.78s]"
+ },
+ "en:Who is in your family?": {
+  "f": "tai-nguyen/cp/giong-day/en_ff8b4613e3.mp3",
+  "tu": "off/buoi/giong/en_ff8b4613e3.mp3"
+ },
+ "en:Who opens the door?": {
+  "f": "tai-nguyen/cp/giong-day/en_e34803c4db.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_e34803c4db.mp3"
+ },
+ "en:Wow!": {
+  "f": "tai-nguyen/giong/en_c916b033e1.mp3"
+ },
+ "en:Xiaomei": {
+  "f": "tai-nguyen/cp/giong-day/en_a348ca9859.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d1_qb2_l1_en.mp3"
+ },
+ "en:Yes, I do. / No, I don't.": {
+  "f": "tai-nguyen/cp/giong-day/en_29585b2210.mp3",
+  "tu": "off/buoi/giong/en_3d46049047.mp3"
+ },
+ "en:Yes, he does.": {
+  "f": "tai-nguyen/cp/giong-day/en_9eea1042c0.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_9eea1042c0.mp3"
+ },
+ "en:Yes, she can.": {
+  "f": "tai-nguyen/cp/giong-day/en_98c3a256be.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_98c3a256be.mp3"
+ },
+ "en:Yes: yum!": {
+  "f": "tai-nguyen/cp/giong-day/en_f39268dcbe.mp3",
+  "tu": "preb/media/pre-b/u9/clips/pb_bb_09_3_3.mp3"
+ },
+ "en:You're welcome": {
+  "f": "tai-nguyen/cp/giong/en_ac81559647.mp3"
+ },
+ "en:You're welcome!": {
+  "f": "tai-nguyen/cp/giong/en_ac81559647.mp3"
+ },
+ "en:a cake": {
+  "f": "tai-nguyen/cp/giong-day/en_849861e949.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_000204e230.mp3"
+ },
+ "en:a long nose": {
+  "f": "tai-nguyen/cp/giong-day/en_b6db293344.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_6d92c95c95.mp3 [1.44–2.95s]"
+ },
+ "en:a long tail": {
+  "f": "tai-nguyen/cp/giong-day/en_c7a879a000.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_274a9698a6.mp3"
+ },
+ "en:a pencil": {
+  "f": "tai-nguyen/cp/giong-day/en_51c6d1d23f.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_4e8b285409.mp3"
+ },
+ "en:a potato pie": {
+  "f": "tai-nguyen/cp/giong-day/en_c0a01f7acb.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_4b794960ef.mp3 [2.42–3.61s]"
+ },
+ "en:apple": {
+  "f": "tai-nguyen/giong/en_0dd1d89409.mp3"
+ },
+ "en:at a school": {
+  "f": "tai-nguyen/cp/giong-day/en_4fc86d8c97.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_p_work_at_a_school_en.mp3 [0.58–1.86s]"
+ },
+ "en:behind our house": {
+  "f": "tai-nguyen/cp/giong-day/en_969b564496.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_5ac16cfdc9.mp3 [1.13–2.28s]"
+ },
+ "en:behind the house": {
+  "f": "tai-nguyen/cp/giong-day/en_be27c779ff.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_67d75b51b6.mp3 [0.96–2.05s]"
+ },
+ "en:black cat": {
+  "f": "tai-nguyen/cp/giong-day/en_eeb8f196bf.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_62921ddb94.mp3 [0.94–1.68s]"
+ },
+ "en:board": {
+  "f": "tai-nguyen/giong/en_bb2a4cc82a.mp3"
+ },
+ "en:by car": {
+  "f": "tai-nguyen/cp/giong-day/en_22dfe93084.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_qb4_l2_en.mp3 [1.86–2.78s]"
+ },
+ "en:by plane": {
+  "f": "tai-nguyen/cp/giong-day/en_0c0e274c09.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d6_qb3_q_en.mp3 [2.80–3.86s]"
+ },
+ "en:clean the table": {
+  "f": "tai-nguyen/cp/giong-day/en_c9cfe48bd9.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_8a75df2e33.mp3 [0.41–1.30s]"
+ },
+ "en:computer games": {
+  "f": "tai-nguyen/cp/giong-day/en_d637831ff2.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_bbd0945377.mp3 [1.82–2.86s]"
+ },
+ "en:do": {
+  "f": "tai-nguyen/cp/giong-day/en_bf50fd6b71.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_bf50fd6b71.mp3"
+ },
+ "en:do my homework": {
+  "f": "tai-nguyen/cp/giong-day/en_c566fe31f1.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_65b6a7520d.mp3 [0.22–1.12s]"
+ },
+ "en:drive a car": {
+  "f": "tai-nguyen/cp/giong-day/en_6fb7cd0b1f.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_p_drive_a_car_en.mp3"
+ },
+ "en:drive to work": {
+  "f": "tai-nguyen/cp/giong-day/en_555c42e0a0.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d2_s2_en.mp3 [0.68–2.63s]"
+ },
+ "en:eyes": {
+  "f": "tai-nguyen/cp/giong-day/en_3ce0e42673.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_3ce0e42673.mp3"
+ },
+ "en:four": {
+  "f": "tai-nguyen/giong/en_d776e7df7b.mp3"
+ },
+ "en:go": {
+  "f": "tai-nguyen/cp/giong-day/en_997452af21.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_997452af21.mp3"
+ },
+ "en:go into the park": {
+  "f": "tai-nguyen/cp/giong-day/en_ed16cadf2d.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_3e7f49ea39.mp3 [0.24–1.21s]"
+ },
+ "en:green": {
+  "f": "tai-nguyen/giong/en_01dc40eff9.mp3"
+ },
+ "en:hands": {
+  "f": "tai-nguyen/cp/giong-day/en_1543738bf9.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_1543738bf9.mp3"
+ },
+ "en:ice cream": {
+  "f": "tai-nguyen/giong/en_f545c9a905.mp3"
+ },
+ "en:in front of the park": {
+  "f": "tai-nguyen/cp/giong-day/en_3808341088.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_6a8bdfefbe.mp3 [0.82–2.21s]"
+ },
+ "en:in my room": {
+  "f": "tai-nguyen/cp/giong-day/en_003a023578.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_dbae21388e.mp3 [0.00–0.90s]"
+ },
+ "en:in the park": {
+  "f": "tai-nguyen/cp/giong-day/en_70756aae08.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_94782a92c6.mp3"
+ },
+ "en:is": {
+  "f": "tai-nguyen/cp/giong-day/en_f0a8640613.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_f0a8640613.mp3"
+ },
+ "en:legs": {
+  "f": "tai-nguyen/cp/giong-day/en_b930173865.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_b930173865.mp3"
+ },
+ "en:meatballs and peas": {
+  "f": "tai-nguyen/cp/giong-day/en_ea54693148.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_127de3fe3f.mp3 [0.40–1.91s]"
+ },
+ "en:new clothes": {
+  "f": "tai-nguyen/cp/giong-day/en_07caef4d77.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_61f3c6bc6d.mp3 [1.95–3.47s]"
+ },
+ "en:next to the school": {
+  "f": "tai-nguyen/cp/giong-day/en_2226def5b8.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_7d00af1628.mp3 [0.89–1.92s]"
+ },
+ "en:older brother": {
+  "f": "tai-nguyen/cp/giong-day/en_d04d3caa64.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d3_w_older_brother_en.mp3"
+ },
+ "en:older sister": {
+  "f": "tai-nguyen/cp/giong-day/en_c1714a27c5.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d3_w_older_sister_en.mp3"
+ },
+ "en:on Sunday morning": {
+  "f": "tai-nguyen/cp/giong-day/en_442a8dc23e.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d3_p_on_sunday_morning_en.mp3"
+ },
+ "en:on the bed": {
+  "f": "tai-nguyen/cp/giong-day/en_8e131e1811.mp3",
+  "tu": "preb/media/pre-b/u7/clips/fr_on_the_bed.mp3"
+ },
+ "en:on the chair": {
+  "f": "tai-nguyen/cp/giong-day/en_3109c48866.mp3",
+  "tu": "preb/media/pre-b/u7/clips/fr_on_the_chair.mp3"
+ },
+ "en:on the mat": {
+  "f": "tai-nguyen/cp/giong-day/en_f41dc8ff03.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_5817155a6c.mp3 [1.33–2.24s]"
+ },
+ "en:on the table": {
+  "f": "tai-nguyen/cp/giong-day/en_f552be5a02.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_8072fc820a.mp3"
+ },
+ "en:on the way to school": {
+  "f": "tai-nguyen/cp/giong-day/en_08e474673a.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_eb57e0f3d6.mp3 [0.00–1.30s]"
+ },
+ "en:on top of the box": {
+  "f": "tai-nguyen/cp/giong-day/en_538200f4e2.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_d90eca60a6.mp3 [1.60–3.02s]"
+ },
+ "en:one": {
+  "f": "tai-nguyen/giong/en_6759b4c79e.mp3"
+ },
+ "en:open the door": {
+  "f": "tai-nguyen/cp/giong-day/en_fc13384714.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_fc13384714.mp3"
+ },
+ "en:pink": {
+  "f": "tai-nguyen/giong/en_77d9e7c179.mp3"
+ },
+ "en:play basketball": {
+  "f": "tai-nguyen/cp/giong-day/en_3800cefc23.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_6ce7869515.mp3 [1.14–1.76s]"
+ },
+ "en:see animals": {
+  "f": "tai-nguyen/cp/giong-day/en_8d75379674.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d2_p_see_animals_en.mp3"
+ },
+ "en:small": {
+  "f": "tai-nguyen/giong/en_f8f1d7af48.mp3"
+ },
+ "en:take a plane": {
+  "f": "tai-nguyen/cp/giong-day/en_63177f6421.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_p_take_a_plane_en.mp3"
+ },
+ "en:take a train": {
+  "f": "tai-nguyen/cp/giong-day/en_461d318823.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d2_p_take_a_train_en.mp3"
+ },
+ "en:the park": {
+  "f": "tai-nguyen/cp/giong-day/en_cd55485a6c.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_02410de76a.mp3 [1.57–2.24s]"
+ },
+ "en:there are": {
+  "f": "tai-nguyen/cp/giong-day/en_f58777902c.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_3a08299f80.mp3 [1.85–2.52s]"
+ },
+ "en:three": {
+  "f": "tai-nguyen/giong/en_c5530528a6.mp3"
+ },
+ "en:to school": {
+  "f": "tai-nguyen/cp/giong-day/en_14e99c76e9.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_f71225156d.mp3 [0.55–1.26s]"
+ },
+ "en:to the park": {
+  "f": "tai-nguyen/cp/giong-day/en_f01da6e16d.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_9e5b691667.mp3 [0.62–1.35s]"
+ },
+ "en:to the zoo": {
+  "f": "tai-nguyen/cp/giong-day/en_1e8408b3c5.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/en_40220d655f.mp3 [0.84–1.89s]"
+ },
+ "en:two": {
+  "f": "tai-nguyen/giong/en_c5d91ce9ce.mp3"
+ },
+ "en:under the bed": {
+  "f": "tai-nguyen/cp/giong-day/en_120f386d5e.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_120f386d5e.mp3"
+ },
+ "en:under the table": {
+  "f": "tai-nguyen/cp/giong-day/en_e1c07c2c8d.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_e1c07c2c8d.mp3"
+ },
+ "en:what": {
+  "f": "tai-nguyen/cp/giong-day/en_7df0fe1d8e.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_7df0fe1d8e.mp3"
+ },
+ "en:work at a hospital": {
+  "f": "tai-nguyen/cp/giong-day/en_fa34029a1d.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_p_work_at_a_hospital_en.mp3"
+ },
+ "en:work at a restaurant": {
+  "f": "tai-nguyen/cp/giong-day/en_14830c36ea.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_p_work_at_a_restaurant_en.mp3"
+ },
+ "en:work at a school": {
+  "f": "tai-nguyen/cp/giong-day/en_ad95ace0eb.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_p_work_at_a_school_en.mp3"
+ },
+ "en:“Good night!”": {
+  "f": "tai-nguyen/cp/giong-day/en_6730662358.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_4dd1967873.mp3"
+ },
+ "en:“Goodbye!”": {
+  "f": "tai-nguyen/giong/en_7be81be608.mp3"
+ },
+ "en:“Happy New Year, Grandpa!”": {
+  "f": "tai-nguyen/cp/giong/en_6e0428ea0a.mp3"
+ },
+ "en:“How are you?”": {
+  "f": "tai-nguyen/cp/giong-day/en_3cce50f4ad.mp3",
+  "tu": "preb/media/pre-b/u1/clips/how_are_you.mp3"
+ },
+ "en:“I'm hungry!”": {
+  "f": "tai-nguyen/cp/giong-day/en_d224847f07.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_1b02528d43.mp3"
+ },
+ "en:“I'm sad!”": {
+  "f": "tai-nguyen/cp/giong-day/en_689c61d017.mp3",
+  "tu": "preb/media/pre-b/u5/clips/fr_i_m_sad.mp3"
+ },
+ "en:“Let's go!”": {
+  "f": "tai-nguyen/cp/giong-day/en_0f75a2b182.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_630d233050.mp3"
+ },
+ "en:“Let's share!”": {
+  "f": "tai-nguyen/cp/giong/en_1a556e8f7e.mp3"
+ },
+ "en:“Sorry!”": {
+  "f": "tai-nguyen/giong/en_d860bfaca9.mp3"
+ },
+ "en:“Sorry, Grandpa!”": {
+  "f": "tai-nguyen/cp/giong-day/en_489deb05d1.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/en_ff84e54cd4.mp3"
+ },
+ "en:“Trick or treat!”": {
+  "f": "tai-nguyen/cp/giong/en_d2e813529b.mp3"
+ },
+ "en:“What time is it?”": {
+  "f": "tai-nguyen/giong/en_b702fb6fb6.mp3"
+ },
+ "zh:Leo去哪儿？": {
+  "f": "tai-nguyen/cp/giong-day/zh_ed550d5d9c.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_7ebf5c079a.mp3 [1.10–2.65s]"
+ },
+ "zh:Leo在房间看漫画。": {
+  "f": "tai-nguyen/cp/giong-day/zh_6f998a3c20.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_fa801cd9ab.mp3 [4.75–6.71s]"
+ },
+ "zh:Leo坐公共汽车去动物园。": {
+  "f": "tai-nguyen/cp/giong-day/zh_ca1e43ce5f.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_243908a1c0.mp3 [5.17–8.10s]"
+ },
+ "zh:Leo怎么去动物园？": {
+  "f": "tai-nguyen/cp/giong-day/zh_b48f2ea252.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_qb4_q_zh.mp3"
+ },
+ "zh:Leo的生日": {
+  "f": "tai-nguyen/cp/giong-day/zh_88f371000b.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_88f371000b_v2.mp3"
+ },
+ "zh:“你好吗？”": {
+  "f": "tai-nguyen/giong/zh_550908f6f6.mp3"
+ },
+ "zh:“你好！”": {
+  "f": "tai-nguyen/giong/zh_fee961e99a.mp3"
+ },
+ "zh:“再见！”": {
+  "f": "tai-nguyen/giong/zh_dd455bc606.mp3"
+ },
+ "zh:“哎呀！”": {
+  "f": "tai-nguyen/giong/zh_df8b8070da_v2.mp3"
+ },
+ "zh:“太谢谢你了！”": {
+  "f": "tai-nguyen/cp/giong/zh_3204a6ef42.mp3"
+ },
+ "zh:“对不起！”": {
+  "f": "tai-nguyen/giong/zh_a215444271_v2.mp3"
+ },
+ "zh:“我们一起分享！”": {
+  "f": "tai-nguyen/cp/giong/zh_d5a31ddb9c.mp3"
+ },
+ "zh:“我很难过！”": {
+  "f": "tai-nguyen/cp/giong-day/zh_a2c9764f2b.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_dfed722176.mp3"
+ },
+ "zh:“我饿了！”": {
+  "f": "tai-nguyen/cp/giong-day/zh_8425c82318.mp3",
+  "tu": "off/buoi/giong/zh_2efe80dfc9.mp3"
+ },
+ "zh:“晚安！”": {
+  "f": "tai-nguyen/cp/giong-day/zh_922374a483.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_29bac3af96.mp3"
+ },
+ "zh:“爷爷，新年好！”": {
+  "f": "tai-nguyen/cp/giong/zh_0a413f0a04.mp3"
+ },
+ "zh:“现在几点？”": {
+  "f": "tai-nguyen/giong/zh_bcadc78630_v2.mp3"
+ },
+ "zh:“谢谢！”": {
+  "f": "tai-nguyen/giong/zh_ea15133d84_v2.mp3"
+ },
+ "zh:一个": {
+  "f": "tai-nguyen/cp/giong-day/zh_ce2acdfa75.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_3622495859_v2.mp3"
+ },
+ "zh:万圣节快乐！": {
+  "f": "tai-nguyen/cp/giong/zh_03e5c259d5.mp3"
+ },
+ "zh:三个": {
+  "f": "tai-nguyen/cp/giong-day/zh_59fff01954.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_9bcf7d078a_v2.mp3"
+ },
+ "zh:三十一天": {
+  "f": "tai-nguyen/cp/giong/zh_4127b9fc44.mp3"
+ },
+ "zh:三十天": {
+  "f": "tai-nguyen/cp/giong/zh_061f589706.mp3"
+ },
+ "zh:下雨。": {
+  "f": "tai-nguyen/giong/zh_f8bfa0b420.mp3"
+ },
+ "zh:下雪": {
+  "f": "tai-nguyen/cp/giong-day/zh_82cd914933.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_82cd914933.mp3"
+ },
+ "zh:下雪。": {
+  "f": "tai-nguyen/cp/giong-day/zh_6a920481fb.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_82cd914933.mp3"
+ },
+ "zh:不会。": {
+  "f": "tai-nguyen/cp/giong-day/zh_6a89c1537f.mp3",
+  "tu": "off/buoi/giong/zh_6a89c1537f.mp3"
+ },
+ "zh:不喜欢。": {
+  "f": "tai-nguyen/cp/giong-day/zh_f45674a506.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_b301e58d6c.mp3"
+ },
+ "zh:不给糖就捣蛋": {
+  "f": "tai-nguyen/cp/giong-day/zh_c9f0c955c3.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_e29c5ad42d.mp3 [3.50–5.45s]"
+ },
+ "zh:两个": {
+  "f": "tai-nguyen/giong/zh_a915e9650c_v2.mp3"
+ },
+ "zh:两只": {
+  "f": "tai-nguyen/giong/zh_0f9448c21b_v2.mp3"
+ },
+ "zh:中秋节快乐！": {
+  "f": "tai-nguyen/cp/giong-day/zh_90995a7d4b.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_00d05ce65b.mp3 [4.33–5.52s]"
+ },
+ "zh:也": {
+  "f": "tai-nguyen/cp/giong-day/zh_b43b59b466.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d3_w_also_zh.mp3"
+ },
+ "zh:书包": {
+  "f": "tai-nguyen/giong/zh_574adf63d1_v2.mp3"
+ },
+ "zh:今天天气怎么样？": {
+  "f": "tai-nguyen/giong/zh_9b5a0fa818_v2.mp3"
+ },
+ "zh:今天是晴天。": {
+  "f": "tai-nguyen/giong/zh_227d611ec5_v2.mp3"
+ },
+ "zh:他们的": {
+  "f": "tai-nguyen/cp/giong-day/zh_3b842e0675.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_0474c73c8a.mp3 [3.41–4.07s]"
+ },
+ "zh:他在哪儿工作？": {
+  "f": "tai-nguyen/cp/giong-day/zh_c7cad2d6e7.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_qb2_q_zh.mp3"
+ },
+ "zh:他是司机。": {
+  "f": "tai-nguyen/cp/giong-day/zh_af59764d0d.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d4_qb6_l2_zh.mp3"
+ },
+ "zh:你们想吃什么？": {
+  "f": "tai-nguyen/cp/giong-day/zh_df54f6f002.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_f847f23fcb.mp3 [0.00–1.07s]"
+ },
+ "zh:你几点起床？": {
+  "f": "tai-nguyen/cp/giong-day/zh_0308506e60.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_eeda26507c.mp3 [0.90–1.97s]"
+ },
+ "zh:你呢？": {
+  "f": "tai-nguyen/cp/giong-day/zh_d542a4d02e.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_4e1d01943b_v2.mp3"
+ },
+ "zh:你喜欢什么水果？": {
+  "f": "tai-nguyen/cp/giong-day/zh_dec0790390.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_dec0790390_v2.mp3"
+ },
+ "zh:你好！": {
+  "f": "tai-nguyen/giong/zh_fee961e99a.mp3"
+ },
+ "zh:你妈妈怎么去上班？": {
+  "f": "tai-nguyen/cp/giong-day/zh_97cad79627.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d5_qb1_l1_zh.mp3"
+ },
+ "zh:你家有谁？": {
+  "f": "tai-nguyen/cp/giong-day/zh_865fdbc23b.mp3",
+  "tu": "off/buoi/giong/zh_865fdbc23b.mp3"
+ },
+ "zh:你怎么去动物园？": {
+  "f": "tai-nguyen/cp/giong-day/zh_11e0a188b2.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d4_qb4_l1_zh.mp3"
+ },
+ "zh:你怎么去北京？": {
+  "f": "tai-nguyen/cp/giong-day/zh_fc7bf2199c.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d4_qb5_l1_zh.mp3"
+ },
+ "zh:你有什么？": {
+  "f": "tai-nguyen/cp/giong-day/zh_6698732a5d.mp3",
+  "tu": "off/buoi/giong/zh_b34f251759.mp3 [0.69–2.04s]"
+ },
+ "zh:做作业": {
+  "f": "tai-nguyen/cp/giong-day/zh_08bcc28cfd.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_1474a0f90a.mp3 [0.92–1.49s]"
+ },
+ "zh:六月八号": {
+  "f": "tai-nguyen/cp/giong/zh_c37d451e8c.mp3"
+ },
+ "zh:再见！": {
+  "f": "tai-nguyen/giong/zh_dd455bc606.mp3"
+ },
+ "zh:别担心！": {
+  "f": "tai-nguyen/cp/giong/zh_9357be4620.mp3"
+ },
+ "zh:医生在哪儿工作？": {
+  "f": "tai-nguyen/cp/giong-day/zh_553330664e.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_2e4b2bb29b.mp3 [0.00–1.57s]"
+ },
+ "zh:十点": {
+  "f": "tai-nguyen/cp/giong-day/zh_25d4e371e1.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_25d4e371e1_v2.mp3"
+ },
+ "zh:去睡觉": {
+  "f": "tai-nguyen/cp/giong-day/zh_8d1be36367.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_67511a1ac0.mp3 [0.85–1.64s]"
+ },
+ "zh:去钓鱼": {
+  "f": "tai-nguyen/cp/giong-day/zh_3643ae9018.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_e02f795773.mp3 [5.96–7.18s]"
+ },
+ "zh:可以看见月亮。": {
+  "f": "tai-nguyen/cp/giong-day/zh_b5077a7c6a.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_8daee3aab5.mp3 [0.69–2.03s]"
+ },
+ "zh:哇！": {
+  "f": "tai-nguyen/giong/zh_601dafef72_v2.mp3"
+ },
+ "zh:哎呀": {
+  "f": "tai-nguyen/giong/zh_df8b8070da_v2.mp3"
+ },
+ "zh:喜欢。": {
+  "f": "tai-nguyen/giong/zh_4669ca9c8c_v2.mp3"
+ },
+ "zh:喜欢。／不喜欢。": {
+  "f": "tai-nguyen/cp/giong-day/zh_9ad9006379.mp3",
+  "tu": "off/buoi/giong/zh_cd4aca819b.mp3"
+ },
+ "zh:嘴巴": {
+  "f": "tai-nguyen/giong/zh_d7851dda7c_v2.mp3"
+ },
+ "zh:土豆派": {
+  "f": "tai-nguyen/cp/giong-day/zh_8e7286891f.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_f256e009a4.mp3 [2.48–3.14s]"
+ },
+ "zh:圣诞快乐！": {
+  "f": "tai-nguyen/cp/giong/zh_a29c717763.mp3"
+ },
+ "zh:在。": {
+  "f": "tai-nguyen/giong/zh_4c366181fa.mp3"
+ },
+ "zh:在医院工作": {
+  "f": "tai-nguyen/cp/giong-day/zh_af74e443c5.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_p_work_at_a_hospital_zh.mp3"
+ },
+ "zh:在地上": {
+  "f": "tai-nguyen/cp/giong-day/zh_9af9f721e2.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_ca983bf4c2.mp3 [0.19–0.75s]"
+ },
+ "zh:在学校工作": {
+  "f": "tai-nguyen/cp/giong-day/zh_4425c474fd.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_p_work_at_a_school_zh.mp3"
+ },
+ "zh:在我后面": {
+  "f": "tai-nguyen/cp/giong-day/zh_373ec93ee0.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_b0e3587e2c.mp3 [0.37–1.13s]"
+ },
+ "zh:在我旁边": {
+  "f": "tai-nguyen/cp/giong-day/zh_fc70012091.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_a3dfccca9e.mp3 [1.47–2.41s]"
+ },
+ "zh:在桌子上": {
+  "f": "tai-nguyen/cp/giong-day/zh_90a8957ce5.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_1458155cab_v2.mp3"
+ },
+ "zh:在椅子下面": {
+  "f": "tai-nguyen/cp/giong-day/zh_e8405d4c28.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_9a493ae096.mp3 [0.00–2.78s]"
+ },
+ "zh:在沙发和床中间": {
+  "f": "tai-nguyen/cp/giong-day/zh_f180d02272.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_b0be7534ac.mp3 [0.28–1.84s]"
+ },
+ "zh:在盒子上边": {
+  "f": "tai-nguyen/cp/giong-day/zh_74d1b48907.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_d9a3bcd390.mp3 [0.34–1.23s]"
+ },
+ "zh:在饭店工作": {
+  "f": "tai-nguyen/cp/giong-day/zh_f5fe3898ad.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d2_p_work_at_a_restaurant_zh.mp3"
+ },
+ "zh:坐摩托车": {
+  "f": "tai-nguyen/cp/giong-day/zh_4086d90003.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d3_nl4_tf6_zh.mp3"
+ },
+ "zh:坐汽车": {
+  "f": "tai-nguyen/cp/giong-day/zh_fcca4fce04.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d4_qb4_l2_zh.mp3 [0.55–1.94s]"
+ },
+ "zh:坐火车": {
+  "f": "tai-nguyen/cp/giong-day/zh_4e226e1740.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d2_p_take_a_train_zh.mp3"
+ },
+ "zh:坐飞机": {
+  "f": "tai-nguyen/cp/giong-day/zh_7710cc4cf2.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_p_take_a_plane_zh.mp3"
+ },
+ "zh:天鹅很漂亮。": {
+  "f": "tai-nguyen/cp/giong-day/zh_94ad524e9f.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_24ca0cabfd.mp3 [1.93–3.36s]"
+ },
+ "zh:好！": {
+  "f": "tai-nguyen/cp/giong-day/zh_e5c24b2c9d.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_0b0589be2e_v2.mp3"
+ },
+ "zh:妈妈怎么去学校？": {
+  "f": "tai-nguyen/cp/giong-day/zh_2ca3db7d76.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d5_story_q_zh_example.mp3"
+ },
+ "zh:它是什么动物？": {
+  "f": "tai-nguyen/cp/giong-day/zh_fc1a75f4a1.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_171834a63a.mp3 [5.51–6.60s]"
+ },
+ "zh:对不起！": {
+  "f": "tai-nguyen/giong/zh_a215444271_v2.mp3"
+ },
+ "zh:小": {
+  "f": "tai-nguyen/cp/giong-day/zh_2a88057a50.mp3",
+  "tu": "canopy/tai-nguyen/giong/zh_a2d0951483.mp3 [0.00–0.68s]"
+ },
+ "zh:小熊在哪儿？": {
+  "f": "tai-nguyen/cp/giong-day/zh_08d5efdfa3.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_7e8984aa53.mp3 [1.63–2.93s]"
+ },
+ "zh:小狗": {
+  "f": "tai-nguyen/giong/zh_a2d0951483.mp3"
+ },
+ "zh:小鸭子很高兴。": {
+  "f": "tai-nguyen/cp/giong-day/zh_60d4745dd0.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_2db9a73deb.mp3 [3.66–4.77s]"
+ },
+ "zh:山上": {
+  "f": "tai-nguyen/cp/giong/zh_6f9d44508c.mp3"
+ },
+ "zh:帽子": {
+  "f": "tai-nguyen/giong/zh_9bd31e7e64_v2.mp3"
+ },
+ "zh:床下面": {
+  "f": "tai-nguyen/cp/giong-day/zh_4aeec97ba9.mp3",
+  "tu": "off/buoi/giong/zh_193bb0e7cf.mp3"
+ },
+ "zh:开车": {
+  "f": "tai-nguyen/cp/giong-day/zh_b668611747.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d1_p_drive_a_car_zh.mp3"
+ },
+ "zh:开车去上班": {
+  "f": "tai-nguyen/cp/giong-day/zh_1e228d3753.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_40d56f77ec.mp3 [0.22–1.29s]"
+ },
+ "zh:开门": {
+  "f": "tai-nguyen/cp/giong-day/zh_9c1c4065e8.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_9c1c4065e8_v2.mp3"
+ },
+ "zh:弹钢琴": {
+  "f": "tai-nguyen/cp/giong-day/zh_70128a97ff.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_b65c36f2c2.mp3 [2.24–3.01s]"
+ },
+ "zh:彩虹": {
+  "f": "tai-nguyen/giong/zh_a4a918d769_v2.mp3"
+ },
+ "zh:很冷。": {
+  "f": "tai-nguyen/cp/giong-day/zh_a53985d098.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_a53985d098_v2.mp3"
+ },
+ "zh:很冷！": {
+  "f": "tai-nguyen/cp/giong-day/zh_8bb094a0bc.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_a53985d098_v2.mp3"
+ },
+ "zh:很多": {
+  "f": "tai-nguyen/cp/giong-day/zh_78debee046.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_78debee046_v2.mp3"
+ },
+ "zh:很好！": {
+  "f": "tai-nguyen/cp/giong-day/zh_ab7a23afa9.mp3"
+ },
+ "zh:很热。": {
+  "f": "tai-nguyen/cp/giong-day/zh_7880d42da1.mp3",
+  "tu": "off/buoi/giong/zh_6bf8abae18.mp3"
+ },
+ "zh:我不喜欢唱歌。": {
+  "f": "tai-nguyen/cp/giong-day/zh_36af71590b.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_57115897c5.mp3 [0.00–1.25s]"
+ },
+ "zh:我们一起喝茶。": {
+  "f": "tai-nguyen/cp/giong-day/zh_7247388a76.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_0a81ca8b17.mp3 [0.00–1.28s]"
+ },
+ "zh:我们坐公共汽车去饭店。": {
+  "f": "tai-nguyen/cp/giong-day/zh_1ac48c5b2c.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_0428b2d004.mp3 [3.79–6.04s]"
+ },
+ "zh:我六岁。": {
+  "f": "tai-nguyen/giong/zh_94cd0d2105_v2.mp3"
+ },
+ "zh:我可以摘花吗？": {
+  "f": "tai-nguyen/cp/giong-day/zh_8c243bc37a.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_dea283c440.mp3 [0.00–1.27s]"
+ },
+ "zh:我坐公共汽车去动物园。": {
+  "f": "tai-nguyen/cp/giong-day/zh_8c63fa854d.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_806bd3e784.mp3 [5.12–7.00s]"
+ },
+ "zh:我妈妈是老师。": {
+  "f": "tai-nguyen/cp/giong-day/zh_90adff8b6e.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v2_d5_story_s05_zh.mp3"
+ },
+ "zh:我妹妹": {
+  "f": "tai-nguyen/cp/giong-day/zh_1c5ac41fa8.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/little-seed/audio/ls_bong_zh_022.mp3"
+ },
+ "zh:我很好，谢谢！": {
+  "f": "tai-nguyen/cp/giong/zh_feb046f45c.mp3"
+ },
+ "zh:我想吃面条。": {
+  "f": "tai-nguyen/cp/giong-day/zh_6ed0523dbe.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_0a20c29b1e.mp3 [3.75–4.88s]"
+ },
+ "zh:我爱我的工作": {
+  "f": "tai-nguyen/cp/giong/zh_a1c52c359b.mp3"
+ },
+ "zh:我爸爸是司机。": {
+  "f": "tai-nguyen/cp/giong-day/zh_5cbe20a582.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d5_story_s01_zh.mp3"
+ },
+ "zh:我饿了！": {
+  "f": "tai-nguyen/cp/giong-day/zh_2efe80dfc9.mp3",
+  "tu": "off/buoi/giong/zh_2efe80dfc9.mp3"
+ },
+ "zh:我骑自行车去公园。": {
+  "f": "tai-nguyen/cp/giong-day/zh_04e93dbaef.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v3_d5_nl3_c2_opt_c_zh.mp3"
+ },
+ "zh:打扫谷仓": {
+  "f": "tai-nguyen/cp/giong-day/zh_0f3f7747ed.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_f1392a0e07.mp3 [0.45–1.35s]"
+ },
+ "zh:打篮球": {
+  "f": "tai-nguyen/cp/giong-day/zh_86c313c436.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_89c7794431.mp3 [0.13–0.72s]"
+ },
+ "zh:打羽毛球": {
+  "f": "tai-nguyen/cp/giong-day/zh_4f8b41f397.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_e3dd80c3c2.mp3 [3.40–4.44s]"
+ },
+ "zh:接球！": {
+  "f": "tai-nguyen/cp/giong/zh_8d6f3b3fe8.mp3"
+ },
+ "zh:摘。": {
+  "f": "tai-nguyen/cp/giong/zh_1699ef5c51.mp3"
+ },
+ "zh:新年好！": {
+  "f": "tai-nguyen/cp/giong/zh_c8fa09b925.mp3"
+ },
+ "zh:新衣服": {
+  "f": "tai-nguyen/cp/giong-day/zh_af42f35ed5.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_1357e402e9.mp3 [0.00–1.16s]"
+ },
+ "zh:早上好": {
+  "f": "tai-nguyen/cp/giong-day/zh_93ff77f9c5.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_2b0ca47e0b_v2.mp3"
+ },
+ "zh:明天四号。": {
+  "f": "tai-nguyen/cp/giong-day/zh_a98f7a7aa9.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_1b5f785c77.mp3 [0.57–1.28s]"
+ },
+ "zh:明天早上": {
+  "f": "tai-nguyen/cp/giong-day/zh_98f34c759b.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_aadbb0ac98.mp3 [2.43–3.26s]"
+ },
+ "zh:星期一。": {
+  "f": "tai-nguyen/cp/giong/zh_2a7f3079d6.mp3"
+ },
+ "zh:星期六你去哪儿？": {
+  "f": "tai-nguyen/cp/giong-day/zh_2983cadd19.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d6_qb1_l1_zh.mp3"
+ },
+ "zh:昨天二号": {
+  "f": "tai-nguyen/cp/giong/zh_6173abfde9.mp3"
+ },
+ "zh:是": {
+  "f": "tai-nguyen/giong/zh_29ce84191c_v2.mp3"
+ },
+ "zh:是。": {
+  "f": "tai-nguyen/giong/zh_29ce84191c_v2.mp3"
+ },
+ "zh:是蓝色。": {
+  "f": "tai-nguyen/cp/giong-day/zh_ade9efdb84.mp3",
+  "tu": "off/buoi/giong/zh_fd30bfc043.mp3"
+ },
+ "zh:晚安！": {
+  "f": "tai-nguyen/cp/giong-day/zh_29bac3af96.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_29bac3af96.mp3"
+ },
+ "zh:晴天。": {
+  "f": "tai-nguyen/giong/zh_4044673f40_v2.mp3"
+ },
+ "zh:最喜欢的": {
+  "f": "tai-nguyen/cp/giong-day/zh_7dc99dc5de.mp3",
+  "tu": "off/buoi/giong/zh_7dc99dc5de.mp3"
+ },
+ "zh:有。": {
+  "f": "tai-nguyen/giong/zh_2afa08e68c_v2.mp3"
+ },
+ "zh:桌子下面": {
+  "f": "tai-nguyen/cp/giong-day/zh_634cf84bcd.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_634cf84bcd_v2.mp3"
+ },
+ "zh:汉堡": {
+  "f": "tai-nguyen/giong/zh_2c9506852b_v2.mp3"
+ },
+ "zh:没关系！": {
+  "f": "tai-nguyen/cp/giong/zh_5205f34f99.mp3"
+ },
+ "zh:没有。": {
+  "f": "tai-nguyen/cp/giong/zh_eab416ceac.mp3"
+ },
+ "zh:然后去公园。": {
+  "f": "tai-nguyen/cp/giong-day/zh_32041980d5.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_e600f01b5a.mp3 [1.21–2.14s]"
+ },
+ "zh:爱。": {
+  "f": "tai-nguyen/giong/zh_72cd0245fe_v2.mp3"
+ },
+ "zh:猕猴桃": {
+  "f": "tai-nguyen/cp/giong-day/zh_751bd5517d.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_97efdeaf58_v2.mp3 [1.94–3.21s]"
+ },
+ "zh:球在哪儿？": {
+  "f": "tai-nguyen/giong/zh_4b108e031d_v2.mp3"
+ },
+ "zh:生日快乐！": {
+  "f": "tai-nguyen/cp/giong/zh_6ef39b96d2.mp3"
+ },
+ "zh:生气。": {
+  "f": "tai-nguyen/giong/zh_a612af341c_v2.mp3"
+ },
+ "zh:看动物": {
+  "f": "tai-nguyen/cp/giong-day/zh_835b7f6efb.mp3",
+  "tu": "goc/xem-truoc/tai-nguyen/canopy/audio/cn_v1_d2_p_see_animals_zh.mp3"
+ },
+ "zh:真": {
+  "f": "tai-nguyen/cp/giong-day/zh_f16b26657a.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_f16b26657a_v2.mp3"
+ },
+ "zh:眼睛": {
+  "f": "tai-nguyen/cp/giong-day/zh_cdad684327.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_cdad684327_v2.mp3"
+ },
+ "zh:穿过树林": {
+  "f": "tai-nguyen/cp/giong-day/zh_2f416878db.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_a010831a21.mp3 [3.80–4.88s]"
+ },
+ "zh:糖": {
+  "f": "tai-nguyen/cp/giong-day/zh_ae09639e4f.mp3",
+  "tu": "off/buoi/giong/zh_ae09639e4f.mp3"
+ },
+ "zh:绿色": {
+  "f": "tai-nguyen/giong/zh_1d3ef2bb16_v2.mp3"
+ },
+ "zh:谁开门？": {
+  "f": "tai-nguyen/cp/giong-day/zh_b4608b5928.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_b4608b5928_v2.mp3"
+ },
+ "zh:谢谢爷爷！": {
+  "f": "tai-nguyen/cp/giong/zh_49c9949e7a.mp3"
+ },
+ "zh:走路去上学": {
+  "f": "tai-nguyen/cp/giong-day/zh_41e3775d16.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_87187d3a0d.mp3 [1.04–2.32s]"
+ },
+ "zh:走进公园": {
+  "f": "tai-nguyen/cp/giong-day/zh_a46b319d0e.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_0938df9bbe.mp3 [1.20–2.04s]"
+ },
+ "zh:踢足球": {
+  "f": "tai-nguyen/cp/giong-day/zh_f24675707b.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_e02f795773.mp3 [1.13–1.84s]"
+ },
+ "zh:这是什么颜色？": {
+  "f": "tai-nguyen/giong/zh_7ba9cf40a7.mp3"
+ },
+ "zh:这是什么？": {
+  "f": "tai-nguyen/giong/zh_5dc3d6c93c_v2.mp3"
+ },
+ "zh:这是谁的？": {
+  "f": "tai-nguyen/cp/giong-day/zh_9cb5c80824.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_d8734a8007.mp3 [0.00–0.62s]"
+ },
+ "zh:长尾巴": {
+  "f": "tai-nguyen/cp/giong-day/zh_29fc3d6ee0.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_d1f352676c.mp3 [0.61–2.27s]"
+ },
+ "zh:长脖子": {
+  "f": "tai-nguyen/cp/giong-day/zh_359bc20e3b.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_a8a5ea0e09.mp3 [0.95–1.81s]"
+ },
+ "zh:长颈鹿有长脖子。": {
+  "f": "tai-nguyen/cp/giong-day/zh_64acd69e64.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_a8a5ea0e09.mp3 [0.00–1.81s]"
+ },
+ "zh:长鼻子": {
+  "f": "tai-nguyen/cp/giong-day/zh_9123770c42.mp3",
+  "tu": "canopy/tai-nguyen/cp/giong/zh_9bbc2a4b67.mp3 [0.77–1.74s]"
+ },
+ "zh:香肠": {
+  "f": "tai-nguyen/cp/giong/zh_4a8f4e9a93.mp3"
+ },
+ "zh:高兴": {
+  "f": "tai-nguyen/giong/zh_0402414099_v2.mp3"
+ },
+ "zh:鱼": {
+  "f": "tai-nguyen/giong/zh_c2e01eb934_v2.mp3"
+ },
+ "zh:黑": {
+  "f": "tai-nguyen/cp/giong-day/zh_c502496a5c.mp3",
+  "tu": "goc/seedling/tai-nguyen/giong/zh_c502496a5c_v2.mp3"
  }
 }

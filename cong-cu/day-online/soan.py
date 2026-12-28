@@ -26,9 +26,11 @@ def P(s, tu=False, anh=False):
     img = ''
     if '@' in s: s, img = s.rsplit('@', 1)
     o = {'en': '', 'zh': ''}
-    for x in s.split('|'):
-        x = x.strip()
-        if x: o['zh' if cjk(x) else 'en'] = x
+    H = [x.strip() for x in s.split('|')]
+    if len(H) == 2 and cjk(H[0]) and cjk(H[1]) and re.search('[a-z]{2}', H[0]): o['en'], o['zh'] = H   # tiếng Anh có chêm chữ Hán
+    else:
+        for x in H:
+            if x: o['zh' if cjk(x) else 'en'] = x
     if o['en'] in TEN and tu: img = img or f"nhan-vat/kids_{TEN[o['en']]}_a"
     c = tra(o['en']) if (tu or anh) and o['en'] else {}
     if tu and not o['zh'] and '|' not in s: o['zh'] = c.get('zh', '')

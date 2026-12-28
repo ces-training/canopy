@@ -1,6 +1,6 @@
 # Web dạy trên lớp online · Canopy 60 buổi
 
-Link: `day-online/` (danh sách buổi), `day-online/?b=3` (mở thẳng buổi 3). Đã có buổi 3–6 (Unit 1), mẫu chờ chị Duyên duyệt trước khi làm tiếp.
+Link: `day-online/` (danh sách buổi), `day-online/?b=3` (mở thẳng buổi 3). Đủ 60 buổi: buổi 3–6 soạn tay trong `bai/`; các buổi còn lại sinh từ bản soạn gọn (xem “Soạn nhanh”).
 
 ## Nguyên tắc
 1. **Con đã học 2 ngày web trước buổi**, nên trên lớp không giảng lại web: con dùng tiếng với cô và với bạn.
@@ -51,6 +51,13 @@ Làm bài mới: 1) hat.py; 2) viết `phim/<mã>.js` và danh sách tiếng đ�
 
 ## Dữ liệu
 Tất cả lưu trong trình duyệt máy cô (`cday-…`): tên con, vị trí trang, ảnh và trang cô thêm. Chưa gửi sao về máy chủ.
+
+## Soạn nhanh (28/12/2026)
+- Bản soạn từng buổi: `cong-cu/day-online/soan/uNN.py` (mỗi buổi một lệnh `B(...)`: câu hỏi, câu mẫu, bẫy, vận động, trò nói, 5 câu hỏi truyện). Nghĩa, tranh, câu mẫu cho từ khó vẽ, bài hát thêm, bìa: `soan/tu_bo_sung.py`. SỬA Ở ĐÂY, đừng sửa `bai/bNN.js` của buổi 1–2, 7–60.
+- Dựng lại: `node cong-cu/day-online/bo_do.js khung60.json bodo.json` (gom từ, truyện, video của web 120 ngày) → `python3 cong-cu/day-online/soan.py bodo.json [số buổi]` → `dung.py` → `thu.js`. `soan.py` tự báo buổi lệch 60 phút, thiếu 5 câu hỏi, thiếu tranh, thiếu tiếng Trung; mọi từ của khung chưa có thẻ thì tự thêm vào cuối trang từ vựng.
+- Tranh truyện ghép từ nhân vật và tranh từ (`gh`), 0 đồng. Tranh vị trí (gấu trong hộp, mèo trên cây…): `ghep_tranh.py`.
+- `thu.js`: `BUOI=7,8` chọn buổi, `NHANH=1` không đợi nét chữ, `LOAI=tv,story` chỉ chụp loại trang đó.
+- Chữ dài quá khung thì `vua()` trong `day.js` tự thu nhỏ.
 
 ## Thêm buổi
 - Soạn `bai/bNN.js` (xem `b03.js`; loại trang ở `man.js`), thêm `<script>` vào `index.html`, đổi `?v=`.
