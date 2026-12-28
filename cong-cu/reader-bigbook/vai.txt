@@ -1,0 +1,43 @@
+# Người nói cho từng câu trong ngoặc kép, theo thứ tự trong trang. trang:mã. Ngoài ngoặc kép là người kể (H).
+# B Bông L Leo A Anna X Xiaomei M mẹ D bố G ông N bà T thầy Nam O anh trai P cún Z mèo K cả nhóm C đầu bếp/bố Leo W cô bán bánh Y chú, bác tài, phục vụ S con vật khác J bà của Xiaomei
+T01 1:B 2:G 3:G 4:B 5:G 6:B 7:G 8:B 9:G 11:B 12:G
+U1R1 6:BP 8:BZ 10:B 11:D
+U1R2 2:L 3:L 4:L 5:L 6:L 7:A 8:L 9:L 10:T 11:T 12:TL
+U2R1 1:L 2:L 3:L 4:WW 5:L 6:WW 7:L 9:L 10:L 11:W 12:L
+U2R2 2:AL 3:AB 4:AX 5:A 6:A 7:A 8:K 9:K 10:X 12:L
+U2BB 2:T 3:A 4:T 5:B 6:T 7:L 8:T 9:X 10:K 11:T 12:K 13:K
+U3R1 2:B 3:BM 4:D 5:BG 6:O 8:P 9:D 10:O 11:M
+U3R2 6:B 11:B 12:Z
+U3BB 2:K 3:T 4:K 5:T 6:K 7:T 8:K 9:T 10:K 11:T 13:T
+U4R1 2:B 3:BM 4:BD 5:BN 9:G 10:B
+U4R2 2:A 4:A 6:A 8:A 9:A 11:A 12:A
+U4BB 2:B 3:L 4:B 5:A 6:B 7:X 8:B 9:T 10:B 11:P 12:K 13:B
+U5R1 2:BN 4:BN 6:BN 8:B 12:N
+U5R2 4:L 5:L 6:L 7:L 8:L 10:L 11:T
+U5BB 2:B 3:L 4:B 5:X 6:B 7:A 8:B 9:T 11:B 12:K
+U7R1 1:L 2:L 3:L 4:L 7:Y 9:L 11:T 12:T
+U7R2 10:B 12:G
+U7BB 12:L
+U8R1 2:T 3:L 4:A 5:X 6:B 7:LA 8:XB 9:T 12:K
+U8R2 3:Y 4:Y 5:Y 6:Y 10:Y 12:L
+U8BB 13:L
+U9R1 2:L 3:B 4:L 6:G 9:B 10:L 11:G 12:BS
+U9R2 2:S 3:S 4:S 5:SS 9:S 10:B 12:S
+U9BB 2:B 3:S 4:B 5:S 6:B 7:S 8:B 9:S 11:S 12:SG
+U10R1 2:L 3:B 4:L 5:B 6:L 7:B 8:L 10:S 11:B 12:L
+U10R2 2:Z 3:D 6:Z 7:Z 8:Z 10:Z 11:Z 12:Z
+U10BB 2:B 3:L 4:B 5:A 6:A 7:X 8:L 9:B 10:B 11:T 12:B 13:T
+U11R1 5:B 6:B 7:B 9:P 10:O 12:MM
+U11R2 1:B 2:B 3:B 4:B 5:B 6:M 9:B 10:M 12:B
+U11BB 2:T 4:T 6:T 8:T 10:T 12:T 13:R
+U12R1 2:AL 3:L 4:A 5:L 6:X 7:L 8:G 9:LK 11:C 12:C
+U12R2 1:YL 2:Y 6:L 7:X 9:P 11:L 12:Y
+U12BB 2:B 3:N 4:B 5:G 6:B 7:D 8:B 9:M 10:BN 11:D 12:M
+T10 2:BD 3:B 4:K 5:K 6:NN 7:D 8:N 11:B 12:BD
+T19 2:BN 3:BN 4:BN 5:N 7:BN 8:BN 9:N 10:B 12:N
+T28 9:SB 10:B 11:G 12:B
+T29 2:X 3:X 4:B 5:B 6:L 7:L 8:A 10:A 11:B
+T30 1:K 2:X 3:X 8:L 9:J 10:L 11:L 12:JL
+U6R1 9:MM 12:M
+U6R2 2:D 4:D 6:M 8:G 10:SB 11:T 12:TB
+U6BB 12:K
