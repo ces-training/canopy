@@ -81,7 +81,10 @@ def cat(x):
             while j<m and(on[j] or (j+9<m and on[j:j+9].any())): j+=1
             S.append((i,j));i=j
         else:i+=1
-    while len(S)>1 and S[-1][1]-S[-1][0]<26 and S[-1][1]>=m-8 and S[-1][0]-S[-2][1]>5: S.pop()   # mẩu ngắn sát đuôi tệp
+    while len(S)>1 and S[-1][1]-S[-1][0]<26 and S[-1][1]>=m-8 and S[-1][0]-S[-2][1]>5:   # mẩu ngắn sát đuôi tệp: chỉ bỏ khi rất ngắn hoặc rất nhỏ, kẻo mất chữ cuối (是！, 咚！, âm t của short)
+        p,r=S[-1];h=e[p:r].max()-e.max()
+        if r-p<=3 or h<-30 or(p-S[-2][1]>=20 and h<-22): S.pop()
+        else: break
     if not S: return x
     y=x[max(0,S[0][0]*n-1200):min(len(x),S[-1][1]*n+1600)].copy();y[:200]*=np.linspace(0,1,200);y[-900:]*=np.linspace(1,0,900);return y
 def loc(x,af): return np.frombuffer(subprocess.run(['ffmpeg','-v','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',af,'-f','f32le','-ac','1','-ar',str(SR),'-'],input=x.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).copy()
