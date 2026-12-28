@@ -27,7 +27,7 @@ NG={ # mô tả cố định, chèn nguyên văn vào từng ô
 'GIRL_BED':"a little girl of about five with short black hair and a fringe in a light yellow hospital gown",
 'OLD_LADY':"one old woman with curly white hair in a pink cardigan"}
 TEP={'BONG':'kids_bong','MUM':'fam_bong_me','DAD':'fam_bong_bo','GRANDPA':'fam_bong_ong','NAM':'cp/','CHEF':"leo",'PUPPY':'pets_cun_dung'}
-goc=lambda k:os.path.join(H,'..','tranh-truyen','goc','tr_%s-%s.webp'%(k.split('/')[0].replace('.','_'),k[-1]))
+goc=lambda k:f'{LV}/{k}.png' if k[:2]=='o/' else os.path.join(H,'..','tranh-truyen','goc','tr_%s-%s.webp'%(k.split('/')[0].replace('.','_'),k[-1]))
 def doc(f):
     T={};k=None
     for l in open(f,encoding='utf8'):
@@ -57,16 +57,17 @@ def to_canh(ks,ra):
     B.save(ra,quality=92)
 TA={'BONG':'the ponytail girl','MUM':'the woman with long black hair','DAD':'the man with square glasses','GRANDPA':'the old man','NAM':'the young teacher','CHEF':'the blond man with a beard (head only)','PUPPY':'the puppy'}
 def lenh(t):
-    o=t['o'];assert len(o)==16,len(o);ds=nguoi(o)
+    o=t['o'];n=round(len(o)**.5);assert n*n==len(o) and n in(2,4),len(o);ds=nguoi(o)
     s=("A 4x4 grid of 16 separate children's picture-book illustrations on one square sheet, 4 rows and 4 columns, separated by thin plain white gutters, no borders and no frames, every panel a square of the same size. "
     "Two reference images are attached. Reference image one is the character sheet. From left to right it shows "+', '.join(TA[n] for n in ds)+". Copy their faces, hair, skin colour, body shape and clothes exactly. "
     "Reference image two shows six finished pictures from the same book series. Copy their drawing style exactly, the clean dark outline, the flat bright colours, the soft simple shading, the face style, the head size and the amount of background detail, and reuse their places. Do not copy their people into other panels. "
     "Every person and animal looks the same in all 16 panels. Draw exactly the people and animals named in the panel, each one once, and nobody else. The number at the end of each panel description is the exact total. "
     "Every person has two arms, two hands with five fingers and two legs. The puppy has four legs and one tail. Every duck has two wings and two legs. "
-    "Every panel is one complete scene with a full background, seen from a medium distance, with the main characters large, whole and near the middle, and never cut by the edge of the panel. Panels that name the same place show the same room, the same furniture and the same colours. "
+    "Every panel is one complete scene with a full background, seen from a medium distance, with the main characters large, whole and near the middle, and never cut by the edge of the panel. Read each panel description to the end and show its own action, its own objects and its own faces, even when two panels share a place. Eyes are open unless the panel says asleep. Panels that name the same place show the same room, the same furniture and the same colours. "
     "No text, no letters, no numbers, no speech bubbles, no question marks and no panel numbers anywhere. All signs, books, papers, boards and badges are blank. ")
+    if n==2: s=s.replace('A 4x4 grid of 16','A 2x2 grid of 4').replace('4 rows and 4 columns','2 rows and 2 columns').replace('all 16 panels','all 4 panels')
     for i,(k,x) in enumerate(o):
-        s+='Panel %d (row %d, column %d): %s '%(i+1,i//4+1,i%4+1,re.sub(r'\{(\w+)\}',lambda m:NG[m[1]],x))
+        s+='Panel %d (row %d, column %d): %s '%(i+1,i//n+1,i%n+1,re.sub(r'\{(\w+)\}',lambda m:NG[m[1]],x))
     return re.sub(r'(\. )([a-z])',lambda m:m[1]+m[2].upper(),s).strip()
 def dung(f):
     J={}
@@ -77,11 +78,12 @@ def dung(f):
     p=f'{LV}/to.json';C=json.load(open(p)) if os.path.exists(p) else {};C.update(J);json.dump(C,open(p,'w'))
 def so(): p=f'{H}/chi-tieu.json';return json.load(open(p)) if os.path.exists(p) else []
 def gui(ds):
-    if sum(x['usd_uoc_tinh'] for x in so())+GIA*len(ds)>TRAN: sys.exit('Vượt trần chi, dừng')
+    co=os.environ.get('CO','4K');gia={('gemini-nano-banana-2.1','2K'):.0252,('gemini-3.1-flash-image','2K'):.05}.get((MODEL,co),GIA)
+    if sum(x['usd_uoc_tinh'] for x in so())+gia*len(ds)>TRAN: sys.exit('Vượt trần chi, dừng')
     anh=lambda f:{'inlineData':{'mimeType':'image/jpeg','data':base64.b64encode(open(f,'rb').read()).decode()}}
-    R=[{'request':{'contents':[{'role':'user','parts':[anh(f'{LV}/nguoi-{k}.jpg'),anh(f'{LV}/canh-{k}.jpg'),{'text':open(f'{LV}/lenh-{k}.txt').read()}]}],'generationConfig':{'responseModalities':['IMAGE'],'imageConfig':{'aspectRatio':'1:1','imageSize':'4K'}}},'metadata':{'key':k}} for k in ds]
+    R=[{'request':{'contents':[{'role':'user','parts':[anh(f'{LV}/nguoi-{k}.jpg'),anh(f'{LV}/canh-{k}.jpg'),{'text':open(f'{LV}/lenh-{k}.txt').read()}]}],'generationConfig':{'responseModalities':['IMAGE'],'imageConfig':{'aspectRatio':'1:1','imageSize':co}}},'metadata':{'key':k}} for k in ds]
     r=V.goi('POST',f'models/{MODEL}:batchGenerateContent',{'batch':{'display_name':'canopy-sach-'+'-'.join(ds),'input_config':{'requests':{'requests':R}}}})
-    json.dump(so()+[{'t':time.strftime('%d/%m %H:%M'),'viec':f'{MODEL} lô tờ '+' '.join(ds),'usd_uoc_tinh':GIA*len(ds)}],open(f'{H}/chi-tieu.json','w'),ensure_ascii=False,indent=1)
+    json.dump(so()+[{'t':time.strftime('%d/%m %H:%M'),'viec':f'{MODEL} lô tờ '+' '.join(ds),'usd_uoc_tinh':round(gia*len(ds),4)}],open(f'{H}/chi-tieu.json','w'),ensure_ascii=False,indent=1)
     p=f'{LV}/lo.json';L=json.load(open(p)) if os.path.exists(p) else {};L[r['name']]=ds;json.dump(L,open(p,'w'));print(r['name'],ds)
 if __name__=='__main__':
     v,d=(sys.argv+[''])[1],sys.argv[2:]
