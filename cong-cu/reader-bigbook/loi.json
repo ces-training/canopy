@@ -1,0 +1,3945 @@
+[
+ {
+  "k": "T01",
+  "b": 2,
+  "loai": "Reader tuần 1 (ôn Seedling)",
+  "en": "Where Are My Glasses?",
+  "zh": "我的眼镜在哪儿？",
+  "g": [
+   "Ông không thấy kính nên nhìn gì cũng ra thứ khác. Hoá ra kính ở trên đầu ông.",
+   "Con đeo kính giấy, nhìn đồ trong nhà rồi nói sai cho bố mẹ sửa: \"No! It's a…\""
+  ],
+  "p": [
+   [
+    "\"Good morning, Grandpa!\" says Bông.",
+    "“爷爷，早上好！”Bông说。",
+    "Phòng khách buổi sáng. Kính nằm trên đầu ông, vẽ rõ nhưng nhỏ để con tự phát hiện."
+   ],
+   [
+    "\"Where are my glasses?\" says Grandpa.",
+    "“我的眼镜在哪儿？”爷爷说。",
+    "Ông lục ghế, nheo mắt."
+   ],
+   [
+    "\"Look! A white dog!\" says Grandpa.",
+    "“看！一只白色的狗！”爷爷说。",
+    "Ông chỉ một cục trắng mờ mờ."
+   ],
+   [
+    "\"No, Grandpa! It's my cat!\"",
+    "“不是，爷爷！是我的猫！”",
+    "Mèo con phồng má, dỗi."
+   ],
+   [
+    "\"Look! A long blue snake!\"",
+    "“看！一条蓝色的长蛇！”",
+    "Ông nhảy lên ghế."
+   ],
+   [
+    "\"No, Grandpa! It's my scarf!\"",
+    "“不是，爷爷！是我的围巾！”",
+    "Bông quàng khăn xanh vào cổ, cười."
+   ],
+   [
+    "\"Look! Two big brown fish!\"",
+    "“看！两条棕色的大鱼！”",
+    "Ông ngó xuống gầm bàn."
+   ],
+   [
+    "\"No, Grandpa! They are your shoes!\"",
+    "“不是，爷爷！是你的鞋！”",
+    "Bông bịt mũi, giơ đôi giày."
+   ],
+   [
+    "\"Oh no! I can't see!\" Grandpa is sad.",
+    "“哎呀！我看不见！”爷爷很难过。",
+    "Ông ngồi xuống, ôm đầu, tay sắp chạm vào kính."
+   ],
+   [
+    "Bông looks at Grandpa. Ha ha ha!",
+    "Bông看爷爷。哈哈哈！",
+    "Bông ôm bụng cười, mèo cũng nhìn lên đầu ông."
+   ],
+   [
+    "\"Your glasses are on your head!\"",
+    "“你的眼镜在你的头上！”",
+    "Bông chỉ lên. Ông sờ đầu."
+   ],
+   [
+    "\"Now I can see my happy girl!\"",
+    "“现在我看见了，我快乐的小女孩！”",
+    "Ông đeo kính, ôm Bông. Mèo đang đội khăn xanh."
+   ]
+  ],
+  "nE": 71,
+  "lo": 7,
+  "moi": [
+   "bông"
+  ],
+  "som": [
+   "snake"
+  ],
+  "tpy": "Wǒ de yǎnjìng zài nǎr?",
+  "py": [
+   "“Yéye, zǎoshang hǎo!” Bông shuō.",
+   "“Wǒ de yǎnjìng zài nǎr?” Yéye shuō.",
+   "“Kàn! Yì zhī báisè de gǒu!” Yéye shuō.",
+   "“Bú shì, yéye! Shì wǒ de māo!”",
+   "“Kàn! Yì tiáo lánsè de cháng shé!”",
+   "“Bú shì, yéye! Shì wǒ de wéijīn!”",
+   "“Kàn! Liǎng tiáo zōngsè de dà yú!”",
+   "“Bú shì, yéye! Shì nǐ de xié!”",
+   "“Āiyā! Wǒ kànbujiàn!” Yéye hěn nánguò.",
+   "Bông kàn yéye. Hā hā hā!",
+   "“Nǐ de yǎnjìng zài nǐ de tóu shang!”",
+   "“Xiànzài wǒ kànjiàn le, wǒ kuàilè de xiǎo nǚhái!”"
+  ]
+ },
+ {
+  "k": "U1R1",
+  "b": 4,
+  "loai": "Reader tuần 1",
+  "en": "Seven Cakes",
+  "zh": "七个蛋糕",
+  "g": [
+   "Bánh thứ Năm, thứ Sáu biến mất. Thủ phạm không phải cún, không phải mèo mà là bố.",
+   "Con vẽ bảy chiếc bánh, viết tên ngày lên từng chiếc, mỗi ngày tô một chiếc."
+  ],
+  "p": [
+   [
+    "There are seven days in a week. Mom has seven cakes.",
+    "一个星期有七天。妈妈有七个蛋糕。",
+    "Bảy bánh nhỏ xếp hàng, mỗi bánh một màu."
+   ],
+   [
+    "It's Monday. Bông eats the Monday cake.",
+    "今天星期一。Bông吃星期一的蛋糕。",
+    "Bông ăn bánh đỏ. Bóng ai đó sau cửa."
+   ],
+   [
+    "It's Tuesday. Bông eats the Tuesday cake.",
+    "今天星期二。Bông吃星期二的蛋糕。",
+    "Bánh cam. Bóng người lại gần hơn."
+   ],
+   [
+    "It's Wednesday. Bông eats the Wednesday cake.",
+    "今天星期三。Bông吃星期三的蛋糕。",
+    "Bánh vàng. Thấy một chiếc dép của bố."
+   ],
+   [
+    "It's Thursday. Where is the Thursday cake?",
+    "今天星期四。星期四的蛋糕在哪儿？",
+    "Đĩa trống, chỉ còn vụn bánh xanh lá."
+   ],
+   [
+    "\"Is it you, Puppy?\" \"Woof! No!\"",
+    "“是你吗，小狗？”“汪！不是！”",
+    "Cún lắc đầu, mặt oan."
+   ],
+   [
+    "It's Friday. Where is the Friday cake?",
+    "今天星期五。星期五的蛋糕在哪儿？",
+    "Lại vụn bánh, lần này xanh dương, rơi thành đường."
+   ],
+   [
+    "\"Is it you, Kitten?\" \"Meow! No!\"",
+    "“是你吗，小猫？”“喵！不是！”",
+    "Mèo giơ hai chân sạch."
+   ],
+   [
+    "It's Saturday. Shh! Bông is under the table.",
+    "今天星期六。嘘！Bông在桌子下面。",
+    "Đêm, Bông, cún và mèo cùng nấp, mắt sáng."
+   ],
+   [
+    "\"Dad! It's you!\"",
+    "“爸爸！是你！”",
+    "Đèn bật. Bố mặc đồ ngủ, miệng tím vì bánh."
+   ],
+   [
+    "\"Sorry! I like cakes, too!\"",
+    "“对不起！我也喜欢吃蛋糕！”",
+    "Bố gãi đầu, cả nhà cười."
+   ],
+   [
+    "It's Sunday. Dad has a very big cake for everyone!",
+    "今天星期天。爸爸有一个很大的蛋糕，给大家吃！",
+    "Bánh cao hơn Bông, bảy tầng bảy màu."
+   ]
+  ],
+  "nE": 84,
+  "lo": 8,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Qī ge dàngāo",
+  "py": [
+   "Yí ge xīngqī yǒu qī tiān. Māma yǒu qī ge dàngāo.",
+   "Jīntiān xīngqīyī. Bông chī xīngqīyī de dàngāo.",
+   "Jīntiān xīngqī'èr. Bông chī xīngqī'èr de dàngāo.",
+   "Jīntiān xīngqīsān. Bông chī xīngqīsān de dàngāo.",
+   "Jīntiān xīngqīsì. Xīngqīsì de dàngāo zài nǎr?",
+   "“Shì nǐ ma, xiǎogǒu?” “Wāng! Bú shì!”",
+   "Jīntiān xīngqīwǔ. Xīngqīwǔ de dàngāo zài nǎr?",
+   "“Shì nǐ ma, xiǎomāo?” “Miāo! Bú shì!”",
+   "Jīntiān xīngqīliù. Xū! Bông zài zhuōzi xiàmiàn.",
+   "“Bàba! Shì nǐ!”",
+   "“Duìbuqǐ! Wǒ yě xǐhuan chī dàngāo!”",
+   "Jīntiān xīngqītiān. Bàba yǒu yí ge hěn dà de dàngāo, gěi dàjiā chī!"
+  ]
+ },
+ {
+  "k": "U1R2",
+  "b": 6,
+  "loai": "Reader tuần 2",
+  "en": "It's Twelve O'Clock!",
+  "zh": "现在十二点！",
+  "g": [
+   "Leo ăn ba lần vì đồng hồ lúc nào cũng chỉ mười hai giờ. Thật ra mới chín giờ sáng.",
+   "Con làm đồng hồ giấy, quay kim cho bố mẹ trả lời \"It's … o'clock\"."
+  ],
+  "p": [
+   [
+    "It's Monday. Leo looks at the clock.",
+    "今天星期一。Leo看钟。",
+    "Góc bếp của trường. Đồng hồ đỏ có hai mắt đang nhắm."
+   ],
+   [
+    "\"It's twelve o'clock! Time for cake!\"",
+    "“现在十二点！吃蛋糕！”",
+    "Leo reo, lấy bánh trong cặp."
+   ],
+   [
+    "Leo looks at the clock. \"It's twelve o'clock!\"",
+    "Leo看钟。“现在十二点！”",
+    "Kim vẫn chỉ mười hai. Ngoài cửa sổ mặt trời còn thấp."
+   ],
+   [
+    "\"Time for noodles!\" Leo eats the noodles.",
+    "“吃面条！”Leo吃面条。",
+    "Leo húp mì, Anna tròn mắt."
+   ],
+   [
+    "Leo looks at the clock. \"It's twelve o'clock!\"",
+    "Leo看钟。“现在十二点！”",
+    "Kim không nhúc nhích. Một con nhện giăng tơ trên kim."
+   ],
+   [
+    "\"Time for rice!\" Leo eats the rice.",
+    "“吃米饭！”Leo吃米饭。",
+    "Bát cơm to. Khuy áo Leo sắp bung."
+   ],
+   [
+    "\"How do you feel, Leo?\" says Anna.",
+    "“你感觉怎么样，Leo？”Anna说。",
+    "Leo nằm bẹp trên ghế."
+   ],
+   [
+    "\"I'm not hungry now.\"",
+    "“我现在不饿了。”",
+    "Khuy áo bay trúng đồng hồ."
+   ],
+   [
+    "\"Oh no! It's twelve o'clock!\" says Leo.",
+    "“哎呀！现在十二点！”Leo说。",
+    "Leo nhìn đồng hồ, sợ phải ăn tiếp."
+   ],
+   [
+    "\"No, Leo! It's nine o'clock,\" says Mr Nam.",
+    "“不对，Leo！现在九点。”Nam老师说。",
+    "Thầy Nam giơ đồng hồ đeo tay."
+   ],
+   [
+    "\"This clock is sleepy!\"",
+    "“这个钟困了！”",
+    "Thầy lật đồng hồ đỏ, thiếu pin."
+   ],
+   [
+    "At twelve o'clock, everyone eats. \"Noodles, Leo?\" \"No, thank you!\"",
+    "十二点，大家吃饭。“Leo，吃面条吗？”“不吃，谢谢！”",
+    "Cả lớp ăn, Leo xua tay. Đồng hồ đỏ mở mắt cười."
+   ]
+  ],
+  "nE": 83,
+  "lo": 6,
+  "moi": [],
+  "som": [],
+  "tpy": "Xiànzài shí'èr diǎn!",
+  "py": [
+   "Jīntiān xīngqīyī. Leo kàn zhōng.",
+   "“Xiànzài shí'èr diǎn! Chī dàngāo!”",
+   "Leo kàn zhōng. “Xiànzài shí'èr diǎn!”",
+   "“Chī miàntiáo!” Leo chī miàntiáo.",
+   "Leo kàn zhōng. “Xiànzài shí'èr diǎn!”",
+   "“Chī mǐfàn!” Leo chī mǐfàn.",
+   "“Nǐ gǎnjué zěnmeyàng, Leo?” Anna shuō.",
+   "“Wǒ xiànzài bú è le.”",
+   "“Āiyā! Xiànzài shí'èr diǎn!” Leo shuō.",
+   "“Bú duì, Leo! Xiànzài jiǔ diǎn.” Nam lǎoshī shuō.",
+   "“Zhège zhōng kùn le!”",
+   "Shí'èr diǎn, dàjiā chīfàn. “Leo, chī miàntiáo ma?” “Bù chī, xièxie!”"
+  ]
+ },
+ {
+  "k": "U1BB",
+  "b": 6,
+  "loai": "Big book",
+  "en": "Is It the Weekend?",
+  "zh": "是周末吗？",
+  "g": [
+   "Cún đợi cả tuần để đi biển, đến thứ Bảy thì trời mưa. Chủ nhật ra tới biển, cún ngủ mất.",
+   "Lớp xếp bảy thẻ ngày thành hàng, một bạn làm cún hỏi, cả lớp trả lời."
+  ],
+  "p": [
+   [
+    "Puppy likes the beach. He wants to go!",
+    "小狗喜欢沙滩。它想去！",
+    "Cún dán ảnh biển lên tường.",
+    "Hỏi \"What does Puppy want?\", cho lớp đoán."
+   ],
+   [
+    "What day is it today? It's Monday. Is it the weekend? No!",
+    "今天星期几？今天星期一。是周末吗？不是！",
+    "Bông đi học. Cún đội mũ, đứng ở cửa.",
+    "Lớp hô \"No!\" · \"不是！\" và lắc tay."
+   ],
+   [
+    "What day is it today? It's Tuesday. Is it the weekend? No!",
+    "今天星期几？今天星期二。是周末吗？不是！",
+    "Cún đội mũ, thêm kính râm.",
+    "Hỏi \"What's new?\" để lớp tìm món mới."
+   ],
+   [
+    "What day is it today? It's Wednesday. Is it the weekend? No!",
+    "今天星期几？今天星期三。是周末吗？不是！",
+    "Thêm quả bóng.",
+    "Nhóm Anh hỏi, nhóm Trung trả lời."
+   ],
+   [
+    "What day is it today? It's Thursday. Is it the weekend? No!",
+    "今天星期几？今天星期四。是周末吗？不是！",
+    "Thêm phao vịt quanh bụng.",
+    "Đổi vai hai nhóm."
+   ],
+   [
+    "What day is it today? It's Friday. Is it the weekend? No!",
+    "今天星期几？今天星期五。是周末吗？不是！",
+    "Thêm ván lướt, cún không qua lọt cửa.",
+    "Hỏi \"How many things?\" rồi đếm."
+   ],
+   [
+    "What day is it today? It's Saturday. Is it the weekend? Yes!",
+    "今天星期几？今天星期六。是周末吗？是！",
+    "Pháo giấy, cả nhà xách đồ.",
+    "Lớp đứng dậy hô \"Yes!\" · \"是！\""
+   ],
+   [
+    "Let's go to the beach! Oh no! It's rainy!",
+    "我们去沙滩吧！哎呀！下雨了！",
+    "Mở cửa ra là mưa như trút, cún ướt sũng.",
+    "Trước khi lật, hỏi \"Is it sunny?\"."
+   ],
+   [
+    "What day is it today? It's Sunday. Is it sunny? Yes!",
+    "今天星期几？今天星期天。是晴天吗？是！",
+    "Nắng to, cún chạy trước.",
+    "Hai bạn diễn mặt trời và cún."
+   ],
+   [
+    "Hooray! Let's play on the beach!",
+    "太好了！我们在沙滩上玩吧！",
+    "Bông, Leo xây lâu đài cát. Cún đâu rồi?",
+    "Cho lớp tìm cún trong tranh."
+   ],
+   [
+    "Where is Puppy?",
+    "小狗在哪儿？",
+    "Đồ của cún chất thành đống.",
+    "Đoán: under the hat? behind the ball?"
+   ],
+   [
+    "Shh! Puppy is sleepy!",
+    "嘘！小狗困了！",
+    "Cún ngủ dưới mũ, ngáy.",
+    "Cả lớp nói thật khẽ."
+   ],
+   [
+    "What day is it today? It's ___. My name is ___.",
+    "今天星期几？今天___。我叫___。",
+    "Khung ảnh trống và tờ lịch để dán ngày.",
+    "Từng bạn điền ngày hôm nay và tên mình."
+   ]
+  ],
+  "nE": 122,
+  "lo": 5,
+  "moi": [],
+  "som": [],
+  "tpy": "Shì zhōumò ma?",
+  "py": [
+   "Xiǎogǒu xǐhuan shātān. Tā xiǎng qù!",
+   "Jīntiān xīngqī jǐ? Jīntiān xīngqīyī. Shì zhōumò ma? Bú shì!",
+   "Jīntiān xīngqī jǐ? Jīntiān xīngqī'èr. Shì zhōumò ma? Bú shì!",
+   "Jīntiān xīngqī jǐ? Jīntiān xīngqīsān. Shì zhōumò ma? Bú shì!",
+   "Jīntiān xīngqī jǐ? Jīntiān xīngqīsì. Shì zhōumò ma? Bú shì!",
+   "Jīntiān xīngqī jǐ? Jīntiān xīngqīwǔ. Shì zhōumò ma? Bú shì!",
+   "Jīntiān xīngqī jǐ? Jīntiān xīngqīliù. Shì zhōumò ma? Shì!",
+   "Wǒmen qù shātān ba! Āiyā! Xiàyǔ le!",
+   "Jīntiān xīngqī jǐ? Jīntiān xīngqītiān. Shì qíngtiān ma? Shì!",
+   "Tài hǎo le! Wǒmen zài shātān shang wán ba!",
+   "Xiǎogǒu zài nǎr?",
+   "Xū! Xiǎogǒu kùn le!",
+   "Jīntiān xīngqī jǐ? Jīntiān ___. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "U2R1",
+  "b": 8,
+  "loai": "Reader tuần 1",
+  "en": "Cake Tomorrow!",
+  "zh": "明天有蛋糕！",
+  "g": [
+   "Biển ghi \"Cake tomorrow!\" nên hôm nào đến cũng là ngày mai. Leo viết thiệp: hôm nay chính là ngày mai của hôm qua.",
+   "Con làm một tấm biển \"… tomorrow!\" cho cửa nhà mình."
+  ],
+  "p": [
+   [
+    "Look! A cake shop! Leo reads: \"Cake for you tomorrow!\"",
+    "看！蛋糕店！Leo读：“明天有蛋糕给你！”",
+    "Tiệm bánh, biển gỗ to trước cửa."
+   ],
+   [
+    "It's the 1st today. \"Cake tomorrow! Hooray!\" says Leo.",
+    "今天一号。“明天有蛋糕！太好了！”Leo说。",
+    "Leo nhảy chân sáo về nhà."
+   ],
+   [
+    "It's the 2nd today. \"Cake, please!\" says Leo.",
+    "今天二号。“请给我蛋糕！”Leo说。",
+    "Leo cầm sẵn thìa."
+   ],
+   [
+    "\"Not today,\" says the woman. \"Cake tomorrow!\"",
+    "“今天没有。”阿姨说，“明天有蛋糕！”",
+    "Cô bán bánh chỉ lên biển."
+   ],
+   [
+    "It's the 3rd today. \"Cake, please!\" says Leo.",
+    "今天三号。“请给我蛋糕！”Leo说。",
+    "Leo đeo thêm yếm ăn."
+   ],
+   [
+    "\"Not today,\" says the woman. \"Cake tomorrow!\"",
+    "“今天没有。”阿姨说，“明天有蛋糕！”",
+    "Lại chỉ lên biển. Cún cũng thở dài."
+   ],
+   [
+    "\"Tomorrow, tomorrow, tomorrow!\" Leo is sad.",
+    "“明天，明天，明天！”Leo很难过。",
+    "Leo nhìn lịch, vẽ mũi tên giữa các ngày. Bóng đèn loé."
+   ],
+   [
+    "It's the 4th today. Leo has a card.",
+    "今天四号。Leo有一张卡片。",
+    "Leo giấu thiệp sau lưng, cười."
+   ],
+   [
+    "\"This card is for you,\" says Leo.",
+    "“这张卡片是给你的。”Leo说。",
+    "Cô bán bánh ngạc nhiên."
+   ],
+   [
+    "\"Yesterday was the 3rd. Now it's tomorrow!\"",
+    "“昨天三号。现在就是明天了！”",
+    "Tấm thiệp phóng to, có lịch và mũi tên."
+   ],
+   [
+    "\"Ha ha! That's right! Here you are!\"",
+    "“哈哈！对！给你！”",
+    "Cô cười chảy nước mắt, đưa bánh."
+   ],
+   [
+    "Look! \"Cake for everyone today!\"",
+    "看！“今天大家都有蛋糕！”",
+    "Biển đổi chữ, cả phố xếp hàng, cún đứng đầu."
+   ]
+  ],
+  "nE": 89,
+  "lo": 7,
+  "moi": [],
+  "som": [],
+  "tpy": "Míngtiān yǒu dàngāo!",
+  "py": [
+   "Kàn! Dàngāodiàn! Leo dú: “Míngtiān yǒu dàngāo gěi nǐ!”",
+   "Jīntiān yī hào. “Míngtiān yǒu dàngāo! Tài hǎo le!” Leo shuō.",
+   "Jīntiān èr hào. “Qǐng gěi wǒ dàngāo!” Leo shuō.",
+   "“Jīntiān méi yǒu.” Āyí shuō, “Míngtiān yǒu dàngāo!”",
+   "Jīntiān sān hào. “Qǐng gěi wǒ dàngāo!” Leo shuō.",
+   "“Jīntiān méi yǒu.” Āyí shuō, “Míngtiān yǒu dàngāo!”",
+   "“Míngtiān, míngtiān, míngtiān!” Leo hěn nánguò.",
+   "Jīntiān sì hào. Leo yǒu yì zhāng kǎpiàn.",
+   "“Zhè zhāng kǎpiàn shì gěi nǐ de.” Leo shuō.",
+   "“Zuótiān sān hào. Xiànzài jiùshì míngtiān le!”",
+   "“Hā hā! Duì! Gěi nǐ!”",
+   "Kàn! “Jīntiān dàjiā dōu yǒu dàngāo!”"
+  ]
+ },
+ {
+  "k": "U2R2",
+  "b": 10,
+  "loai": "Reader tuần 2",
+  "en": "Whose Birthday Is It?",
+  "zh": "今天是谁的生日？",
+  "g": [
+   "Ai cũng chuẩn bị sinh nhật mà không ai nhận. Nhân vật chính là mèo con, và mì trường thọ thành đồ chơi của mèo.",
+   "Con làm thiệp sinh nhật cho một con vật hoặc đồ chơi ở nhà."
+  ],
+  "p": [
+   [
+    "Today is Saturday, October 3rd.",
+    "今天星期六，十月三号。",
+    "Lịch treo tường. Anna bước vào nhà Bông."
+   ],
+   [
+    "Leo has a card. \"Is it your birthday?\" \"No! Shh!\"",
+    "Leo有一张卡片。“是你的生日吗？”“不是！嘘！”",
+    "Leo giấu thiệp có dấu chân nhỏ."
+   ],
+   [
+    "Bông has candles. \"Is it your birthday?\" \"No! Shh!\"",
+    "Bông有蜡烛。“是你的生日吗？”“不是！嘘！”",
+    "Bông nhón chân đi, tay cầm nến."
+   ],
+   [
+    "Xiaomei has long noodles. \"Is it your birthday?\" \"No! Shh!\"",
+    "Xiaomei有长寿面。“是你的生日吗？”“不是！嘘！”",
+    "Bát mì bốc khói, sợi mì dài lê thê."
+   ],
+   [
+    "\"Is it my birthday?\" says Anna.",
+    "“是我的生日吗？”Anna说。",
+    "Anna chạy lại xem lịch."
+   ],
+   [
+    "\"No! My birthday is December 4th!\"",
+    "“不是！我的生日是十二月四号！”",
+    "Anna lật lịch đến tháng mười hai."
+   ],
+   [
+    "\"Whose birthday is it?\"",
+    "“今天是谁的生日？”",
+    "Anna chống nạnh. Một cái đuôi thò ra dưới khăn bàn."
+   ],
+   [
+    "\"Look under the table!\"",
+    "“看桌子下面！”",
+    "Ba bạn cùng chỉ."
+   ],
+   [
+    "\"Happy birthday, Kitten!\"",
+    "“小猫，生日快乐！”",
+    "Mèo đội mũ sinh nhật, mặt ngơ ngác."
+   ],
+   [
+    "\"In China, we eat long noodles on birthdays,\" says Xiaomei.",
+    "“在中国，过生日的时候我们吃长寿面。”Xiaomei说。",
+    "Bát mì đặt trước mèo."
+   ],
+   [
+    "Kitten likes the noodles. Kick! Hit! Kick!",
+    "小猫喜欢面条。踢！打！踢！",
+    "Mèo vờn sợi mì như cuộn len."
+   ],
+   [
+    "\"Oh no! They're on my head!\" says Leo.",
+    "“哎呀！面条在我的头上！”Leo说。",
+    "Leo đội mì như tóc giả, cả bọn cười."
+   ]
+  ],
+  "nE": 82,
+  "lo": 10,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Jīntiān shì shéi de shēngrì?",
+  "py": [
+   "Jīntiān xīngqīliù, shíyuè sān hào.",
+   "Leo yǒu yì zhāng kǎpiàn. “Shì nǐ de shēngrì ma?” “Bú shì! Xū!”",
+   "Bông yǒu làzhú. “Shì nǐ de shēngrì ma?” “Bú shì! Xū!”",
+   "Xiaomei yǒu chángshòumiàn. “Shì nǐ de shēngrì ma?” “Bú shì! Xū!”",
+   "“Shì wǒ de shēngrì ma?” Anna shuō.",
+   "“Bú shì! Wǒ de shēngrì shì shí'èryuè sì hào!”",
+   "“Jīntiān shì shéi de shēngrì?”",
+   "“Kàn zhuōzi xiàmiàn!”",
+   "“Xiǎomāo, shēngrì kuàilè!”",
+   "“Zài Zhōngguó, guò shēngrì de shíhou wǒmen chī chángshòumiàn.” Xiaomei shuō.",
+   "Xiǎomāo xǐhuan miàntiáo. Tī! Dǎ! Tī!",
+   "“Āiyā! Miàntiáo zài wǒ de tóu shang!” Leo shuō."
+  ]
+ },
+ {
+  "k": "U2BB",
+  "b": 10,
+  "loai": "Big book",
+  "en": "When Is Your Birthday?",
+  "zh": "你的生日是什么时候？",
+  "g": [
+   "Thầy Nam hỏi sinh nhật cả lớp mà quên mất hôm nay là sinh nhật mình.",
+   "Lớp xếp hàng theo tháng sinh thành \"đoàn tàu sinh nhật\"."
+  ],
+  "p": [
+   [
+    "Look! Mr Nam has a big birthday calendar.",
+    "看！Nam老师有一个大大的生日日历。",
+    "Lớp học, tờ lịch to bằng cửa. Một ngày có dấu hỏi.",
+    "Cho lớp tìm dấu hỏi, chưa giải thích."
+   ],
+   [
+    "\"When is your birthday, Anna?\"",
+    "“Anna，你的生日是什么时候？”",
+    "Thầy Nam cầm bút.",
+    "Cả lớp hỏi cùng thầy."
+   ],
+   [
+    "\"My birthday is December 4th.\"",
+    "“我的生日是十二月四号。”",
+    "Anna trong khăn len, bong bóng ý nghĩ có tuyết.",
+    "Hỏi \"Is it cold or hot?\"."
+   ],
+   [
+    "\"When is your birthday, Bông?\"",
+    "“Bông，你的生日是什么时候？”",
+    "Thầy ghi tên lên lịch.",
+    "Nhóm Anh hỏi."
+   ],
+   [
+    "\"My birthday is June 8th.\"",
+    "“我的生日是六月八号。”",
+    "Bong bóng ý nghĩ có biển, Bông đeo phao.",
+    "Nhóm Trung trả lời."
+   ],
+   [
+    "\"When is your birthday, Leo?\"",
+    "“Leo，你的生日是什么时候？”",
+    "Leo đang giơ cả hai tay.",
+    "Đổi vai."
+   ],
+   [
+    "\"My birthday is March 1st!\"",
+    "“我的生日是三月一号！”",
+    "Leo nghĩ đến bánh cao bằng nhà.",
+    "Hỏi \"How many candles?\"."
+   ],
+   [
+    "\"When is your birthday, Xiaomei?\"",
+    "“Xiaomei，你的生日是什么时候？”",
+    "Thầy cầm bút đỏ.",
+    "Mời một bạn đóng thầy Nam."
+   ],
+   [
+    "\"My birthday is January 2nd.\"",
+    "“我的生日是一月二号。”",
+    "Xiaomei nghĩ đến bát mì trường thọ.",
+    "Lớp làm động tác ăn mì thật dài."
+   ],
+   [
+    "\"When is your birthday, Mr Nam?\"",
+    "“Nam老师，你的生日是什么时候？”",
+    "Cả lớp hỏi ngược lại thầy.",
+    "Cả lớp hỏi thật to."
+   ],
+   [
+    "\"October 5th. What's the date today?\"",
+    "“十月五号。今天几号？”",
+    "Thầy gãi đầu, quay sang lịch.",
+    "Dừng, cho lớp nhìn lịch trong tranh."
+   ],
+   [
+    "\"It's October 5th today!\"",
+    "“今天十月五号！”",
+    "Cả lớp há miệng, dấu hỏi biến thành bánh.",
+    "Lớp hô to ngày."
+   ],
+   [
+    "\"Happy birthday, Mr Nam!\"",
+    "“Nam老师，生日快乐！”",
+    "Bánh hiện ra, thầy suýt khóc.",
+    "Hát mừng sinh nhật một lượt."
+   ],
+   [
+    "When is your birthday? My birthday is ___. My name is ___.",
+    "你的生日是什么时候？我的生日是___。我叫___。",
+    "Khung ảnh và ô ngày tháng.",
+    "Từng bạn dán tên mình lên lịch lớp."
+   ]
+  ],
+  "nE": 78,
+  "lo": 7,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Nǐ de shēngrì shì shénme shíhou?",
+  "py": [
+   "Kàn! Nam lǎoshī yǒu yí ge dàdà de shēngrì rìlì.",
+   "“Anna, nǐ de shēngrì shì shénme shíhou?”",
+   "“Wǒ de shēngrì shì shí'èryuè sì hào.”",
+   "“Bông, nǐ de shēngrì shì shénme shíhou?”",
+   "“Wǒ de shēngrì shì liùyuè bā hào.”",
+   "“Leo, nǐ de shēngrì shì shénme shíhou?”",
+   "“Wǒ de shēngrì shì sānyuè yī hào!”",
+   "“Xiaomei, nǐ de shēngrì shì shénme shíhou?”",
+   "“Wǒ de shēngrì shì yīyuè èr hào.”",
+   "“Nam lǎoshī, nǐ de shēngrì shì shénme shíhou?”",
+   "“Shíyuè wǔ hào. Jīntiān jǐ hào?”",
+   "“Jīntiān shíyuè wǔ hào!”",
+   "“Nam lǎoshī, shēngrì kuàilè!”",
+   "Nǐ de shēngrì shì shénme shíhou? Wǒ de shēngrì shì ___. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "U3R1",
+  "b": 12,
+  "loai": "Reader tuần 1",
+  "en": "Who Is in the Bathroom?",
+  "zh": "谁在卫生间？",
+  "g": [
+   "Cả nhà xếp hàng chờ nhà tắm, mở cửa ra là con vịt của ông đang tắm.",
+   "Con xếp tranh theo thứ tự buổi sáng của mình rồi kể: \"First, … Then, …\""
+  ],
+  "p": [
+   [
+    "It's seven o'clock. Bông wakes up.",
+    "现在七点。Bông起床了。",
+    "Bông vươn vai. Có dấu chân ướt dưới sàn."
+   ],
+   [
+    "\"I want to wash my face. Who is in the bathroom?\"",
+    "“我想洗脸。谁在卫生间？”",
+    "Cửa nhà tắm đóng, bong bóng bay ra khe cửa."
+   ],
+   [
+    "\"Is it you, Mom?\" \"No! I'm in the kitchen.\"",
+    "“是你吗，妈妈？”“不是！我在厨房。”",
+    "Mẹ làm bữa sáng."
+   ],
+   [
+    "Dad gets up. \"I want to brush my teeth!\"",
+    "爸爸起床了。“我想刷牙！”",
+    "Bố tóc dựng đứng, cầm bàn chải."
+   ],
+   [
+    "\"Is it you, Grandpa?\" \"No! I'm on the sofa.\"",
+    "“是你吗，爷爷？”“不是！我在沙发上。”",
+    "Ông đọc báo, bên cạnh có cái ổ trống."
+   ],
+   [
+    "Brother gets up. \"I want to have a bath!\"",
+    "哥哥起床了。“我想洗澡！”",
+    "Anh ôm khăn. Hàng chờ dài thêm."
+   ],
+   [
+    "One, two, three! They open the door.",
+    "一，二，三！他们打开门。",
+    "Cả nhà cùng đẩy cửa."
+   ],
+   [
+    "\"Quack!\" It's Grandpa's duck!",
+    "“嘎嘎！”是爷爷的鸭子！",
+    "Vịt nằm trong bồn, đội mũ tắm."
+   ],
+   [
+    "\"It has my cup!\" says Dad.",
+    "“它拿着我的杯子！”爸爸说。",
+    "Vịt uống nước bằng cốc của bố."
+   ],
+   [
+    "\"It has my brush, too!\"",
+    "“它也拿着我的牙刷！”",
+    "Vịt chải lông bằng bàn chải."
+   ],
+   [
+    "\"It's eight o'clock! Time for school!\"",
+    "“八点了！上学的时间到了！”",
+    "Mẹ chỉ đồng hồ, cả nhà hoảng."
+   ],
+   [
+    "First, the duck eats. Then, we go to school!",
+    "鸭子先吃早饭，然后我们去上学！",
+    "Vịt ngồi đầu bàn ăn bánh mì của Bông, mọi người chạy."
+   ]
+  ],
+  "nE": 90,
+  "lo": 6,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Shéi zài wèishēngjiān?",
+  "py": [
+   "Xiànzài qī diǎn. Bông qǐchuáng le.",
+   "“Wǒ xiǎng xǐliǎn. Shéi zài wèishēngjiān?”",
+   "“Shì nǐ ma, māma?” “Bú shì! Wǒ zài chúfáng.”",
+   "Bàba qǐchuáng le. “Wǒ xiǎng shuāyá!”",
+   "“Shì nǐ ma, yéye?” “Bú shì! Wǒ zài shāfā shang.”",
+   "Gēge qǐchuáng le. “Wǒ xiǎng xǐzǎo!”",
+   "Yī, èr, sān! Tāmen dǎkāi mén.",
+   "“Gāgā!” Shì yéye de yāzi!",
+   "“Tā názhe wǒ de bēizi!” Bàba shuō.",
+   "“Tā yě názhe wǒ de yáshuā!”",
+   "“Bā diǎn le! Shangxué de shíjiān dào le!”",
+   "Yāzi xiān chī zǎofàn, ránhòu wǒmen qù shangxué!"
+  ]
+ },
+ {
+  "k": "U3R2",
+  "b": 14,
+  "loai": "Reader tuần 2",
+  "en": "Kitten's Busy Day",
+  "zh": "小猫忙碌的一天",
+  "g": [
+   "Cả ngày mèo chỉ ngủ. Đến khi Bông đi ngủ thì ngày của mèo mới bắt đầu.",
+   "Con vẽ hai chiếc đồng hồ: một ngày của mình, một ngày của mèo."
+  ],
+  "p": [
+   [
+    "It's seven o'clock. Bông gets up. Kitten sleeps.",
+    "七点，Bông起床。小猫睡觉。",
+    "Mèo cuộn tròn trên gối."
+   ],
+   [
+    "It's eight o'clock. Bông goes to school. Kitten sleeps.",
+    "八点，Bông去上学。小猫睡觉。",
+    "Mèo ngủ trong giày của Bông."
+   ],
+   [
+    "It's twelve o'clock. Bông eats lunch. Kitten sleeps.",
+    "十二点，Bông吃午饭。小猫睡觉。",
+    "Hai khung: Bông ở trường, mèo ngủ trên tivi."
+   ],
+   [
+    "It's four o'clock. Bông does her homework. Kitten sleeps.",
+    "四点，Bông做作业。小猫睡觉。",
+    "Mèo nằm đè lên vở."
+   ],
+   [
+    "It's six o'clock. Bông eats dinner. Kitten sleeps.",
+    "六点，Bông吃晚饭。小猫睡觉。",
+    "Mèo ngủ trong bát to. Một mắt hé."
+   ],
+   [
+    "\"You sleep every day, Kitten!\" says Bông.",
+    "“小猫，你每天都睡觉！”Bông说。",
+    "Bông chống tay lên hông."
+   ],
+   [
+    "It's nine o'clock in the evening. Now Bông sleeps.",
+    "晚上九点，Bông睡觉了。",
+    "Đèn tắt. Hai mắt mèo sáng rực."
+   ],
+   [
+    "Kitten gets up! Kitten washes its face.",
+    "小猫起床了！小猫洗脸。",
+    "Mèo soi gương, vuốt ria."
+   ],
+   [
+    "Kitten eats breakfast with friends.",
+    "小猫和朋友一起吃早饭。",
+    "Trên mái nhà, năm chú mèo ăn cá."
+   ],
+   [
+    "Kitten runs and jumps and sings.",
+    "小猫跑，跳，唱歌。",
+    "Buổi nhạc mèo trên mái, hàng xóm bịt tai."
+   ],
+   [
+    "It's seven o'clock. \"Good morning, Kitten!\" says Bông.",
+    "七点了。“小猫，早上好！”Bông说。",
+    "Mèo về, lông rối, dính lông chim."
+   ],
+   [
+    "\"Good night!\" says Kitten.",
+    "“晚安！”小猫说。",
+    "Mèo đổ ập xuống gối. Bông ngơ ngác."
+   ]
+  ],
+  "nE": 88,
+  "lo": 6,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Xiǎomāo mánglù de yì tiān",
+  "py": [
+   "Qī diǎn, Bông qǐchuáng. Xiǎomāo shuìjiào.",
+   "Bā diǎn, Bông qù shangxué. Xiǎomāo shuìjiào.",
+   "Shí'èr diǎn, Bông chī wǔfàn. Xiǎomāo shuìjiào.",
+   "Sì diǎn, Bông zuò zuòyè. Xiǎomāo shuìjiào.",
+   "Liù diǎn, Bông chī wǎnfàn. Xiǎomāo shuìjiào.",
+   "“Xiǎomāo, nǐ měi tiān dōu shuìjiào!” Bông shuō.",
+   "Wǎnshang jiǔ diǎn, Bông shuìjiào le.",
+   "Xiǎomāo qǐchuáng le! Xiǎomāo xǐliǎn.",
+   "Xiǎomāo hé péngyou yìqǐ chī zǎofàn.",
+   "Xiǎomāo pǎo, tiào, chànggē.",
+   "Qī diǎn le. “Xiǎomāo, zǎoshang hǎo!” Bông shuō.",
+   "“Wǎn'ān!” Xiǎomāo shuō."
+  ]
+ },
+ {
+  "k": "U3BB",
+  "b": 14,
+  "loai": "Big book",
+  "en": "What Time Is It, Mr Cat?",
+  "zh": "猫先生，几点了？",
+  "g": [
+   "Dựng từ trò chơi sân trường của Anh \"What's the time, Mr Wolf?\". Cứ tưởng mèo ăn thịt các bạn, hoá ra mèo mời ăn mì.",
+   "Chơi thật ở sân: một bạn làm mèo, cả lớp hỏi giờ rồi bước theo số giờ."
+  ],
+  "p": [
+   [
+    "Let's play! Mr Nam is Mr Cat.",
+    "我们一起玩吧！Nam老师是猫先生。",
+    "Sân trường, thầy đeo tai mèo, quay lưng. Các bạn đeo tai chuột.",
+    "Đeo tai mèo cho một bạn."
+   ],
+   [
+    "\"What time is it, Mr Cat?\"",
+    "“猫先生，几点了？”",
+    "Các bạn đứng xa, bước nhẹ.",
+    "Cả lớp hỏi."
+   ],
+   [
+    "\"It's seven o'clock. I get up.\"",
+    "“七点。我起床。”",
+    "Mèo vươn vai.",
+    "Lớp bước bảy bước tại chỗ và đếm."
+   ],
+   [
+    "\"What time is it, Mr Cat?\"",
+    "“猫先生，几点了？”",
+    "Các bạn gần hơn một chút.",
+    "Hỏi nhỏ hơn."
+   ],
+   [
+    "\"It's eight o'clock. I wash my face.\"",
+    "“八点。我洗脸。”",
+    "Mèo liếm chân rửa mặt.",
+    "Lớp làm động tác rửa mặt."
+   ],
+   [
+    "\"What time is it, Mr Cat?\"",
+    "“猫先生，几点了？”",
+    "Gần nữa. Leo nín cười.",
+    "Nhóm Trung hỏi."
+   ],
+   [
+    "\"It's twelve o'clock. I eat lunch.\"",
+    "“十二点。我吃午饭。”",
+    "Mèo ăn cá, liếc nhìn.",
+    "Hỏi \"What does Mr Cat eat?\"."
+   ],
+   [
+    "\"What time is it, Mr Cat?\"",
+    "“猫先生，几点了？”",
+    "Rất gần. Anna run run.",
+    "Hỏi thì thầm."
+   ],
+   [
+    "\"It's three o'clock. I sleep. Zzz…\"",
+    "“三点。我睡觉。呼……”",
+    "Mèo nhắm mắt, đuôi vẫn động đậy.",
+    "Hỏi \"Is he sleepy?\", cho lớp đoán."
+   ],
+   [
+    "\"What time is it, Mr Cat?\"",
+    "“猫先生，几点了？”",
+    "Ngay sau lưng mèo.",
+    "Dừng ba giây trước khi lật."
+   ],
+   [
+    "\"It's six o'clock. Dinner time!\"",
+    "“六点。吃晚饭了！”",
+    "Mèo quay phắt lại, giơ vuốt.",
+    "Đọc thật to, bất ngờ."
+   ],
+   [
+    "Run! Run! Run!",
+    "快跑！快跑！快跑！",
+    "Các bạn chạy tán loạn.",
+    "Lớp chạy tại chỗ mười giây."
+   ],
+   [
+    "\"I'm hungry! Let's eat noodles together!\"",
+    "“我饿了！我们一起吃面条吧！”",
+    "Mèo bày mì ra, chuột và mèo ăn chung.",
+    "Hỏi \"Is Mr Cat scary?\"."
+   ],
+   [
+    "What time do you eat dinner? At ___ o'clock. My name is ___.",
+    "你几点吃晚饭？___点。我叫___。",
+    "Khung ảnh và mặt đồng hồ trống.",
+    "Từng bạn vẽ kim và nói."
+   ]
+  ],
+  "nE": 87,
+  "lo": 6,
+  "moi": [],
+  "som": [],
+  "tpy": "Māo xiānsheng, jǐ diǎn le?",
+  "py": [
+   "Wǒmen yìqǐ wán ba! Nam lǎoshī shì māo xiānsheng.",
+   "“Māo xiānsheng, jǐ diǎn le?”",
+   "“Qī diǎn. Wǒ qǐchuáng.”",
+   "“Māo xiānsheng, jǐ diǎn le?”",
+   "“Bā diǎn. Wǒ xǐliǎn.”",
+   "“Māo xiānsheng, jǐ diǎn le?”",
+   "“Shí'èr diǎn. Wǒ chī wǔfàn.”",
+   "“Māo xiānsheng, jǐ diǎn le?”",
+   "“Sān diǎn. Wǒ shuìjiào. Hū…”",
+   "“Māo xiānsheng, jǐ diǎn le?”",
+   "“Liù diǎn. Chī wǎnfàn le!”",
+   "Kuài pǎo! Kuài pǎo! Kuài pǎo!",
+   "“Wǒ è le! Wǒmen yìqǐ chī miàntiáo ba!”",
+   "Nǐ jǐ diǎn chī wǎnfàn? ___ diǎn. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "U4R1",
+  "b": 16,
+  "loai": "Reader tuần 1",
+  "en": "Boom! Boom! Boom!",
+  "zh": "咚！咚！咚！",
+  "g": [
+   "Tối nào cũng có tiếng \"boom\" từ phòng ông. Sở thích bí mật của ông là nhảy, và ông nhảy cùng vịt.",
+   "Con làm tiếng động của một sở thích cho cả nhà đoán."
+  ],
+  "p": [
+   [
+    "It's evening. Boom! Boom! Boom!",
+    "晚上，咚！咚！咚！",
+    "Nhà Bông buổi tối, đèn chùm rung."
+   ],
+   [
+    "\"What is it?\" says Bông. It's in Grandpa's room!",
+    "“是什么？”Bông说。在爷爷的房间里！",
+    "Ánh đèn nhấp nháy dưới khe cửa."
+   ],
+   [
+    "\"Mom, what is Grandpa's hobby?\" \"He likes reading.\" Boom!",
+    "“妈妈，爷爷的爱好是什么？”“他喜欢看书。”咚！",
+    "Mẹ bình thản, sách trên kệ nảy lên."
+   ],
+   [
+    "\"Dad, what is Grandpa's hobby?\" \"He likes watching TV.\" Boom!",
+    "“爸爸，爷爷的爱好是什么？”“他喜欢看电视。”咚！",
+    "Tivi rung, bố ôm lại."
+   ],
+   [
+    "\"Grandma, what is Grandpa's hobby?\" \"He likes drawing.\" Boom!",
+    "“奶奶，爷爷的爱好是什么？”“他喜欢画画。”咚！",
+    "Tranh trên tường lệch. Bà nháy mắt."
+   ],
+   [
+    "Bông walks to Grandpa's room. Shh!",
+    "Bông走到爷爷的房间。嘘！",
+    "Bông và cún đi rón rén."
+   ],
+   [
+    "One, two, three! She opens the door.",
+    "一，二，三！她打开门。",
+    "Tay trên nắm cửa."
+   ],
+   [
+    "Wow! Grandpa likes dancing!",
+    "哇！爷爷喜欢跳舞！",
+    "Ông mặc áo lấp lánh, nhảy hết mình."
+   ],
+   [
+    "He dances with his duck! Quack!",
+    "他和鸭子一起跳舞！嘎嘎！",
+    "Vịt xoay một chân."
+   ],
+   [
+    "\"I dance every evening,\" says Grandpa.",
+    "“我每天晚上都跳舞。”爷爷说。",
+    "Ông lau mồ hôi, hơi ngượng."
+   ],
+   [
+    "\"I like dancing, too!\" says Bông.",
+    "“我也喜欢跳舞！”Bông说。",
+    "Bông nắm tay ông và cánh vịt."
+   ],
+   [
+    "Now everyone dances. Boom! Boom! Boom!",
+    "现在大家都在跳舞。咚！咚！咚！",
+    "Cả nhà nhảy. Nhìn từ ngoài, ngôi nhà nảy lên."
+   ]
+  ],
+  "nE": 83,
+  "lo": 6,
+  "moi": [
+   "bông"
+  ],
+  "som": [
+   "boom"
+  ],
+  "tpy": "Dōng! Dōng! Dōng!",
+  "py": [
+   "Wǎnshang, dōng! Dōng! Dōng!",
+   "“Shì shénme?” Bông shuō. Zài yéye de fángjiān lǐ!",
+   "“Māma, yéye de àihào shì shénme?” “Tā xǐhuan kànshū.” Dōng!",
+   "“Bàba, yéye de àihào shì shénme?” “Tā xǐhuan kàn diànshì.” Dōng!",
+   "“Nǎinai, yéye de àihào shì shénme?” “Tā xǐhuan huàhuà.” Dōng!",
+   "Bông zǒu dào yéye de fángjiān. Xū!",
+   "Yī, èr, sān! Tā dǎkāi mén.",
+   "Wā! Yéye xǐhuan tiàowǔ!",
+   "Tā hé yāzi yìqǐ tiàowǔ! Gāgā!",
+   "“Wǒ měi tiān wǎnshang dōu tiàowǔ.” Yéye shuō.",
+   "“Wǒ yě xǐhuan tiàowǔ!” Bông shuō.",
+   "Xiànzài dàjiā dōu zài tiàowǔ. Dōng! Dōng! Dōng!"
+  ]
+ },
+ {
+  "k": "U4R2",
+  "b": 18,
+  "loai": "Reader tuần 2",
+  "en": "Smile, Please!",
+  "zh": "请笑一笑！",
+  "g": [
+   "Ba tấm ảnh đều bị mặt mèo che hết. Đến lượt chụp mèo thì ba bạn chen vào che mèo.",
+   "Con chụp ba tấm ảnh ở nhà rồi kể: \"He likes…\", \"She plays…\""
+  ],
+  "p": [
+   [
+    "Anna likes her new camera.",
+    "Anna喜欢她的新照相机。",
+    "Anna đeo máy ảnh. Mèo nhìn chằm chằm vào ống kính."
+   ],
+   [
+    "On Monday, Leo plays basketball. \"Smile, please!\"",
+    "星期一，Leo打篮球。“请笑一笑！”",
+    "Leo nhảy ném bóng."
+   ],
+   [
+    "Oh no! Where is Leo? It's Kitten!",
+    "哎呀！Leo在哪儿？是小猫！",
+    "Tấm ảnh: mặt mèo to đùng, chỉ thấy tay Leo."
+   ],
+   [
+    "On Wednesday, Xiaomei plays the piano. \"Smile, please!\"",
+    "星期三，Xiaomei弹钢琴。“请笑一笑！”",
+    "Xiaomei mặc váy đẹp."
+   ],
+   [
+    "Oh no! Where is Xiaomei? It's Kitten!",
+    "哎呀！Xiaomei在哪儿？是小猫！",
+    "Ảnh: mông mèo trên phím đàn."
+   ],
+   [
+    "On Friday, Bông plays badminton. \"Smile, please!\"",
+    "星期五，Bông打羽毛球。“请笑一笑！”",
+    "Bông vung vợt."
+   ],
+   [
+    "Oh no! Where is Bông? It's Kitten!",
+    "哎呀！Bông在哪儿？是小猫！",
+    "Ảnh: mèo ngậm quả cầu, bay ngang."
+   ],
+   [
+    "\"OK, Kitten! This photo is for you!\"",
+    "“好吧，小猫！这张照片给你！”",
+    "Thứ Bảy, Anna trải thảm đỏ cho mèo."
+   ],
+   [
+    "\"Smile, please!\" One, two, three!",
+    "“请笑一笑！”一，二，三！",
+    "Mèo tạo dáng thật nghiêm."
+   ],
+   [
+    "Oh no! Where is Kitten?",
+    "哎呀！小猫在哪儿？",
+    "Anna nhìn ảnh, tròn mắt."
+   ],
+   [
+    "\"Ha ha! It's Leo, Bông and Xiaomei!\"",
+    "“哈哈！是Leo，Bông和Xiaomei！”",
+    "Ảnh: ba khuôn mặt làm trò, chỉ thấy một tai mèo."
+   ],
+   [
+    "\"What a beautiful photo!\" says Anna.",
+    "“这张照片真漂亮！”Anna说。",
+    "Bốn tấm ảnh treo thành hàng. Mèo dỗi."
+   ]
+  ],
+  "nE": 78,
+  "lo": 6,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Qǐng xiào yi xiào!",
+  "py": [
+   "Anna xǐhuan tā de xīn zhàoxiàngjī.",
+   "Xīngqīyī, Leo dǎ lánqiú. “Qǐng xiào yi xiào!”",
+   "Āiyā! Leo zài nǎr? Shì xiǎomāo!",
+   "Xīngqīsān, Xiaomei tán gāngqín. “Qǐng xiào yi xiào!”",
+   "Āiyā! Xiaomei zài nǎr? Shì xiǎomāo!",
+   "Xīngqīwǔ, Bông dǎ yǔmáoqiú. “Qǐng xiào yi xiào!”",
+   "Āiyā! Bông zài nǎr? Shì xiǎomāo!",
+   "“Hǎo ba, xiǎomāo! Zhè zhāng zhàopiàn gěi nǐ!”",
+   "“Qǐng xiào yi xiào!” Yī, èr, sān!",
+   "Āiyā! Xiǎomāo zài nǎr?",
+   "“Hā hā! Shì Leo, Bông hé Xiaomei!”",
+   "“Zhè zhāng zhàopiàn zhēn piàoliang!” Anna shuō."
+  ]
+ },
+ {
+  "k": "U4BB",
+  "b": 18,
+  "loai": "Big book",
+  "en": "What Do My Friends Like?",
+  "zh": "我的朋友喜欢什么？",
+  "g": [
+   "Nhìn thoáng qua thì đoán sai: bạn cầm sách không phải để đọc. Cún thích sách theo cách riêng: ăn sách.",
+   "Chơi diễn không lời: một bạn làm động tác, lớp hỏi \"Do you like …ing?\"."
+  ],
+  "p": [
+   [
+    "It's a rainy Sunday. What do my friends like?",
+    "星期天下雨。我的朋友喜欢什么？",
+    "Bông mặc áo mưa, đứng trước bốn cánh cửa.",
+    "Hỏi về thời tiết trước."
+   ],
+   [
+    "\"Do you like singing, Leo?\"",
+    "“Leo，你喜欢唱歌吗？”",
+    "Qua khe cửa: Leo há miệng, cầm micro.",
+    "Cho lớp đoán \"Yes\" hay \"No\"."
+   ],
+   [
+    "\"No, I don't. I like dancing!\"",
+    "“不喜欢。我喜欢跳舞！”",
+    "Leo xoay trên đầu, micro bay.",
+    "Lớp nhảy năm giây."
+   ],
+   [
+    "\"Do you like dancing, Anna?\"",
+    "“Anna，你喜欢跳舞吗？”",
+    "Bóng Anna giơ tay, nhón chân.",
+    "Nhóm Anh hỏi."
+   ],
+   [
+    "\"No, I don't. I like playing badminton!\"",
+    "“不喜欢。我喜欢打羽毛球！”",
+    "Anna đập cầu trúng đèn.",
+    "Hỏi \"What has Anna got?\"."
+   ],
+   [
+    "\"Do you like reading, Xiaomei?\"",
+    "“Xiaomei，你喜欢看书吗？”",
+    "Xiaomei ngồi sau quyển sách to.",
+    "Nhóm Trung hỏi."
+   ],
+   [
+    "\"No, I don't. I like drawing!\"",
+    "“不喜欢。我喜欢画画！”",
+    "Quyển sách là giá vẽ, Xiaomei vẽ chân dung cún.",
+    "Hỏi \"Who is in the picture?\"."
+   ],
+   [
+    "\"Do you like cooking, Mr Nam?\"",
+    "“Nam老师，你喜欢做饭吗？”",
+    "Thầy đeo tạp dề, khói bay.",
+    "Cho lớp đoán, đếm phiếu."
+   ],
+   [
+    "\"No, I don't. I like playing the guitar!\"",
+    "“不喜欢。我喜欢弹吉他！”",
+    "Thầy đàn trong bếp, nồi mì trào.",
+    "Lớp gảy đàn giả."
+   ],
+   [
+    "\"Do you like reading, Puppy?\"",
+    "“小狗，你喜欢看书吗？”",
+    "Cún ôm một chồng sách.",
+    "Hỏi \"Can a dog read?\"."
+   ],
+   [
+    "\"Woof! I like eating books!\"",
+    "“汪！我喜欢吃书！”",
+    "Trang giấy bay, cún nhai góc sách.",
+    "Chờ lớp cười rồi mới đọc tiếng Trung."
+   ],
+   [
+    "\"What is your hobby, Bông?\"",
+    "“Bông，你的爱好是什么？”",
+    "Các bạn vây quanh Bông.",
+    "Cả lớp hỏi."
+   ],
+   [
+    "\"I like playing with my friends!\"",
+    "“我喜欢和朋友一起玩！”",
+    "Bốn cánh cửa mở, cả bọn chơi chung.",
+    "Hỏi \"Do you like it, too?\"."
+   ],
+   [
+    "What is your hobby? I like ___. My name is ___.",
+    "你的爱好是什么？我喜欢___。我叫___。",
+    "Khung ảnh và ô vẽ sở thích.",
+    "Từng bạn diễn, lớp đoán rồi mới nói."
+   ]
+  ],
+  "nE": 87,
+  "lo": 6,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Wǒ de péngyou xǐhuan shénme?",
+  "py": [
+   "Xīngqītiān xiàyǔ. Wǒ de péngyou xǐhuan shénme?",
+   "“Leo, nǐ xǐhuan chànggē ma?”",
+   "“Bù xǐhuan. Wǒ xǐhuan tiàowǔ!”",
+   "“Anna, nǐ xǐhuan tiàowǔ ma?”",
+   "“Bù xǐhuan. Wǒ xǐhuan dǎ yǔmáoqiú!”",
+   "“Xiaomei, nǐ xǐhuan kànshū ma?”",
+   "“Bù xǐhuan. Wǒ xǐhuan huàhuà!”",
+   "“Nam lǎoshī, nǐ xǐhuan zuòfàn ma?”",
+   "“Bù xǐhuan. Wǒ xǐhuan tán jítā!”",
+   "“Xiǎogǒu, nǐ xǐhuan kànshū ma?”",
+   "“Wāng! Wǒ xǐhuan chī shū!”",
+   "“Bông, nǐ de àihào shì shénme?”",
+   "“Wǒ xǐhuan hé péngyou yìqǐ wán!”",
+   "Nǐ de àihào shì shénme? Wǒ xǐhuan ___. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "T10",
+  "b": 20,
+  "loai": "Reader ôn Unit 1–4",
+  "en": "Twenty Candles",
+  "zh": "二十根蜡烛",
+  "g": [
+   "Bố nói mình hai mươi tuổi, bà nói thêm hai mươi cây nến nữa. Người thổi tắt nến là con vịt.",
+   "Con đếm từ mười một đến hai mươi bằng hai thứ tiếng, vừa đếm vừa vẽ nến."
+  ],
+  "p": [
+   [
+    "Today is Saturday. It's Dad's birthday!",
+    "今天星期六。是爸爸的生日！",
+    "Bếp, bánh kem trắng tinh."
+   ],
+   [
+    "\"How old are you, Dad?\" \"I'm twenty!\"",
+    "“爸爸，你几岁？”“我二十岁！”",
+    "Bố ưỡn ngực, bà quay đi cười."
+   ],
+   [
+    "\"Let's add candles! One, two, three…\"",
+    "“我们加蜡烛吧！一，二，三……”",
+    "Bông và anh cắm nến."
+   ],
+   [
+    "\"Eleven, twelve, thirteen, fourteen, fifteen…\"",
+    "“十一，十二，十三，十四，十五……”",
+    "Mười lăm cây, xếp hàng năm."
+   ],
+   [
+    "\"Sixteen, seventeen, eighteen, nineteen, twenty!\"",
+    "“十六，十七，十八，十九，二十！”",
+    "Hai mươi cây, xếp hàng năm."
+   ],
+   [
+    "\"Twenty?\" says Grandma. \"No, no, no!\"",
+    "“二十？”奶奶说，“不对，不对！”",
+    "Bà giơ tấm ảnh cũ: bố bé xíu, ảnh đã ngả vàng."
+   ],
+   [
+    "\"Shh, Mom!\" says Dad.",
+    "“嘘，妈妈！”爸爸说。",
+    "Bố che tấm ảnh."
+   ],
+   [
+    "\"Add twenty candles!\" says Grandma.",
+    "“再加二十根蜡烛！”奶奶说。",
+    "Bà mang ra thêm một hộp nến."
+   ],
+   [
+    "Wow! It's a very hot cake!",
+    "哇！这个蛋糕很热！",
+    "Bánh sáng như mặt trời, ai cũng đeo kính râm."
+   ],
+   [
+    "Dad is tired. He can't blow!",
+    "爸爸累了。他吹不动了！",
+    "Bố phồng má, mặt đỏ, nến vẫn cháy."
+   ],
+   [
+    "Quack! Quack! Look at the duck!",
+    "嘎嘎！看鸭子！",
+    "Vịt vỗ cánh, kem bay khắp nơi."
+   ],
+   [
+    "\"How old are you, Duck?\" \"Quack!\"",
+    "“鸭子，你几岁？”“嘎嘎！”",
+    "Cả nhà dính kem. Vịt đội một cây nến."
+   ]
+  ],
+  "nE": 68,
+  "lo": 5,
+  "moi": [
+   "blow",
+   "seventeen"
+  ],
+  "som": [
+   "dad's"
+  ],
+  "tpy": "Èrshí gēn làzhú",
+  "py": [
+   "Jīntiān xīngqīliù. Shì bàba de shēngrì!",
+   "“Bàba, nǐ jǐ suì?” “Wǒ èrshí suì!”",
+   "“Wǒmen jiā làzhú ba! Yī, èr, sān…”",
+   "“Shíyī, shí'èr, shísān, shísì, shíwǔ…”",
+   "“Shíliù, shíqī, shíbā, shíjiǔ, èrshí!”",
+   "“Èrshí?” Nǎinai shuō, “Bú duì, bú duì!”",
+   "“Xū, māma!” Bàba shuō.",
+   "“Zài jiā èrshí gēn làzhú!” Nǎinai shuō.",
+   "Wā! Zhège dàngāo hěn rè!",
+   "Bàba lèi le. Tā chuī bu dòng le!",
+   "Gāgā! Kàn yāzi!",
+   "“Yāzi, nǐ jǐ suì?” “Gāgā!”"
+  ]
+ },
+ {
+  "k": "U5R1",
+  "b": 22,
+  "loai": "Reader tuần 1",
+  "en": "Where Are You Going, Puppy?",
+  "zh": "小狗，你去哪儿？",
+  "g": [
+   "Cún mua sữa, cá và giấy một cách bí ẩn. Tất cả là cho năm chú mèo con trong công viên.",
+   "Con vẽ đường cún đi trên bản đồ rồi kể: \"First, … Then, …\""
+  ],
+  "p": [
+   [
+    "It's Sunday. Puppy takes a big bag.",
+    "今天星期天。小狗拿着一个大包。",
+    "Cún đeo túi vải, nhìn trước nhìn sau."
+   ],
+   [
+    "\"Where are you going, Puppy?\" says Bông.",
+    "“小狗，你去哪儿？”Bông说。",
+    "Bông và Leo nấp sau cây, đi theo."
+   ],
+   [
+    "First, Puppy goes to the shop to buy milk.",
+    "小狗先去商店买牛奶。",
+    "Cún đứng hai chân ở quầy, chú bán hàng cúi chào."
+   ],
+   [
+    "\"Where are you going, Puppy?\"",
+    "“小狗，你去哪儿？”",
+    "Bông và Leo nấp sau thùng thư."
+   ],
+   [
+    "Then, Puppy goes to the restaurant to buy fish.",
+    "然后，小狗去饭店买鱼。",
+    "Đầu bếp gói cá, cún nuốt nước miếng mà không ăn."
+   ],
+   [
+    "\"Where are you going, Puppy?\"",
+    "“小狗，你去哪儿？”",
+    "Hai bạn nấp sau tờ báo, báo thủng hai lỗ."
+   ],
+   [
+    "Puppy also goes to the bookshop to buy paper.",
+    "小狗也去书店买纸。",
+    "Cún ôm cuộn giấy to hơn người."
+   ],
+   [
+    "\"Milk, fish and paper?\" says Bông.",
+    "“牛奶，鱼和纸？”Bông说。",
+    "Hai bạn gãi đầu."
+   ],
+   [
+    "Puppy goes to the park. Meow! Meow!",
+    "小狗去公园。喵！喵！",
+    "Chiếc hộp dưới gốc cây, có tiếng kêu."
+   ],
+   [
+    "Look! Five little cats! They are hungry.",
+    "看！五只小猫！它们饿了。",
+    "Năm chú mèo con ngẩng đầu, xếp hàng."
+   ],
+   [
+    "They drink milk and eat fish. They sleep on the paper.",
+    "它们喝牛奶，吃鱼，在纸上睡觉。",
+    "Mèo no tròn, cún canh bên cạnh."
+   ],
+   [
+    "\"Good dog, Puppy! Let's go home!\"",
+    "“好狗狗！我们回家吧！”",
+    "Bông ôm hộp mèo. Mẹ mở cửa, tròn mắt."
+   ]
+  ],
+  "nE": 88,
+  "lo": 9,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Xiǎogǒu, nǐ qù nǎr?",
+  "py": [
+   "Jīntiān xīngqītiān. Xiǎogǒu názhe yí ge dà bāo.",
+   "“Xiǎogǒu, nǐ qù nǎr?” Bông shuō.",
+   "Xiǎogǒu xiān qù shāngdiàn mǎi niúnǎi.",
+   "“Xiǎogǒu, nǐ qù nǎr?”",
+   "Ránhòu, xiǎogǒu qù fàndiàn mǎi yú.",
+   "“Xiǎogǒu, nǐ qù nǎr?”",
+   "Xiǎogǒu yě qù shūdiàn mǎi zhǐ.",
+   "“Niúnǎi, yú hé zhǐ?” Bông shuō.",
+   "Xiǎogǒu qù gōngyuán. Miāo! Miāo!",
+   "Kàn! Wǔ zhī xiǎomāo! Tāmen è le.",
+   "Tāmen hē niúnǎi, chī yú, zài zhǐ shang shuìjiào.",
+   "“Hǎo gǒugou! Wǒmen huíjiā ba!”"
+  ]
+ },
+ {
+  "k": "U5R2",
+  "b": 24,
+  "loai": "Reader tuần 2",
+  "en": "It's Dark!",
+  "zh": "太黑了！",
+  "g": [
+   "Trong rạp tối, Leo ăn hết bánh, uống hết nước của \"bố\". Đèn sáng lên thì đó là thầy Nam.",
+   "Con tắt đèn, sờ một đồ vật rồi đoán: \"Is it a…?\""
+  ],
+  "p": [
+   [
+    "On Saturday afternoon, Leo goes to the cinema with Dad.",
+    "星期六下午，Leo和爸爸去电影院。",
+    "Rạp phim, bố mặc áo xanh."
+   ],
+   [
+    "The cinema is busy. It's dark, too.",
+    "电影院里人很多，也很黑。",
+    "Rạp kín người, có nhiều áo xanh giống nhau."
+   ],
+   [
+    "Leo goes to the bathroom.",
+    "Leo去卫生间。",
+    "Leo bước qua chân mọi người."
+   ],
+   [
+    "\"Dad, where are you?\" It's very dark!",
+    "“爸爸，你在哪儿？”太黑了！",
+    "Chỉ thấy các đôi mắt trong bóng tối."
+   ],
+   [
+    "\"Hello, Dad!\" Leo sits down.",
+    "“你好，爸爸！”Leo坐下。",
+    "Leo ngồi cạnh một bóng áo xanh."
+   ],
+   [
+    "\"Dad, I'm hungry.\" Leo eats the cake.",
+    "“爸爸，我饿了。”Leo吃蛋糕。",
+    "Tay Leo thò vào hộp bánh."
+   ],
+   [
+    "\"Dad, I'm thirsty.\" Leo drinks the juice.",
+    "“爸爸，我渴了。”Leo喝果汁。",
+    "Ống hút kêu rột rột."
+   ],
+   [
+    "\"Dad, I'm sleepy.\" Leo closes his eyes.",
+    "“爸爸，我困了。”Leo闭上眼睛。",
+    "Leo gối đầu lên tay người bên cạnh."
+   ],
+   [
+    "Now it's not dark. Leo opens his eyes.",
+    "现在不黑了。Leo睁开眼睛。",
+    "Đèn bật, Leo dụi mắt."
+   ],
+   [
+    "\"Oh no! You are not my dad!\"",
+    "“哎呀！你不是我爸爸！”",
+    "Leo bật dậy. Bố ngồi ngay hàng sau, vẫy tay."
+   ],
+   [
+    "\"Hello, Leo!\" says Mr Nam.",
+    "“你好，Leo！”Nam老师说。",
+    "Thầy cầm hộp bánh rỗng, cười."
+   ],
+   [
+    "Then, Leo goes to the shop to buy a big cake for Mr Nam.",
+    "然后，Leo去商店给Nam老师买一个大蛋糕。",
+    "Leo đưa bánh. Thầy chia đôi, đưa lại Leo một nửa."
+   ]
+  ],
+  "nE": 89,
+  "lo": 14,
+  "moi": [],
+  "som": [],
+  "tpy": "Tài hēi le!",
+  "py": [
+   "Xīngqīliù xiàwǔ, Leo hé bàba qù diànyǐngyuàn.",
+   "Diànyǐngyuàn lǐ rén hěn duō, yě hěn hēi.",
+   "Leo qù wèishēngjiān.",
+   "“Bàba, nǐ zài nǎr?” Tài hēi le!",
+   "“Nǐ hǎo, bàba!” Leo zuòxia.",
+   "“Bàba, wǒ è le.” Leo chī dàngāo.",
+   "“Bàba, wǒ kě le.” Leo hē guǒzhī.",
+   "“Bàba, wǒ kùn le.” Leo bìshang yǎnjing.",
+   "Xiànzài bù hēi le. Leo zhēngkāi yǎnjing.",
+   "“Āiyā! Nǐ bú shì wǒ bàba!”",
+   "“Nǐ hǎo, Leo!” Nam lǎoshī shuō.",
+   "Ránhòu, Leo qù shāngdiàn gěi Nam lǎoshī mǎi yí ge dà dàngāo."
+  ]
+ },
+ {
+  "k": "U5BB",
+  "b": 24,
+  "loai": "Big book",
+  "en": "Where Is Everyone Going?",
+  "zh": "大家去哪儿？",
+  "g": [
+   "Bông ốm ở nhà, bạn nào đi qua cũng bận. Hoá ra ai cũng đang đi mua quà để đến chơi với Bông.",
+   "Một bạn ngồi \"cửa sổ\", các bạn khác đi ngang qua và trả lời đi đâu, làm gì."
+  ],
+  "p": [
+   [
+    "Bông doesn't go to school today. She is sad.",
+    "今天Bông不去学校。她很难过。",
+    "Bông quàng khăn, nhìn ra cửa sổ. Hộp khăn giấy bên cạnh.",
+    "Hỏi \"How does she feel?\"."
+   ],
+   [
+    "\"Where are you going, Leo?\"",
+    "“Leo，你去哪儿？”",
+    "Leo chạy qua, giấu tờ giấy sau lưng.",
+    "Cả lớp hỏi như đang gọi qua cửa sổ."
+   ],
+   [
+    "\"I go to the shop to buy a cake.\"",
+    "“我去商店买蛋糕。”",
+    "Leo chỉ về phía cửa hàng.",
+    "Một bạn chỉ cửa hàng trên bản đồ lớp."
+   ],
+   [
+    "\"Where are you going, Xiaomei?\"",
+    "“Xiaomei，你去哪儿？”",
+    "Xiaomei đạp xe ngang qua.",
+    "Nhóm Anh hỏi."
+   ],
+   [
+    "\"I go to the bookshop to buy a comic.\"",
+    "“我去书店买漫画。”",
+    "Xiaomei vẫy tay, đi luôn.",
+    "Nhóm Trung đáp."
+   ],
+   [
+    "\"Where are you going, Anna?\"",
+    "“Anna，你去哪儿？”",
+    "Anna xách cặp lồng.",
+    "Đổi vai."
+   ],
+   [
+    "\"I go to the restaurant to buy noodles.\"",
+    "“我去饭店买面条。”",
+    "Anna đi nhanh.",
+    "Hỏi \"Is Anna hungry?\"."
+   ],
+   [
+    "\"Where are you going, Mr Nam?\"",
+    "“Nam老师，你去哪儿？”",
+    "Thầy đeo đàn guitar.",
+    "Mời một bạn đóng thầy."
+   ],
+   [
+    "\"I go to the library to read.\"",
+    "“我去图书馆看书。”",
+    "Thầy đi ngược hướng thư viện.",
+    "Hỏi \"Is the library there?\" để lớp nghi ngờ."
+   ],
+   [
+    "Everyone is busy. Bông is very sad.",
+    "大家都很忙。Bông很难过。",
+    "Trời sắp tối, phố vắng.",
+    "Đọc chậm, nhỏ dần."
+   ],
+   [
+    "Knock, knock! \"Where are you going, everyone?\"",
+    "咚，咚！“你们去哪儿？”",
+    "Cửa mở hé, thấy bốn đôi giày.",
+    "Lớp gõ bàn, đoán ai ở ngoài."
+   ],
+   [
+    "\"We go to Bông's home to play!\"",
+    "“我们去Bông家玩！”",
+    "Bốn người, tay đầy quà.",
+    "Cả lớp nói đồng thanh."
+   ],
+   [
+    "First, they eat cake and noodles. Then, they read and sing.",
+    "他们先吃蛋糕和面条，然后看书，唱歌。",
+    "Phòng Bông rộn ràng, thầy đàn.",
+    "Lớp kể lại bằng First, Then."
+   ],
+   [
+    "Where are you going? I go to the ___. My name is ___.",
+    "你去哪儿？我去___。我叫___。",
+    "Khung ảnh và con đường trống để vẽ nơi đến.",
+    "Từng bạn chọn nơi và nói để làm gì."
+   ]
+  ],
+  "nE": 106,
+  "lo": 9,
+  "moi": [
+   "bông",
+   "bông's"
+  ],
+  "som": [
+   "knock"
+  ],
+  "tpy": "Dàjiā qù nǎr?",
+  "py": [
+   "Jīntiān Bông bú qù xuéxiào. Tā hěn nánguò.",
+   "“Leo, nǐ qù nǎr?”",
+   "“Wǒ qù shāngdiàn mǎi dàngāo.”",
+   "“Xiaomei, nǐ qù nǎr?”",
+   "“Wǒ qù shūdiàn mǎi mànhuà.”",
+   "“Anna, nǐ qù nǎr?”",
+   "“Wǒ qù fàndiàn mǎi miàntiáo.”",
+   "“Nam lǎoshī, nǐ qù nǎr?”",
+   "“Wǒ qù túshūguǎn kànshū.”",
+   "Dàjiā dōu hěn máng. Bông hěn nánguò.",
+   "Dōng, dōng! “Nǐmen qù nǎr?”",
+   "“Wǒmen qù Bông jiā wán!”",
+   "Tāmen xiān chī dàngāo hé miàntiáo, ránhòu kànshū, chànggē.",
+   "Nǐ qù nǎr? Wǒ qù ___. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "U7R1",
+  "b": 30,
+  "loai": "Reader tuần 1",
+  "en": "Leo's Big Ship",
+  "zh": "Leo的大船",
+  "g": [
+   "Chiếc thuyền giấy to quá, xe nào cũng không chở nổi. Trời mưa ngập phố thì chỉ thuyền đi được.",
+   "Con gấp thuyền giấy, thả nước rồi nói: \"I go to … by ship.\""
+  ],
+  "p": [
+   [
+    "\"Look at my big ship!\" says Leo.",
+    "“看我的大船！”Leo说。",
+    "Thuyền bằng hộp giấy, to hơn cửa nhà."
+   ],
+   [
+    "\"Let's go by bike!\" Oh dear! It's very big!",
+    "“我们骑自行车去吧！”哎呀！船太大了！",
+    "Thuyền đặt lên xe đạp, xe bẹp bánh."
+   ],
+   [
+    "\"Let's go by car!\" Oh dear! It's very big!",
+    "“我们开车去吧！”哎呀！船太大了！",
+    "Thuyền trên nóc xe, chỉ thấy bốn bánh."
+   ],
+   [
+    "\"Let's go by bus!\" Oh dear! It's very big!",
+    "“我们坐公共汽车去吧！”哎呀！船太大了！",
+    "Thuyền kẹt ở cửa xe buýt của bố Bông."
+   ],
+   [
+    "Oh no! It's rainy!",
+    "哎呀！下雨了！",
+    "Mưa rào, mọi người chạy."
+   ],
+   [
+    "Look at the street! Water, water, water!",
+    "看街上！水，水，水！",
+    "Phố ngập đến bánh xe, một con cá bơi qua."
+   ],
+   [
+    "The cars can't go. The bus can't go.",
+    "汽车不能走。公共汽车不能走。",
+    "Xe đứng yên, bố Bông trèo lên ghế."
+   ],
+   [
+    "\"Don't worry! Sit on my ship!\" says Leo.",
+    "“别担心！坐我的船吧！”Leo说。",
+    "Leo cầm chổi làm mái chèo."
+   ],
+   [
+    "Bông, Anna and Xiaomei sit on the ship, too.",
+    "Bông，Anna和Xiaomei也坐船。",
+    "Các bạn trèo từ cửa sổ xuống thuyền. Vịt bơi trước dẫn đường."
+   ],
+   [
+    "\"How do you go to school, Leo?\" says Mr Nam.",
+    "“Leo，你怎么来学校？”Nam老师说。",
+    "Thầy đứng ở cổng, xắn quần."
+   ],
+   [
+    "\"I go to school by ship!\"",
+    "“我坐船来学校！”",
+    "Leo đứng ở mũi thuyền, tạo dáng."
+   ],
+   [
+    "\"It's easy!\"",
+    "“很容易！”",
+    "Thầy cũng lên thuyền, thuyền bắt đầu mềm ra."
+   ]
+  ],
+  "nE": 88,
+  "lo": 9,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Leo de dà chuán",
+  "py": [
+   "“Kàn wǒ de dà chuán!” Leo shuō.",
+   "“Wǒmen qí zìxíngchē qù ba!” Āiyā! Chuán tài dà le!",
+   "“Wǒmen kāichē qù ba!” Āiyā! Chuán tài dà le!",
+   "“Wǒmen zuò gōnggòng qìchē qù ba!” Āiyā! Chuán tài dà le!",
+   "Āiyā! Xiàyǔ le!",
+   "Kàn jiēshang! Shuǐ, shuǐ, shuǐ!",
+   "Qìchē bù néng zǒu. Gōnggòng qìchē bù néng zǒu.",
+   "“Bié dānxīn! Zuò wǒ de chuán ba!” Leo shuō.",
+   "Bông, Anna hé Xiaomei yě zuò chuán.",
+   "“Leo, nǐ zěnme lái xuéxiào?” Nam lǎoshī shuō.",
+   "“Wǒ zuò chuán lái xuéxiào!”",
+   "“Hěn róngyì!”"
+  ]
+ },
+ {
+  "k": "U7R2",
+  "b": 32,
+  "loai": "Reader tuần 2",
+  "en": "Grandpa Walks",
+  "zh": "爷爷走路",
+  "g": [
+   "Xe nào cũng kẹt giữa phố. Người đi bộ cùng vịt lại đến công viên đầu tiên.",
+   "Con hỏi cả nhà: \"How do you go to work?\" rồi vẽ bảng."
+  ],
+  "p": [
+   [
+    "It's Sunday. Let's go to the park!",
+    "今天星期天。我们去公园吧！",
+    "Cả nhà đứng trước cửa, giỏ đồ ăn trưa."
+   ],
+   [
+    "How does Dad go? He drives his car.",
+    "爸爸怎么去？他开车去。",
+    "Bố đeo kính râm, nổ máy."
+   ],
+   [
+    "How does Mom go? She rides her motorbike.",
+    "妈妈怎么去？她骑摩托车去。",
+    "Mẹ đội mũ bảo hiểm."
+   ],
+   [
+    "How does Leo go? He takes a taxi.",
+    "Leo怎么去？他坐出租车去。",
+    "Leo thò đầu ra vẫy."
+   ],
+   [
+    "How does Bông go? She rides her bike.",
+    "Bông怎么去？她骑自行车去。",
+    "Bông đội mũ bảo hiểm, chở cún trong giỏ."
+   ],
+   [
+    "How does Grandpa go? He walks with his duck.",
+    "爷爷怎么去？他和鸭子一起走路去。",
+    "Ông chống gậy, vịt đi trước. Cả nhà che miệng cười."
+   ],
+   [
+    "Oh dear! The street is very busy!",
+    "哎呀！街上车很多！",
+    "Kẹt xe dài đến chân trời."
+   ],
+   [
+    "The car can't go. The motorbike can't go.",
+    "汽车不能走。摩托车不能走。",
+    "Bố gục lên vô lăng, mẹ thở dài."
+   ],
+   [
+    "The taxi can't go. The bike can't go. Beep! Beep!",
+    "出租车不能走。自行车不能走。嘀！嘀！",
+    "Bông dắt xe. Phía sau, ông và vịt đi qua, vẫy tay."
+   ],
+   [
+    "It's one o'clock. \"We are hungry!\"",
+    "现在一点。“我们饿了！”",
+    "Bốn người đến nơi, mệt lử."
+   ],
+   [
+    "Grandpa and his duck are here!",
+    "爷爷和鸭子在这儿！",
+    "Ông nằm võng, vịt đeo kính râm."
+   ],
+   [
+    "\"Walking is easy!\" says Grandpa.",
+    "“走路很容易！”爷爷说。",
+    "Đồ ăn bày sẵn, thiếu mất một cái bánh. Vịt lau mỏ."
+   ]
+  ],
+  "nE": 90,
+  "lo": 6,
+  "moi": [
+   "beep",
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Yéye zǒulù",
+  "py": [
+   "Jīntiān xīngqītiān. Wǒmen qù gōngyuán ba!",
+   "Bàba zěnme qù? Tā kāichē qù.",
+   "Māma zěnme qù? Tā qí mótuōchē qù.",
+   "Leo zěnme qù? Tā zuò chūzūchē qù.",
+   "Bông zěnme qù? Tā qí zìxíngchē qù.",
+   "Yéye zěnme qù? Tā hé yāzi yìqǐ zǒulù qù.",
+   "Āiyā! Jiēshang chē hěn duō!",
+   "Qìchē bù néng zǒu. Mótuōchē bù néng zǒu.",
+   "Chūzūchē bù néng zǒu. Zìxíngchē bù néng zǒu. Dī! Dī!",
+   "Xiànzài yì diǎn. “Wǒmen è le!”",
+   "Yéye hé yāzi zài zhèr!",
+   "“Zǒulù hěn róngyì!” Yéye shuō."
+  ]
+ },
+ {
+  "k": "U7BB",
+  "b": 32,
+  "loai": "Big book",
+  "en": "How Do You Go to School?",
+  "zh": "你怎么去学校？",
+  "g": [
+   "Nghe tiếng động đoán phương tiện. Tiếng \"Whoosh\" không phải máy bay mà là thầy Nam đi ván trượt.",
+   "Khảo sát lớp: đếm số bạn đi xe buýt, xe đạp, xe máy, đi bộ rồi vẽ cột."
+  ],
+  "p": [
+   [
+    "It's eight o'clock. Look at the school door!",
+    "现在八点。看学校的门！",
+    "Cổng trường, sương mờ, chưa thấy ai.",
+    "Hỏi \"Who is first?\"."
+   ],
+   [
+    "Ring! Ring! How does Anna go to school?",
+    "叮！叮！Anna怎么去学校？",
+    "Chỉ thấy bánh xe tròn sau tường.",
+    "Làm tiếng chuông, lớp đoán."
+   ],
+   [
+    "She rides her bike!",
+    "她骑自行车去！",
+    "Anna đội mũ bảo hiểm, bím tóc bay.",
+    "Lớp đạp xe tại chỗ."
+   ],
+   [
+    "Vroom! Vroom! How does Bông's brother go to school?",
+    "轰！轰！Bông的哥哥怎么去学校？",
+    "Khói và một chiếc mũ.",
+    "Lớp làm tiếng máy."
+   ],
+   [
+    "He goes by motorbike with Mom!",
+    "他坐妈妈的摩托车去！",
+    "Anh ôm mẹ, cả hai đội mũ bảo hiểm.",
+    "Hỏi \"Who drives?\"."
+   ],
+   [
+    "Beep! Beep! How does Xiaomei go to school?",
+    "嘀！嘀！Xiaomei怎么去学校？",
+    "Một cái đèn vàng.",
+    "Nhóm Anh hỏi, nhóm Trung đoán."
+   ],
+   [
+    "She takes a taxi!",
+    "她坐出租车去！",
+    "Xiaomei xuống taxi với cây đàn to.",
+    "Hỏi \"Why a taxi?\", chấp nhận tiếng Việt."
+   ],
+   [
+    "Whoosh! Whoosh! How does Mr Nam go to school?",
+    "呼！呼！Nam老师怎么去学校？",
+    "Cái bóng lớn giang tay như máy bay.",
+    "Lớp đoán plane, helicopter. Ghi lên bảng."
+   ],
+   [
+    "He goes by skateboard!",
+    "他滑滑板去！",
+    "Thầy đi ván trượt, cà vạt bay, giấy tờ bay.",
+    "Lớp giữ thăng bằng một chân."
+   ],
+   [
+    "Quack! Quack! How does the duck go to school?",
+    "嘎嘎！鸭子怎么去学校？",
+    "Một chiếc lông trắng rơi.",
+    "Hỏi \"Can the duck fly?\"."
+   ],
+   [
+    "It takes the bus with Bông and Leo!",
+    "它和Bông，Leo一起坐公共汽车去！",
+    "Vịt ngồi ghế đầu, đeo thẻ xe.",
+    "Hát một đoạn về bánh xe."
+   ],
+   [
+    "\"Quack! I like school!\"",
+    "“嘎嘎！我喜欢学校！”",
+    "Vịt chạy vào lớp, thầy Nam xếp thêm ghế.",
+    "Lớp chào vịt."
+   ],
+   [
+    "How do you go to school? I go by ___. My name is ___.",
+    "你怎么去学校？我___去。我叫___。",
+    "Khung ảnh và ô vẽ phương tiện.",
+    "Từng bạn làm tiếng động, lớp đoán rồi mới nói."
+   ]
+  ],
+  "nE": 93,
+  "lo": 8,
+  "moi": [
+   "beep",
+   "bông",
+   "bông's",
+   "vroom"
+  ],
+  "som": [],
+  "tpy": "Nǐ zěnme qù xuéxiào?",
+  "py": [
+   "Xiànzài bā diǎn. Kàn xuéxiào de mén!",
+   "Dīng! Dīng! Anna zěnme qù xuéxiào?",
+   "Tā qí zìxíngchē qù!",
+   "Hōng! Hōng! Bông de gēge zěnme qù xuéxiào?",
+   "Tā zuò māma de mótuōchē qù!",
+   "Dī! Dī! Xiaomei zěnme qù xuéxiào?",
+   "Tā zuò chūzūchē qù!",
+   "Hū! Hū! Nam lǎoshī zěnme qù xuéxiào?",
+   "Tā huá huábǎn qù!",
+   "Gāgā! Yāzi zěnme qù xuéxiào?",
+   "Tā hé Bông, Leo yìqǐ zuò gōnggòng qìchē qù!",
+   "“Gāgā! Wǒ xǐhuan xuéxiào!”",
+   "Nǐ zěnme qù xuéxiào? Wǒ ___ qù. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "U8R1",
+  "b": 34,
+  "loai": "Reader tuần 1",
+  "en": "An Animal in the Dark",
+  "zh": "黑黑的动物",
+  "g": [
+   "Theo truyện dân gian thầy bói xem voi, Trung Quốc gọi là 盲人摸象. Mỗi bạn sờ một chỗ nên đoán bốn con khác nhau.",
+   "Con che mắt người nhà, đưa một đồ vật cho sờ và hỏi: \"What is it?\""
+  ],
+  "p": [
+   [
+    "It's evening at the zoo. It's very dark.",
+    "晚上，动物园很黑。",
+    "Bốn bạn và thầy Nam đứng trong nhà thú, chỉ thấy bóng."
+   ],
+   [
+    "\"What animal is this?\" says Mr Nam.",
+    "“这是什么动物？”Nam老师说。",
+    "Một khối đen khổng lồ. Thầy cười bí hiểm."
+   ],
+   [
+    "Leo touches its nose. \"It's so long! It's a snake!\"",
+    "Leo摸它的鼻子。“真长！是蛇！”",
+    "Leo ôm cái vòi, tưởng rắn."
+   ],
+   [
+    "Anna touches its leg. \"It's so tall! It's a giraffe!\"",
+    "Anna摸它的腿。“真高！是长颈鹿！”",
+    "Anna ôm cái chân to."
+   ],
+   [
+    "Xiaomei touches its tail. \"It's so short! It's a mouse!\"",
+    "Xiaomei摸它的尾巴。“真短！是老鼠！”",
+    "Xiaomei cầm chỏm đuôi."
+   ],
+   [
+    "Bông touches its ear. \"It's so big! It's a bird!\"",
+    "Bông摸它的耳朵。“真大！是鸟！”",
+    "Tai phe phẩy như cánh."
+   ],
+   [
+    "\"A snake!\" \"No! A giraffe!\"",
+    "“是蛇！”“不是！是长颈鹿！”",
+    "Leo và Anna cãi nhau."
+   ],
+   [
+    "\"A mouse!\" \"No! A bird!\"",
+    "“是老鼠！”“不是！是鸟！”",
+    "Xiaomei và Bông cãi nhau. Con vật chớp mắt."
+   ],
+   [
+    "\"Look, everyone!\" says Mr Nam.",
+    "“大家看！”Nam老师说。",
+    "Thầy bật đèn."
+   ],
+   [
+    "Wow! It's an elephant!",
+    "哇！是大象！",
+    "Voi hiện ra trọn trang, bốn bạn vẫn ôm bốn chỗ."
+   ],
+   [
+    "Its nose is long, but its tail is short.",
+    "它的鼻子很长，可是尾巴很短。",
+    "Bốn bạn chỉ từng phần, cười."
+   ],
+   [
+    "\"Hello, elephant!\" Whoosh! Water, water, water!",
+    "“你好，大象！”哗！水，水，水！",
+    "Voi phun nước, cả bọn ướt, thầy che cặp."
+   ]
+  ],
+  "nE": 89,
+  "lo": 9,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Hēihēi de dòngwù",
+  "py": [
+   "Wǎnshang, dòngwùyuán hěn hēi.",
+   "“Zhè shì shénme dòngwù?” Nam lǎoshī shuō.",
+   "Leo mō tā de bízi. “Zhēn cháng! Shì shé!”",
+   "Anna mō tā de tuǐ. “Zhēn gāo! Shì chángjǐnglù!”",
+   "Xiaomei mō tā de wěiba. “Zhēn duǎn! Shì lǎoshǔ!”",
+   "Bông mō tā de ěrduo. “Zhēn dà! Shì niǎo!”",
+   "“Shì shé!” “Bú shì! Shì chángjǐnglù!”",
+   "“Shì lǎoshǔ!” “Bú shì! Shì niǎo!”",
+   "“Dàjiā kàn!” Nam lǎoshī shuō.",
+   "Wā! Shì dàxiàng!",
+   "Tā de bízi hěn cháng, kěshì wěiba hěn duǎn.",
+   "“Nǐ hǎo, dàxiàng!” Huā! Shuǐ, shuǐ, shuǐ!"
+  ]
+ },
+ {
+  "k": "U8R2",
+  "b": 36,
+  "loai": "Reader tuần 2",
+  "en": "Mr Monkey",
+  "zh": "猴子老师",
+  "g": [
+   "Khỉ lấy mũ, kính và sách để làm thầy giáo cho cả sở thú. Thầy Nam lo mất việc.",
+   "Con đội mũ, đeo kính làm thầy khỉ, dạy đồ chơi ở nhà ba từ."
+  ],
+  "p": [
+   [
+    "Leo and Anna are at the zoo with Mr Nam.",
+    "Leo，Anna和Nam老师在动物园。",
+    "Khỉ con trên cành, nhìn theo."
+   ],
+   [
+    "\"Where is my hat?\"",
+    "“我的帽子在哪儿？”",
+    "Leo sờ đầu. Một cái đuôi biến mất ở góc tranh."
+   ],
+   [
+    "Look! The monkey has got Leo's hat!",
+    "看！猴子拿了Leo的帽子！",
+    "Khỉ đội mũ lệch."
+   ],
+   [
+    "\"Where are my glasses?\"",
+    "“我的眼镜在哪儿？”",
+    "Anna nheo mắt. Kính râm của Anna đã mất."
+   ],
+   [
+    "Look! The monkey has got Anna's glasses!",
+    "看！猴子拿了Anna的眼镜！",
+    "Khỉ đeo kính, soi mình xuống hồ."
+   ],
+   [
+    "\"Where is my book?\"",
+    "“我的书在哪儿？”",
+    "Thầy lục cặp."
+   ],
+   [
+    "Look! The monkey has got Mr Nam's book!",
+    "看！猴子拿了Nam老师的书！",
+    "Khỉ chạy, sách kẹp nách."
+   ],
+   [
+    "Where is the monkey now?",
+    "猴子现在在哪儿？",
+    "Ba thầy trò đi theo dấu vỏ chuối."
+   ],
+   [
+    "It has got a hat, glasses and a book.",
+    "它有帽子，眼镜和书。",
+    "Khỉ đứng trên tảng đá như bục giảng."
+   ],
+   [
+    "It has got a lot of students, too!",
+    "它也有很多学生！",
+    "Voi, hươu cao cổ, rắn, gấu trúc ngồi thành hàng."
+   ],
+   [
+    "\"One, two, three!\" \"Ooh! Ooh! Ooh!\" say the animals.",
+    "“一，二，三！”“呜！呜！呜！”动物们说。",
+    "Khỉ chỉ thước, cả lớp thú đọc theo."
+   ],
+   [
+    "\"Oh dear! Mr Monkey has got my job!\" says Mr Nam.",
+    "“哎呀！猴子老师做我的工作了！”Nam老师说。",
+    "Thầy ngồi xuống hàng cuối, giơ tay phát biểu."
+   ]
+  ],
+  "nE": 86,
+  "lo": 10,
+  "moi": [
+   "nam's",
+   "ooh"
+  ],
+  "som": [],
+  "tpy": "Hóuzi lǎoshī",
+  "py": [
+   "Leo, Anna hé Nam lǎoshī zài dòngwùyuán.",
+   "“Wǒ de màozi zài nǎr?”",
+   "Kàn! Hóuzi ná le Leo de màozi!",
+   "“Wǒ de yǎnjìng zài nǎr?”",
+   "Kàn! Hóuzi ná le Anna de yǎnjìng!",
+   "“Wǒ de shū zài nǎr?”",
+   "Kàn! Hóuzi ná le Nam lǎoshī de shū!",
+   "Hóuzi xiànzài zài nǎr?",
+   "Tā yǒu màozi, yǎnjìng hé shū.",
+   "Tā yě yǒu hěn duō xuésheng!",
+   "“Yī, èr, sān!” “Wū! Wū! Wū!” Dòngwùmen shuō.",
+   "“Āiyā! Hóuzi lǎoshī zuò wǒ de gōngzuò le!” Nam lǎoshī shuō."
+  ]
+ },
+ {
+  "k": "U8BB",
+  "b": 36,
+  "loai": "Big book",
+  "en": "The Zoo Bus",
+  "zh": "动物园的公共汽车",
+  "g": [
+   "Xe buýt chở voi, hươu cao cổ vẫn chịu được, thêm một chú chuột thì vỡ tung. Voi cõng cả xe về.",
+   "Xếp ghế thành xe buýt, từng bạn làm con vật lên xe và nói câu của mình."
+  ],
+  "p": [
+   [
+    "Look! Dad drives a yellow bus to the zoo.",
+    "看！爸爸开黄色的公共汽车去动物园。",
+    "Bố Bông lái, xe còn mới tinh.",
+    "Hỏi \"Who is the driver?\"."
+   ],
+   [
+    "Look! What animal is this?",
+    "看！这是什么动物？",
+    "Một cái đuôi dài ở cửa xe.",
+    "Cho lớp đoán từ cái đuôi."
+   ],
+   [
+    "This is a monkey. Its tail is so long!",
+    "这是猴子。它的尾巴真长！",
+    "Khỉ treo trên tay vịn.",
+    "Lớp làm khỉ, rồi ngồi xuống."
+   ],
+   [
+    "Look! What animal is this?",
+    "看！这是什么动物？",
+    "Bốn cái chân dài, không thấy đầu.",
+    "Hỏi \"Is it tall or short?\"."
+   ],
+   [
+    "This is a giraffe. Its neck is so long!",
+    "这是长颈鹿。它的脖子真长！",
+    "Cổ thò qua nóc xe.",
+    "Lớp vươn cổ."
+   ],
+   [
+    "Look! What animal is this?",
+    "看！这是什么动物？",
+    "Chỉ thấy vệt dài trên cỏ.",
+    "Hỏi \"Has it got legs?\"."
+   ],
+   [
+    "This is a snake. It hasn't got legs!",
+    "这是蛇。它没有腿！",
+    "Rắn quấn quanh vô lăng, bố cứng người.",
+    "Nhóm Anh, nhóm Trung nói nối nhau."
+   ],
+   [
+    "Look! What animal is this?",
+    "看！这是什么动物？",
+    "Trang tối om, một con mắt.",
+    "Đọc thật chậm."
+   ],
+   [
+    "This is an elephant. It is so big!",
+    "这是大象。它真大！",
+    "Voi kẹt ở cửa, xe phồng ra.",
+    "Lớp chen sát vào nhau."
+   ],
+   [
+    "Look! What animal is this?",
+    "看！这是什么动物？",
+    "Cái bóng to trên tường.",
+    "Hỏi \"Big or small?\", chắc chắn lớp nói big."
+   ],
+   [
+    "This is a mouse. It is so small!",
+    "这是老鼠。它真小！",
+    "Chuột bé xíu, bóng to là do đèn.",
+    "Lớp nói thật bé."
+   ],
+   [
+    "Boom! Oh dear!",
+    "嘭！哎呀！",
+    "Xe vỡ tung, mỗi con một bánh xe.",
+    "Cả lớp hô \"Boom!\"."
+   ],
+   [
+    "Don't worry! The elephant can take the bus home!",
+    "别担心！大象可以带公共汽车回家！",
+    "Voi cõng xe, bố ngồi trên cùng.",
+    "Hỏi \"Who is the driver now?\"."
+   ],
+   [
+    "Which animal do you like? I like the ___. My name is ___.",
+    "你喜欢什么动物？我喜欢___。我叫___。",
+    "Khung ảnh có cửa sổ xe buýt.",
+    "Từng bạn lên xe với con vật mình thích."
+   ]
+  ],
+  "nE": 99,
+  "lo": 8,
+  "moi": [],
+  "som": [
+   "boom"
+  ],
+  "tpy": "Dòngwùyuán de gōnggòng qìchē",
+  "py": [
+   "Kàn! Bàba kāi huángsè de gōnggòng qìchē qù dòngwùyuán.",
+   "Kàn! Zhè shì shénme dòngwù?",
+   "Zhè shì hóuzi. Tā de wěiba zhēn cháng!",
+   "Kàn! Zhè shì shénme dòngwù?",
+   "Zhè shì chángjǐnglù. Tā de bózi zhēn cháng!",
+   "Kàn! Zhè shì shénme dòngwù?",
+   "Zhè shì shé. Tā méi yǒu tuǐ!",
+   "Kàn! Zhè shì shénme dòngwù?",
+   "Zhè shì dàxiàng. Tā zhēn dà!",
+   "Kàn! Zhè shì shénme dòngwù?",
+   "Zhè shì lǎoshǔ. Tā zhēn xiǎo!",
+   "Pēng! Āiyā!",
+   "Bié dānxīn! Dàxiàng kěyǐ dài gōnggòng qìchē huíjiā!",
+   "Nǐ xǐhuan shénme dòngwù? Wǒ xǐhuan ___. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "T19",
+  "b": 38,
+  "loai": "Reader ôn Unit 5–8",
+  "en": "The Long, Long Scarf",
+  "zh": "长长的围巾",
+  "g": [
+   "Bà đan khăn ở mọi nơi, khăn dài đến mức phải đi xe tải. Khăn là cho hươu cao cổ.",
+   "Con dán giấy thành khăn dài, đo xem quấn được mấy vòng quanh mình."
+  ],
+  "p": [
+   [
+    "Grandma makes a red scarf for a friend.",
+    "奶奶给一个朋友做红色的围巾。",
+    "Bà đan trên ghế, khăn dài bằng cánh tay."
+   ],
+   [
+    "It's long. \"Is it for Dad?\" \"No.\"",
+    "围巾很长。“是给爸爸的吗？”“不是。”",
+    "Bông quấn thử cho bố, vẫn thừa."
+   ],
+   [
+    "It's very long. \"Is it for Mom?\" \"No.\"",
+    "围巾很长很长。“是给妈妈的吗？”“不是。”",
+    "Ở bệnh viện, khăn trải dọc hành lang, bác sĩ bước qua."
+   ],
+   [
+    "It's so long! \"Is it for the chef?\" \"No.\"",
+    "围巾真长！“是给厨师的吗？”“不是。”",
+    "Ở nhà hàng, đầu bếp vấp khăn, tô mì bay."
+   ],
+   [
+    "\"Let's go to the zoo!\" says Grandma.",
+    "“我们去动物园吧！”奶奶说。",
+    "Bà cất kim đan."
+   ],
+   [
+    "They take a bus. The scarf goes by lorry!",
+    "她们坐公共汽车，围巾坐卡车！",
+    "Xe tải chở cuộn khăn khổng lồ chạy sau xe buýt."
+   ],
+   [
+    "\"Is it for the elephant?\" \"No. Its neck is short.\"",
+    "“是给大象的吗？”“不是。它的脖子很短。”",
+    "Voi nhìn khăn, thất vọng."
+   ],
+   [
+    "\"Is it for the monkey?\" \"No. It's small.\"",
+    "“是给猴子的吗？”“不是。它很小。”",
+    "Khỉ chui trong khăn, chỉ thấy đuôi."
+   ],
+   [
+    "\"My friend is tall.\"",
+    "“我的朋友很高。”",
+    "Bà chỉ lên trời. Chỉ thấy bốn cái chân."
+   ],
+   [
+    "\"It's a giraffe! Its neck is so long!\"",
+    "“是长颈鹿！它的脖子真长！”",
+    "Hươu cao cổ run vì lạnh."
+   ],
+   [
+    "The giraffe is happy.",
+    "长颈鹿很开心。",
+    "Khăn quấn vừa khít từ đầu đến vai."
+   ],
+   [
+    "\"Oh dear! The snake wants a scarf, too!\"",
+    "“哎呀！蛇也想要围巾！”",
+    "Cả đàn rắn xếp hàng. Bà lấy lại kim đan."
+   ]
+  ],
+  "nE": 90,
+  "lo": 8,
+  "moi": [],
+  "som": [],
+  "tpy": "Chángcháng de wéijīn",
+  "py": [
+   "Nǎinai gěi yí ge péngyou zuò hóngsè de wéijīn.",
+   "Wéijīn hěn cháng. “Shì gěi bàba de ma?” “Bú shì.”",
+   "Wéijīn hěn cháng hěn cháng. “Shì gěi māma de ma?” “Bú shì.”",
+   "Wéijīn zhēn cháng! “Shì gěi chúshī de ma?” “Bú shì.”",
+   "“Wǒmen qù dòngwùyuán ba!” Nǎinai shuō.",
+   "Tāmen zuò gōnggòng qìchē, wéijīn zuò kǎchē!",
+   "“Shì gěi dàxiàng de ma?” “Bú shì. Tā de bózi hěn duǎn.”",
+   "“Shì gěi hóuzi de ma?” “Bú shì. Tā hěn xiǎo.”",
+   "“Wǒ de péngyou hěn gāo.”",
+   "“Shì chángjǐnglù! Tā de bózi zhēn cháng!”",
+   "Chángjǐnglù hěn kāixīn.",
+   "“Āiyā! Shé yě xiǎngyào wéijīn!”"
+  ]
+ },
+ {
+  "k": "U9R1",
+  "b": 40,
+  "loai": "Reader tuần 1",
+  "en": "The Cow Says Oink!",
+  "zh": "牛说“哼哼”！",
+  "g": [
+   "Con nào cũng kêu sai tiếng vì cả nông trại mặc đồ của nhau. Ông thì mặc đồ ngựa.",
+   "Con mặc áo của người khác trong nhà, kêu tiếng một con vật cho mọi người đoán."
+  ],
+  "p": [
+   [
+    "Bông and Leo are on Grandpa's farm.",
+    "Bông和Leo在爷爷的农场。",
+    "Cổng nông trại, có dây treo đầy quần áo."
+   ],
+   [
+    "\"Good morning, cow!\" \"Oink! Oink!\"",
+    "“早上好，牛！”“哼哼！”",
+    "Con bò tròn, thấp, đuôi xoăn."
+   ],
+   [
+    "\"You're not a cow! You're a fat pig!\"",
+    "“你不是牛！你是胖胖的猪！”",
+    "Lợn cởi áo khoác đen trắng, cười."
+   ],
+   [
+    "\"Good morning, sheep!\" \"Moo! Moo!\"",
+    "“早上好，羊！”“哞！哞！”",
+    "Con cừu to quá khổ, có sừng."
+   ],
+   [
+    "\"You're not a sheep! You're a big cow!\"",
+    "“你不是羊！你是大大的牛！”",
+    "Bò mặc áo len trắng, len bung."
+   ],
+   [
+    "\"Good morning, chicken!\" \"Baa! Baa!\"",
+    "“早上好，鸡！”“咩！咩！”",
+    "Con gà bốn chân."
+   ],
+   [
+    "\"You're not a chicken! You're a thin sheep!\"",
+    "“你不是鸡！你是瘦瘦的羊！”",
+    "Cừu gầy đeo mỏ giấy."
+   ],
+   [
+    "\"Good morning, Grandpa!\" \"Quack! Quack!\"",
+    "“早上好，爷爷！”“嘎嘎！”",
+    "Người thấp tịt đội nón lá, áo dài chấm đất."
+   ],
+   [
+    "\"You're not Grandpa! You're the duck!\"",
+    "“你不是爷爷！你是鸭子！”",
+    "Vịt thò đầu khỏi áo ông."
+   ],
+   [
+    "\"Where is Grandpa?\" They look in the barn.",
+    "“爷爷在哪儿？”他们去谷仓里看看。",
+    "Hai bạn đẩy cửa kho."
+   ],
+   [
+    "There is an old horse. It has got Grandpa's shoes!",
+    "有一匹老马。它穿着爷爷的鞋！",
+    "Con ngựa đứng bằng hai chân, đi dép ông."
+   ],
+   [
+    "\"Good morning, Grandpa!\" \"Moo! Oh, sorry! Neigh!\"",
+    "“早上好，爷爷！”“哞！啊，对不起！咴咴！”",
+    "Ông bỏ đầu ngựa ra, cả nông trại cười lăn."
+   ]
+  ],
+  "nE": 82,
+  "lo": 7,
+  "moi": [
+   "bông",
+   "neigh"
+  ],
+  "som": [],
+  "tpy": "Niú shuō “Hēnghēng”!",
+  "py": [
+   "Bông hé Leo zài yéye de nóngchǎng.",
+   "“Zǎoshang hǎo, niú!” “Hēnghēng!”",
+   "“Nǐ bú shì niú! Nǐ shì pàngpàng de zhū!”",
+   "“Zǎoshang hǎo, yáng!” “Mōu! Mōu!”",
+   "“Nǐ bú shì yáng! Nǐ shì dàdà de niú!”",
+   "“Zǎoshang hǎo, jī!” “Miē! Miē!”",
+   "“Nǐ bú shì jī! Nǐ shì shòushòu de yáng!”",
+   "“Zǎoshang hǎo, yéye!” “Gāgā!”",
+   "“Nǐ bú shì yéye! Nǐ shì yāzi!”",
+   "“Yéye zài nǎr?” Tāmen qù gǔcāng lǐ kànkan.",
+   "Yǒu yì pǐ lǎo mǎ. Tā chuānzhe yéye de xié!",
+   "“Zǎoshang hǎo, yéye!” “Mōu! À, duìbuqǐ! Huīhuī!”"
+  ]
+ },
+ {
+  "k": "U9R2",
+  "b": 42,
+  "loai": "Reader tuần 2",
+  "en": "Who Is in the Middle?",
+  "zh": "谁在中间？",
+  "g": [
+   "Con nào cũng đòi đứng giữa bức tranh nên làm đổ hết màu. Chỉ vịt con xám còn sạch nên được đứng giữa.",
+   "Con vẽ cả nhà, hỏi mọi người: \"Who is in the middle?\""
+  ],
+  "p": [
+   [
+    "Bông draws the farm.",
+    "Bông画农场。",
+    "Bông có giá vẽ, ba hộp màu đỏ, xanh, vàng."
+   ],
+   [
+    "\"I'm fat and pretty. I'm in the middle!\" says the pig.",
+    "“我胖胖的，很漂亮。我在中间！”猪说。",
+    "Lợn cài nơ, tạo dáng."
+   ],
+   [
+    "\"No! I'm big. I'm in the middle!\"",
+    "“不对！我很大。我在中间！”",
+    "Bò đẩy lợn ra."
+   ],
+   [
+    "\"No! I'm old. I'm in the middle!\"",
+    "“不对！我很老。我在中间！”",
+    "Ngựa đẩy cả hai."
+   ],
+   [
+    "\"And me?\" says a little grey duckling. \"Shh!\"",
+    "“我呢？”一只灰色的小鸭子说。“嘘！”",
+    "Ba con cùng quay lại, vịt con bé tí."
+   ],
+   [
+    "Oink! Moo! Neigh! The animals are angry.",
+    "哼哼！哞！咴咴！动物们很生气。",
+    "Chen lấn, hộp màu nghiêng."
+   ],
+   [
+    "Oh dear! Look at the animals!",
+    "哎呀！看这些动物！",
+    "Màu bắn tung toé."
+   ],
+   [
+    "The pig is red. The cow is blue. The horse is yellow.",
+    "猪是红色的，牛是蓝色的，马是黄色的。",
+    "Ba con ngơ ngác nhìn nhau."
+   ],
+   [
+    "\"Sorry, Bông!\" say the animals.",
+    "“对不起，Bông！”动物们说。",
+    "Ba con cúi đầu, màu nhỏ giọt."
+   ],
+   [
+    "\"Who is clean?\" says Bông.",
+    "“谁很干净？”Bông说。",
+    "Bông nhìn quanh."
+   ],
+   [
+    "The little duckling! Now it's in the middle.",
+    "小鸭子很干净！现在它在中间。",
+    "Vịt con đứng trên thùng gỗ, đỏ mặt."
+   ],
+   [
+    "\"You are very pretty!\" say the animals.",
+    "“你真漂亮！”动物们说。",
+    "Bức tranh hoàn thành, treo ở kho, vịt con giữa ba con đủ màu."
+   ]
+  ],
+  "nE": 87,
+  "lo": 6,
+  "moi": [
+   "bông",
+   "neigh"
+  ],
+  "som": [],
+  "tpy": "Shéi zài zhōngjiān?",
+  "py": [
+   "Bông huà nóngchǎng.",
+   "“Wǒ pàngpàng de, hěn piàoliang. Wǒ zài zhōngjiān!” Zhū shuō.",
+   "“Bú duì! Wǒ hěn dà. Wǒ zài zhōngjiān!”",
+   "“Bú duì! Wǒ hěn lǎo. Wǒ zài zhōngjiān!”",
+   "“Wǒ ne?” Yì zhī huīsè de xiǎo yāzi shuō. “Xū!”",
+   "Hēnghēng! Mōu! Huīhuī! Dòngwùmen hěn shēngqì.",
+   "Āiyā! Kàn zhèxiē dòngwù!",
+   "Zhū shì hóngsè de, niú shì lánsè de, mǎ shì huángsè de.",
+   "“Duìbuqǐ, Bông!” Dòngwùmen shuō.",
+   "“Shéi hěn gānjìng?” Bông shuō.",
+   "Xiǎo yāzi hěn gānjìng! Xiànzài tā zài zhōngjiān.",
+   "“Nǐ zhēn piàoliang!” Dòngwùmen shuō."
+  ]
+ },
+ {
+  "k": "U9BB",
+  "b": 42,
+  "loai": "Big book",
+  "en": "Whose Egg Is This?",
+  "zh": "这是谁的蛋？",
+  "g": [
+   "Trứng to không phải của gà, vịt hay thiên nga. Nở ra một chú cá sấu, gọi ông là mẹ.",
+   "Giấu con vật đồ chơi trong hộp trứng, lớp hỏi \"Is it yours?\" rồi đoán."
+  ],
+  "p": [
+   [
+    "Look! There is a very big egg on the farm!",
+    "看！农场里有一个很大的蛋！",
+    "Quả trứng xanh lá, to bằng cái xô. Ông và Bông đứng cạnh.",
+    "Hỏi \"What colour is it?\"."
+   ],
+   [
+    "\"Chicken, is this egg yours?\"",
+    "“鸡，这是你的蛋吗？”",
+    "Bông bê trứng đến ổ gà.",
+    "Lớp đoán \"Yes\" hay \"No\"."
+   ],
+   [
+    "\"No, it isn't mine. My egg is small.\"",
+    "“不是我的。我的蛋很小。”",
+    "Gà khoe quả trứng nâu nhỏ.",
+    "Lớp làm trứng nhỏ bằng tay."
+   ],
+   [
+    "\"Duck, is this egg yours?\"",
+    "“鸭子，这是你的蛋吗？”",
+    "Trứng đặt cạnh vịt, cao hơn vịt.",
+    "Nhóm Anh hỏi."
+   ],
+   [
+    "\"No, it isn't mine. My egg is white.\"",
+    "“不是我的。我的蛋是白色的。”",
+    "Vịt ngồi thử lên, lăn xuống.",
+    "Nhóm Trung đáp."
+   ],
+   [
+    "\"Cow, is this egg yours?\"",
+    "“牛，这是你的蛋吗？”",
+    "Bò đang nhai cỏ, khựng lại.",
+    "Hỏi \"Has a cow got eggs?\"."
+   ],
+   [
+    "\"Moo! No! I haven't got eggs!\"",
+    "“哞！不是！我没有蛋！”",
+    "Bò cười phun cỏ.",
+    "Chờ lớp cười."
+   ],
+   [
+    "\"Swan, is this egg yours?\"",
+    "“天鹅，这是你的蛋吗？”",
+    "Thiên nga trên ao, vẻ sang trọng.",
+    "Mời một bạn đóng Bông."
+   ],
+   [
+    "\"No, it isn't mine. My egg is grey.\"",
+    "“不是我的。我的蛋是灰色的。”",
+    "Thiên nga quay lưng.",
+    "Ghi bốn màu trứng lên bảng."
+   ],
+   [
+    "Crack! Crack! Look at the egg!",
+    "咔！咔！看这个蛋！",
+    "Vỏ nứt, hai mắt vàng.",
+    "Lớp gõ bàn, đoán con gì."
+   ],
+   [
+    "\"Hello!\" It's a little green crocodile!",
+    "“你好！”是一只绿色的小鳄鱼！",
+    "Cá sấu con, đội vỏ trứng.",
+    "Lớp làm hàm cá sấu bằng tay."
+   ],
+   [
+    "\"Mom!\" \"Oh dear! I'm not your mom!\" says Grandpa.",
+    "“妈妈！”“哎呀！我不是你妈妈！”爷爷说。",
+    "Cá sấu ôm chân ông.",
+    "Hai bạn diễn lại."
+   ],
+   [
+    "Its mom is at the zoo. Let's go by bus!",
+    "它的妈妈在动物园。我们坐公共汽车去吧！",
+    "Ông, Bông và cá sấu trên xe. Cá sấu mẹ vẫy ở cổng.",
+    "Hỏi \"Are they happy?\"."
+   ],
+   [
+    "What is in my egg? A ___! My name is ___.",
+    "我的蛋里有什么？有___！我叫___。",
+    "Khung ảnh hình quả trứng để vẽ con vật.",
+    "Từng bạn vẽ, lớp hỏi \"Is it a…?\"."
+   ]
+  ],
+  "nE": 100,
+  "lo": 9,
+  "moi": [
+   "crack"
+  ],
+  "som": [],
+  "tpy": "Zhè shì shéi de dàn?",
+  "py": [
+   "Kàn! Nóngchǎng lǐ yǒu yí ge hěn dà de dàn!",
+   "“Jī, zhè shì nǐ de dàn ma?”",
+   "“Bú shì wǒ de. Wǒ de dàn hěn xiǎo.”",
+   "“Yāzi, zhè shì nǐ de dàn ma?”",
+   "“Bú shì wǒ de. Wǒ de dàn shì báisè de.”",
+   "“Niú, zhè shì nǐ de dàn ma?”",
+   "“Mōu! Bú shì! Wǒ méi yǒu dàn!”",
+   "“Tiān'é, zhè shì nǐ de dàn ma?”",
+   "“Bú shì wǒ de. Wǒ de dàn shì huīsè de.”",
+   "Kā! Kā! Kàn zhège dàn!",
+   "“Nǐ hǎo!” Shì yì zhī lǜsè de xiǎo èyú!",
+   "“Māma!” “Āiyā! Wǒ bú shì nǐ māma!” Yéye shuō.",
+   "Tā de māma zài dòngwùyuán. Wǒmen zuò gōnggòng qìchē qù ba!",
+   "Wǒ de dàn lǐ yǒu shénme? Yǒu ___! Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "U10R1",
+  "b": 44,
+  "loai": "Reader tuần 1",
+  "en": "I Can See a Bear!",
+  "zh": "我能看见一只熊！",
+  "g": [
+   "Leo nhìn đá ra gấu, sông ra rắn, cây ra hươu cao cổ. Đến khi ngồi lên đá thật thì đá lại kêu \"Moo\".",
+   "Con nhìn mây hoặc bóng, nói mình thấy con gì."
+  ],
+  "p": [
+   [
+    "On Saturday, Leo and Bông go to the mountain.",
+    "星期六，Leo和Bông去山上。",
+    "Sương sớm, thầy Nam đi trước."
+   ],
+   [
+    "\"I can see a bear!\" says Leo.",
+    "“我能看见一只熊！”Leo说。",
+    "Hình đen to trong sương."
+   ],
+   [
+    "\"No, Leo! It's a big stone.\"",
+    "“不是，Leo！是大石头。”",
+    "Tảng đá có rêu như lông."
+   ],
+   [
+    "\"I can see a long snake!\"",
+    "“我能看见一条长蛇！”",
+    "Vệt bạc uốn lượn phía dưới."
+   ],
+   [
+    "\"No, Leo! It's a river.\"",
+    "“不是，Leo！是一条河。”",
+    "Dòng sông lấp lánh."
+   ],
+   [
+    "\"I can see a tall giraffe!\"",
+    "“我能看见一只高高的长颈鹿！”",
+    "Thân dài có đốm."
+   ],
+   [
+    "\"No, Leo! It's a tree.\"",
+    "“不是，Leo！是一棵树。”",
+    "Cây có vỏ lốm đốm, tán như đầu."
+   ],
+   [
+    "\"There are no animals here.\" Leo is sad.",
+    "“这儿没有动物。”Leo很难过。",
+    "Leo xịu mặt. Sau lưng có hai tai động đậy."
+   ],
+   [
+    "Leo sits on a big black stone.",
+    "Leo坐在一块黑色的大石头上。",
+    "Tảng đá có cái đuôi."
+   ],
+   [
+    "\"Moo!\" says the stone.",
+    "“哞！”石头说。",
+    "Leo bật tóc."
+   ],
+   [
+    "\"It's not a stone! It's a cow!\"",
+    "“不是石头！是一头牛！”",
+    "Con bò đen đứng dậy, Leo ngồi trên lưng."
+   ],
+   [
+    "\"I'm so tall! I can see the sea!\" says Leo.",
+    "“我真高！我能看见大海！”Leo说。",
+    "Sương tan, biển ở xa, Leo giang tay trên lưng bò."
+   ]
+  ],
+  "nE": 80,
+  "lo": 9,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Wǒ néng kànjiàn yì zhī xióng!",
+  "py": [
+   "Xīngqīliù, Leo hé Bông qù shān shang.",
+   "“Wǒ néng kànjiàn yì zhī xióng!” Leo shuō.",
+   "“Bú shì, Leo! Shì dà shítou.”",
+   "“Wǒ néng kànjiàn yì tiáo cháng shé!”",
+   "“Bú shì, Leo! Shì yì tiáo hé.”",
+   "“Wǒ néng kànjiàn yì zhī gāogāo de chángjǐnglù!”",
+   "“Bú shì, Leo! Shì yì kē shù.”",
+   "“Zhèr méi yǒu dòngwù.” Leo hěn nánguò.",
+   "Leo zuò zài yí kuài hēisè de dà shítou shang.",
+   "“Mōu!” Shítou shuō.",
+   "“Bú shì shítou! Shì yì tóu niú!”",
+   "“Wǒ zhēn gāo! Wǒ néng kànjiàn dàhǎi!” Leo shuō."
+  ]
+ },
+ {
+  "k": "U10R2",
+  "b": 46,
+  "loai": "Reader tuần 2",
+  "en": "The Moon in the River",
+  "zh": "河里的月亮",
+  "g": [
+   "Theo truyện dân gian Trung Quốc 猴子捞月, đàn khỉ nối đuôi nhau vớt mặt trăng dưới sông.",
+   "Con soi đèn vào chậu nước, tìm \"mặt trăng\" rồi kể lại truyện."
+  ],
+  "p": [
+   [
+    "It's night. A little monkey sits in a tree.",
+    "晚上，一只小猴子坐在树上。",
+    "Rừng đêm, trăng tròn bị lá che một phần."
+   ],
+   [
+    "\"Oh dear! The moon is in the river!\"",
+    "“哎呀！月亮在河里！”",
+    "Bóng trăng trên mặt nước."
+   ],
+   [
+    "\"Don't worry! We can pick it!\" says Dad.",
+    "“别担心！我们可以捞月亮！”爸爸说。",
+    "Khỉ bố vỗ ngực."
+   ],
+   [
+    "One monkey, two monkeys, three monkeys!",
+    "一只猴子，两只猴子，三只猴子！",
+    "Đàn khỉ nắm đuôi nhau thả xuống từ cành cây."
+   ],
+   [
+    "The little monkey touches the water. Splash!",
+    "小猴子摸到水。哗！",
+    "Trăng vỡ thành gợn sóng."
+   ],
+   [
+    "\"Oh no! Where is the moon?\"",
+    "“哎呀！月亮在哪儿？”",
+    "Cả đàn hốt hoảng."
+   ],
+   [
+    "\"Look! It's in the river again!\" Splash!",
+    "“看！它又在河里了！”哗！",
+    "Mặt nước lặng, trăng lại hiện. Một con cá cười."
+   ],
+   [
+    "\"Oh no! Where is the moon?\"",
+    "“哎呀！月亮在哪儿？”",
+    "Khỉ trên cùng mỏi tay."
+   ],
+   [
+    "The monkeys are tired. They are wet, too.",
+    "猴子们累了，也湿了。",
+    "Cả đàn nằm ngửa trên cỏ."
+   ],
+   [
+    "The little monkey looks at the sky. \"Oh!\"",
+    "小猴子看天空。“啊！”",
+    "Mắt khỉ con mở to."
+   ],
+   [
+    "\"The moon is in the sky!\"",
+    "“月亮在天空中！”",
+    "Trăng tròn vành vạnh giữa trời sao."
+   ],
+   [
+    "\"Good night, moon!\" say the monkeys.",
+    "“晚安，月亮！”猴子们说。",
+    "Đàn khỉ ngủ trên cây. Trăng ở cả trên trời và dưới sông."
+   ]
+  ],
+  "nE": 85,
+  "lo": 7,
+  "moi": [
+   "splash",
+   "wet"
+  ],
+  "som": [],
+  "tpy": "Hé lǐ de yuèliang",
+  "py": [
+   "Wǎnshang, yì zhī xiǎo hóuzi zuò zài shù shang.",
+   "“Āiyā! Yuèliang zài hé lǐ!”",
+   "“Bié dānxīn! Wǒmen kěyǐ lāo yuèliang!” Bàba shuō.",
+   "Yì zhī hóuzi, liǎng zhī hóuzi, sān zhī hóuzi!",
+   "Xiǎo hóuzi mōdào shuǐ. Huā!",
+   "“Āiyā! Yuèliang zài nǎr?”",
+   "“Kàn! Tā yòu zài hé lǐ le!” Huā!",
+   "“Āiyā! Yuèliang zài nǎr?”",
+   "Hóuzimen lèi le, yě shī le.",
+   "Xiǎo hóuzi kàn tiānkōng. “À!”",
+   "“Yuèliang zài tiānkōng zhōng!”",
+   "“Wǎn'ān, yuèliang!” Hóuzimen shuō."
+  ]
+ },
+ {
+  "k": "U10BB",
+  "b": 46,
+  "loai": "Big book",
+  "en": "What Can You See?",
+  "zh": "你能看见什么？",
+  "g": [
+   "Nhìn qua ống giấy chỉ thấy một mảng màu nên đoán sai. Cuối cùng hỏi ngược: mặt trăng thấy gì? Thấy chúng mình.",
+   "Mỗi bạn làm một ống giấy, nhìn quanh lớp và nói mình thấy gì."
+  ],
+  "p": [
+   [
+    "Leo has got a long paper. Let's look through it!",
+    "Leo有一张长长的纸。我们看一看吧！",
+    "Leo cuộn tờ giấy thành ống nhòm trên núi.",
+    "Phát mỗi bạn một tờ giấy cuộn."
+   ],
+   [
+    "\"What can you see, Leo?\"",
+    "“Leo，你能看见什么？”",
+    "Vòng tròn toàn màu vàng.",
+    "Lớp đoán \"The sun!\"."
+   ],
+   [
+    "\"I can see a yellow flower!\"",
+    "“我能看见一朵黄色的花！”",
+    "Bông hoa vàng to, có ong.",
+    "Hỏi \"What is on the flower?\"."
+   ],
+   [
+    "\"What can you see, Anna?\"",
+    "“Anna，你能看见什么？”",
+    "Vòng tròn trắng, mềm.",
+    "Lớp đoán \"A cloud!\"."
+   ],
+   [
+    "\"I can see a fat white sheep!\"",
+    "“我能看见一只胖胖的白羊！”",
+    "Cừu quay lại nhìn.",
+    "Nhóm Trung nói trước."
+   ],
+   [
+    "\"What can you see, Xiaomei?\"",
+    "“Xiaomei，你能看见什么？”",
+    "Vòng tròn xanh lá.",
+    "Lớp đoán \"Grass!\"."
+   ],
+   [
+    "\"I can see a green frog!\"",
+    "“我能看见一只绿色的青蛙！”",
+    "Ếch nhảy vào ống giấy.",
+    "Lớp nhảy như ếch."
+   ],
+   [
+    "\"What can you see, Bông?\"",
+    "“Bông，你能看见什么？”",
+    "Vòng tròn xám, nhăn.",
+    "Lớp đoán \"An elephant!\"."
+   ],
+   [
+    "\"I can see a big grey stone!\"",
+    "“我能看见一块灰色的大石头！”",
+    "Tảng đá, thầy Nam ngồi ăn bánh.",
+    "Hỏi \"Who is on the stone?\"."
+   ],
+   [
+    "It's night. \"What can you see, Mr Nam?\"",
+    "晚上了。“Nam老师，你能看见什么？”",
+    "Trại đêm, vòng tròn đen có chấm sáng.",
+    "Tắt đèn lớp."
+   ],
+   [
+    "\"I can see the moon and the stars!\"",
+    "“我能看见月亮和星星！”",
+    "Trời sao mở ra cả hai trang.",
+    "Lớp đếm sao."
+   ],
+   [
+    "\"What can the moon see?\"",
+    "“月亮能看见什么？”",
+    "Cả nhóm ngửa mặt lên.",
+    "Dừng lâu, nhận mọi câu trả lời."
+   ],
+   [
+    "\"It can see us!\"",
+    "“它能看见我们！”",
+    "Nhìn từ mặt trăng xuống: năm người bé xíu đang vẫy.",
+    "Cả lớp vẫy lên trần."
+   ],
+   [
+    "What can you see? I can see ___. My name is ___.",
+    "你能看见什么？我能看见___。我叫___。",
+    "Khung ảnh tròn như ống nhòm.",
+    "Từng bạn nhìn qua ống và nói."
+   ]
+  ],
+  "nE": 91,
+  "lo": 8,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Nǐ néng kànjiàn shénme?",
+  "py": [
+   "Leo yǒu yì zhāng chángcháng de zhǐ. Wǒmen kàn yi kàn ba!",
+   "“Leo, nǐ néng kànjiàn shénme?”",
+   "“Wǒ néng kànjiàn yì duǒ huángsè de huā!”",
+   "“Anna, nǐ néng kànjiàn shénme?”",
+   "“Wǒ néng kànjiàn yì zhī pàngpàng de báiyáng!”",
+   "“Xiaomei, nǐ néng kànjiàn shénme?”",
+   "“Wǒ néng kànjiàn yì zhī lǜsè de qīngwā!”",
+   "“Bông, nǐ néng kànjiàn shénme?”",
+   "“Wǒ néng kànjiàn yí kuài huīsè de dà shítou!”",
+   "Wǎnshang le. “Nam lǎoshī, nǐ néng kànjiàn shénme?”",
+   "“Wǒ néng kànjiàn yuèliang hé xīngxing!”",
+   "“Yuèliang néng kànjiàn shénme?”",
+   "“Tā néng kànjiàn wǒmen!”",
+   "Nǐ néng kànjiàn shénme? Wǒ néng kànjiàn ___. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "U11R1",
+  "b": 48,
+  "loai": "Reader tuần 1",
+  "en": "Stop, Box!",
+  "zh": "停，盒子！",
+  "g": [
+   "Chiếc hộp tự đi khắp nhà. Bên trong là cún, mèo và vịt đang chơi xe buýt.",
+   "Con trốn trong hộp giấy, người nhà nói hộp ở đâu."
+  ],
+  "p": [
+   [
+    "There is a box next to the sofa.",
+    "沙发旁边有一个盒子。",
+    "Hộp giấy to, dưới đáy có bóng."
+   ],
+   [
+    "Now the box is in front of the door!",
+    "现在盒子在门前面！",
+    "Bông quay lại, dụi mắt."
+   ],
+   [
+    "Now the box is behind the armchair!",
+    "现在盒子在扶手椅后面！",
+    "Bông gọi Leo."
+   ],
+   [
+    "Now the box is behind the tree!",
+    "现在盒子在树后面！",
+    "Ngoài vườn, hộp thò ra một nửa."
+   ],
+   [
+    "\"Stop, box!\" says Bông. The box stops.",
+    "“停，盒子！”Bông说。盒子停了。",
+    "Hộp đứng im, run nhẹ."
+   ],
+   [
+    "\"Leo, stand in front of the box!\"",
+    "“Leo，站在盒子前面！”",
+    "Leo giang tay chặn."
+   ],
+   [
+    "\"I'm behind the box. What's in it?\"",
+    "“我在盒子后面。里面有什么？”",
+    "Bông áp tai nghe. Có tiếng khúc khích."
+   ],
+   [
+    "Bông opens the box.",
+    "Bông打开盒子。",
+    "Tay nhấc nắp."
+   ],
+   [
+    "\"Woof! Meow! Quack!\"",
+    "“汪！喵！嘎嘎！”",
+    "Cún, mèo, vịt ngồi thành hàng, cún cầm đĩa làm vô lăng."
+   ],
+   [
+    "\"It's not a box. It's our bus!\" says Puppy.",
+    "“这不是盒子，是我们的公共汽车！”小狗说。",
+    "Bên trong vẽ cửa sổ, có vé xe."
+   ],
+   [
+    "Leo and Bông sit in the box, too.",
+    "Leo和Bông也坐在盒子里面。",
+    "Năm hành khách, hộp căng phồng."
+   ],
+   [
+    "\"Stop!\" says Mom. \"Where is my box?\"",
+    "“停！”妈妈说，“我的盒子在哪儿？”",
+    "Mẹ cầm đống đồ. Mười cái chân thò ra dưới hộp, đứng im."
+   ]
+  ],
+  "nE": 83,
+  "lo": 9,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Tíng, hézi!",
+  "py": [
+   "Shāfā pángbiān yǒu yí ge hézi.",
+   "Xiànzài hézi zài mén qiánmiàn!",
+   "Xiànzài hézi zài fúshǒuyǐ hòumian!",
+   "Xiànzài hézi zài shù hòumian!",
+   "“Tíng, hézi!” Bông shuō. Hézi tíng le.",
+   "“Leo, zhàn zài hézi qiánmiàn!”",
+   "“Wǒ zài hézi hòumian. Lǐmiàn yǒu shénme?”",
+   "Bông dǎkāi hézi.",
+   "“Wāng! Miāo! Gāgā!”",
+   "“Zhè bú shì hézi, shì wǒmen de gōnggòng qìchē!” Xiǎogǒu shuō.",
+   "Leo hé Bông yě zuò zài hézi lǐmiàn.",
+   "“Tíng!” Māma shuō, “Wǒ de hézi zài nǎr?”"
+  ]
+ },
+ {
+  "k": "U11R2",
+  "b": 50,
+  "loai": "Reader tuần 2",
+  "en": "Look Behind the Door!",
+  "zh": "看看门后面！",
+  "g": [
+   "Trò tìm kho báu dẫn tới một cái chổi: mẹ muốn Bông dọn phòng. Dọn xong mới có quà thật.",
+   "Con giấu một món đồ, viết ba mẩu giấy chỉ đường cho bố mẹ tìm."
+  ],
+  "p": [
+   [
+    "A card! \"Look under the rug!\"",
+    "一张卡片！“看看地毯下面！”",
+    "Thiệp trên bàn. Bông và Leo đọc, mắt sáng."
+   ],
+   [
+    "A card! \"Look behind the cupboard!\"",
+    "一张卡片！“看看柜子后面！”",
+    "Leo lật thảm, bụi bay."
+   ],
+   [
+    "A card! \"Look in the box!\"",
+    "一张卡片！“看看盒子里面！”",
+    "Tay Bông dính mạng nhện."
+   ],
+   [
+    "A card! \"Look behind the door!\"",
+    "一张卡片！“看看门后面！”",
+    "Hộp đầy tất lẻ đôi, thiệp nằm trên cùng."
+   ],
+   [
+    "\"Is it a present?\" says Bông.",
+    "“是礼物吗？”Bông说。",
+    "Bông tưởng tượng xe đạp, bánh, gấu."
+   ],
+   [
+    "It's a card from Mom: \"Clean your room, please!\"",
+    "是妈妈的卡片：“请打扫你的房间！”",
+    "Sau cửa là cái chổi có buộc nơ."
+   ],
+   [
+    "There are socks on the bed and shoes under it.",
+    "床上有袜子，床下有鞋。",
+    "Căn phòng bừa bộn hiện ra."
+   ],
+   [
+    "Bông and Leo clean the room.",
+    "Bông和Leo打扫房间。",
+    "Leo đội xô, Bông cầm chổi."
+   ],
+   [
+    "\"Look! My teddy is between the bed and the wall!\"",
+    "“看！我的小熊在床和墙中间！”",
+    "Gấu bông cũ dính bụi, Bông ôm chặt."
+   ],
+   [
+    "\"Good job! Now look in front of the house!\"",
+    "“真棒！现在去看看家前面！”",
+    "Mẹ nháy mắt."
+   ],
+   [
+    "There is a new red bike!",
+    "有一辆新的红色自行车！",
+    "Xe đạp đỏ, có nơ giống nơ trên chổi."
+   ],
+   [
+    "\"Thank you, Mom! Teddy can sit behind me!\"",
+    "“谢谢妈妈！小熊可以坐在我后面！”",
+    "Bông đội mũ bảo hiểm, gấu ngồi sau. Leo vẫn ôm chổi."
+   ]
+  ],
+  "nE": 88,
+  "lo": 10,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Kànkan mén hòumian!",
+  "py": [
+   "Yì zhāng kǎpiàn! “Kànkan dìtǎn xiàmiàn!”",
+   "Yì zhāng kǎpiàn! “Kànkan guìzi hòumian!”",
+   "Yì zhāng kǎpiàn! “Kànkan hézi lǐmiàn!”",
+   "Yì zhāng kǎpiàn! “Kànkan mén hòumian!”",
+   "“Shì lǐwù ma?” Bông shuō.",
+   "Shì māma de kǎpiàn: “Qǐng dǎsǎo nǐ de fángjiān!”",
+   "Chuáng shang yǒu wàzi, chuáng xià yǒu xié.",
+   "Bông hé Leo dǎsǎo fángjiān.",
+   "“Kàn! Wǒ de xiǎoxióng zài chuáng hé qiáng zhōngjiān!”",
+   "“Zhēn bàng! Xiànzài qù kànkan jiā qiánmiàn!”",
+   "Yǒu yí liàng xīn de hóngsè zìxíngchē!",
+   "“Xièxie māma! Xiǎoxióng kěyǐ zuò zài wǒ hòumian!”"
+  ]
+ },
+ {
+  "k": "U11BB",
+  "b": 50,
+  "loai": "Big book",
+  "en": "Put It in the Box!",
+  "zh": "放在盒子里面！",
+  "g": [
+   "Thầy Nam nói một đằng, vịt làm một nẻo. Lớp phải nói đúng món đồ đang ở đâu.",
+   "Chơi thật với gấu bông và hộp: cô ra lệnh, một bạn cố tình làm sai, lớp sửa."
+  ],
+  "p": [
+   [
+    "The classroom is not clean. The duck wants to clean it!",
+    "教室不干净。鸭子想打扫教室！",
+    "Lớp bừa bộn sau giờ học. Vịt đeo tạp dề.",
+    "Hỏi \"What can you see?\"."
+   ],
+   [
+    "\"Put the teddy in the box, please!\"",
+    "“请把小熊放在盒子里面！”",
+    "Thầy Nam chỉ vào hộp.",
+    "Lớp chỉ tay theo."
+   ],
+   [
+    "Stop! Where is the teddy? It's on top of the box!",
+    "停！小熊在哪儿？在盒子上边！",
+    "Gấu ngồi trên nắp, vịt tự hào.",
+    "Lớp hô \"Stop!\" · \"停！\""
+   ],
+   [
+    "\"Put the books next to the clock, please!\"",
+    "“请把书放在钟旁边！”",
+    "Chồng sách và đồng hồ.",
+    "Nhóm Anh ra lệnh."
+   ],
+   [
+    "Stop! Where are the books? They're under the clock!",
+    "停！书在哪儿？在钟下面！",
+    "Đồng hồ lắc lư trên tháp sách.",
+    "Nhóm Trung trả lời."
+   ],
+   [
+    "\"Put the shoes behind the door, please!\"",
+    "“请把鞋放在门后面！”",
+    "Sáu chiếc giày.",
+    "Mời một bạn đóng vịt."
+   ],
+   [
+    "Stop! Where are the shoes? They're in front of the door!",
+    "停！鞋在哪儿？在门前面！",
+    "Leo vấp giày, bay vào.",
+    "Hỏi \"Is Leo OK?\"."
+   ],
+   [
+    "\"Put the socks in the cupboard, please!\"",
+    "“请把袜子放在柜子里面！”",
+    "Rổ tất đủ màu.",
+    "Hỏi màu từng chiếc."
+   ],
+   [
+    "Stop! Where are the socks? They're on the duck!",
+    "停！袜子在哪儿？在鸭子身上！",
+    "Vịt đi tất ở chân, cánh và mỏ.",
+    "Lớp đếm tất."
+   ],
+   [
+    "\"Leo, stand next to me, please!\"",
+    "“Leo，请站在我旁边！”",
+    "Thầy mệt, dựa bảng.",
+    "Cả lớp đứng dậy cạnh bạn mình."
+   ],
+   [
+    "Stop! Where is Leo? He's in the box!",
+    "停！Leo在哪儿？在盒子里面！",
+    "Leo ngồi trong hộp với gấu, vịt đóng nắp.",
+    "Hỏi \"Who put him there?\"."
+   ],
+   [
+    "\"Look! Now the classroom is clean!\" says Mr Nam.",
+    "“看！现在教室很干净！”Nam老师说。",
+    "Sàn sạch bong. Mọi thứ nằm trong một chiếc hộp căng phồng.",
+    "Hỏi \"Where is everything?\"."
+   ],
+   [
+    "\"Quack!\" says the duck. Boom!",
+    "“嘎嘎！”鸭子说。嘭！",
+    "Hộp bung, đồ bay lại khắp phòng.",
+    "Cả lớp hô \"Boom!\"."
+   ],
+   [
+    "Where are you? I'm next to ___. My name is ___.",
+    "你在哪儿？我在___旁边。我叫___。",
+    "Khung ảnh có chỗ cho hai người.",
+    "Từng bạn đứng cạnh một bạn khác và nói."
+   ]
+  ],
+  "nE": 117,
+  "lo": 8,
+  "moi": [],
+  "som": [
+   "boom"
+  ],
+  "tpy": "Fàng zài hézi lǐmiàn!",
+  "py": [
+   "Jiàoshì bù gānjìng. Yāzi xiǎng dǎsǎo jiàoshì!",
+   "“Qǐng bǎ xiǎoxióng fàng zài hézi lǐmiàn!”",
+   "Tíng! Xiǎoxióng zài nǎr? Zài hézi shangbian!",
+   "“Qǐng bǎ shū fàng zài zhōng pángbiān!”",
+   "Tíng! Shū zài nǎr? Zài zhōng xiàmiàn!",
+   "“Qǐng bǎ xié fàng zài mén hòumian!”",
+   "Tíng! Xié zài nǎr? Zài mén qiánmiàn!",
+   "“Qǐng bǎ wàzi fàng zài guìzi lǐmiàn!”",
+   "Tíng! Wàzi zài nǎr? Zài yāzi shēnshang!",
+   "“Leo, qǐng zhàn zài wǒ pángbiān!”",
+   "Tíng! Leo zài nǎr? Zài hézi lǐmiàn!",
+   "“Kàn! Xiànzài jiàoshì hěn gānjìng!” Nam lǎoshī shuō.",
+   "“Gāgā!” Yāzi shuō. Pēng!",
+   "Nǐ zài nǎr? Wǒ zài ___ pángbiān. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "U12R1",
+  "b": 52,
+  "loai": "Reader tuần 1",
+  "en": "Stone Soup",
+  "zh": "石头汤",
+  "g": [
+   "Theo truyện dân gian châu Âu. Súp ngon vì ai cũng góp một thứ, nhưng ai cũng tưởng nhờ hòn đá.",
+   "Con vẽ nồi súp đá, thêm bốn món mình thích: \"I'd like some…\""
+  ],
+  "p": [
+   [
+    "It's cold. Leo is hungry. He has got a big stone.",
+    "天气很冷。Leo饿了。他有一块大石头。",
+    "Buổi cắm trại, nồi nước trống trơn."
+   ],
+   [
+    "\"What's this?\" asks Anna. \"It's stone soup!\" says Leo.",
+    "“这是什么？”Anna问。“是石头汤！”Leo说。",
+    "Leo thả hòn đá vào nồi, mặt nghiêm túc."
+   ],
+   [
+    "\"It's good, but I'd like some onions.\"",
+    "“很好喝，可是我想要洋葱。”",
+    "Leo nếm thử, gật gù."
+   ],
+   [
+    "\"Here you are!\" says Anna.",
+    "“给你！”Anna说。",
+    "Anna chạy về lấy hành, mắt cay."
+   ],
+   [
+    "\"It's very good, but I'd like some meat.\"",
+    "“很好喝，可是我想要肉。”",
+    "Mùi thơm bay sang lều bên."
+   ],
+   [
+    "\"Here you are!\" says Xiaomei.",
+    "“给你！”Xiaomei说。",
+    "Xiaomei mang thịt, cún đi theo."
+   ],
+   [
+    "\"It's so good, but I'd like some vegetables.\"",
+    "“真好喝，可是我想要蔬菜。”",
+    "Nồi sôi, nhiều màu."
+   ],
+   [
+    "\"Here you are!\" says Grandpa.",
+    "“给你！”爷爷说。",
+    "Ông mang cả giỏ rau, vịt cầm củ cà rốt."
+   ],
+   [
+    "\"Would you like some soup?\" \"Yes, please!\"",
+    "“你们想喝汤吗？”“想！谢谢！”",
+    "Mọi người chìa bát."
+   ],
+   [
+    "They eat and they are very happy.",
+    "大家吃得很开心。",
+    "Bên lửa trại, ai cũng húp."
+   ],
+   [
+    "\"This is a fantastic stone!\" says the chef.",
+    "“这块石头真棒！”厨师说。",
+    "Đầu bếp cầm kính lúp soi hòn đá."
+   ],
+   [
+    "\"How much is it?\"",
+    "“多少钱？”",
+    "Đầu bếp mở ví. Leo cười, cả đống đá sau lưng."
+   ]
+  ],
+  "nE": 84,
+  "lo": 8,
+  "moi": [],
+  "som": [],
+  "tpy": "Shítou tāng",
+  "py": [
+   "Tiānqì hěn lěng. Leo è le. Tā yǒu yí kuài dà shítou.",
+   "“Zhè shì shénme?” Anna wèn. “Shì shítou tāng!” Leo shuō.",
+   "“Hěn hǎohē, kěshì wǒ xiǎngyào yángcōng.”",
+   "“Gěi nǐ!” Anna shuō.",
+   "“Hěn hǎohē, kěshì wǒ xiǎngyào ròu.”",
+   "“Gěi nǐ!” Xiaomei shuō.",
+   "“Zhēn hǎohē, kěshì wǒ xiǎngyào shūcài.”",
+   "“Gěi nǐ!” Yéye shuō.",
+   "“Nǐmen xiǎng hē tāng ma?” “Xiǎng! Xièxie!”",
+   "Dàjiā chī de hěn kāixīn.",
+   "“Zhè kuài shítou zhēn bàng!” Chúshī shuō.",
+   "“Duōshao qián?”"
+  ]
+ },
+ {
+  "k": "U12R2",
+  "b": 54,
+  "loai": "Reader tuần 2",
+  "en": "Stop, Meatball!",
+  "zh": "停，肉丸！",
+  "g": [
+   "Leo tập dùng đũa, viên thịt nào cũng bay. Gắp được viên cuối thì cún đớp mất.",
+   "Con thi gắp hạt đậu bằng đũa cùng bố mẹ, đếm xem được mấy hạt."
+  ],
+  "p": [
+   [
+    "\"What would you like?\" \"Meatballs, please!\" says Leo.",
+    "“你想吃什么？”“我想吃肉丸！”Leo说。",
+    "Nhà hàng Trung Hoa, đèn lồng đỏ."
+   ],
+   [
+    "\"Here you are! Please use chopsticks.\"",
+    "“给你！请用筷子。”",
+    "Đĩa bốn viên thịt và đôi đũa dài."
+   ],
+   [
+    "One! Oh dear! The meatball is on the floor!",
+    "一！哎呀！肉丸在地上！",
+    "Viên thịt lăn qua chân bàn, cún ngẩng đầu."
+   ],
+   [
+    "Two! Oh dear! The meatball is in Dad's soup!",
+    "二！哎呀！肉丸在爸爸的汤里！",
+    "Súp bắn lên kính bố."
+   ],
+   [
+    "Three! Oh dear! The meatball is on the waiter!",
+    "三！哎呀！肉丸在服务员头上！",
+    "Viên thịt đậu trên đầu chú phục vụ như chiếc mũ."
+   ],
+   [
+    "\"Can you help me, please?\" says Leo.",
+    "“你可以帮我吗？”Leo说。",
+    "Leo nhìn Xiaomei, còn đúng một viên."
+   ],
+   [
+    "\"I will help you. Look! Like this!\"",
+    "“我来帮你。看！这样！”",
+    "Xiaomei chỉnh từng ngón tay cho Leo."
+   ],
+   [
+    "Four! Leo has got the meatball!",
+    "四！Leo拿到肉丸了！",
+    "Cả nhà hàng nín thở, ánh đèn rọi."
+   ],
+   [
+    "\"Woof!\" Puppy jumps.",
+    "“汪！”小狗跳起来。",
+    "Cún bay ngang trang."
+   ],
+   [
+    "Where is the meatball? It's in Puppy!",
+    "肉丸在哪儿？在小狗的肚子里！",
+    "Cún liếm mép, đôi đũa trống."
+   ],
+   [
+    "\"Can I have twenty meatballs, please?\" says Leo.",
+    "“请给我二十个肉丸，好吗？”Leo说。",
+    "Leo giơ đũa như đấu sĩ."
+   ],
+   [
+    "\"Here you are!\" The waiter has got a big hat now.",
+    "“给你！”服务员现在有一顶大帽子。",
+    "Chú phục vụ đội nồi lên đầu, cả nhà mở ô."
+   ]
+  ],
+  "nE": 90,
+  "lo": 9,
+  "moi": [
+   "meatball"
+  ],
+  "som": [],
+  "tpy": "Tíng, ròuwán!",
+  "py": [
+   "“Nǐ xiǎng chī shénme?” “Wǒ xiǎng chī ròuwán!” Leo shuō.",
+   "“Gěi nǐ! Qǐng yòng kuàizi.”",
+   "Yī! Āiyā! Ròuwán zài dìshang!",
+   "Èr! Āiyā! Ròuwán zài bàba de tāng lǐ!",
+   "Sān! Āiyā! Ròuwán zài fúwùyuán tóu shang!",
+   "“Nǐ kěyǐ bāng wǒ ma?” Leo shuō.",
+   "“Wǒ lái bāng nǐ. Kàn! Zhèyàng!”",
+   "Sì! Leo nádào ròuwán le!",
+   "“Wāng!” Xiǎogǒu tiào qǐlai.",
+   "Ròuwán zài nǎr? Zài xiǎogǒu de dùzi lǐ!",
+   "“Qǐng gěi wǒ èrshí ge ròuwán, hǎo ma?” Leo shuō.",
+   "“Gěi nǐ!” Fúwùyuán xiànzài yǒu yì dǐng dà màozi."
+  ]
+ },
+ {
+  "k": "U12BB",
+  "b": 54,
+  "loai": "Big book",
+  "en": "The Animal Restaurant",
+  "zh": "动物饭店",
+  "g": [
+   "Ai cũng sợ hổ gọi món gì, hổ lại chỉ ăn rau. Chuột bé nhất gọi cái bánh to nhất.",
+   "Mở nhà hàng trong lớp: một bạn phục vụ, các bạn làm con vật gọi món."
+  ],
+  "p": [
+   [
+    "Bông is the waiter. Leo is the chef. The animals are hungry!",
+    "Bông是服务员，Leo是厨师。动物们饿了！",
+    "Nhà hàng trong vườn, thú xếp hàng ngoài cửa.",
+    "Hỏi \"Who is the chef?\"."
+   ],
+   [
+    "\"Monkey, what would you like to eat?\"",
+    "“猴子，你想吃什么？”",
+    "Bông cầm thực đơn.",
+    "Lớp đoán món."
+   ],
+   [
+    "\"I'd like ten bananas, please!\"",
+    "“我想吃十个香蕉！”",
+    "Khỉ treo ngược trên đèn.",
+    "Lớp đếm mười."
+   ],
+   [
+    "\"Elephant, what would you like to eat?\"",
+    "“大象，你想吃什么？”",
+    "Voi ngồi, ghế gãy.",
+    "Nhóm Anh hỏi."
+   ],
+   [
+    "\"I'd like fifteen watermelons, please!\"",
+    "“我想吃十五个西瓜！”",
+    "Leo lau mồ hôi, dưa chất đống theo hàng năm.",
+    "Nhóm Trung đáp."
+   ],
+   [
+    "\"Tiger, what would you like to eat?\"",
+    "“老虎，你想吃什么？”",
+    "Hổ nhe răng. Các con vật trốn dưới bàn.",
+    "Đọc run run. Lớp đoán \"Meat!\"."
+   ],
+   [
+    "\"I'd like vegetables, please!\"",
+    "“我想吃蔬菜！”",
+    "Hổ đeo khăn ăn, cười hiền.",
+    "Chờ lớp cười, hỏi \"Is the tiger scary?\"."
+   ],
+   [
+    "\"Mouse, what would you like to eat?\"",
+    "“老鼠，你想吃什么？”",
+    "Chuột đứng trên lọ muối.",
+    "Hỏi nhỏ xíu."
+   ],
+   [
+    "\"I'd like a very, very big cake, please!\"",
+    "“我想吃一个很大很大的蛋糕！”",
+    "Bong bóng ý nghĩ: bánh cao bằng nhà.",
+    "Lớp nói từ rất nhỏ tới rất to."
+   ],
+   [
+    "\"Here you are!\" \"Thank you very much!\"",
+    "“给你们！”“太谢谢你们了！”",
+    "Bàn tiệc đầy ắp.",
+    "Hai nhóm đưa và nhận đồ thật."
+   ],
+   [
+    "\"How much is it?\" \"It's twenty!\"",
+    "“多少钱？”“二十块！”",
+    "Bông đưa hoá đơn dài chấm đất.",
+    "Hỏi \"Have the animals got money?\"."
+   ],
+   [
+    "\"Oh dear! We haven't got money!\"",
+    "“哎呀！我们没有钱！”",
+    "Các con vật lộn túi rỗng.",
+    "Lớp nghĩ cách trả."
+   ],
+   [
+    "\"Don't worry! We can help!\"",
+    "“别担心！我们可以帮你们！”",
+    "Voi rửa bát bằng vòi, khỉ lau đèn, hổ quét nhà, chuột đánh bóng thìa.",
+    "Mỗi nhóm diễn một việc."
+   ],
+   [
+    "What would you like to eat? I'd like ___. My name is ___.",
+    "你想吃什么？我想吃___。我叫___。",
+    "Khung ảnh và chiếc đĩa trống để vẽ món.",
+    "Từng bạn gọi món với cô phục vụ."
+   ]
+  ],
+  "nE": 97,
+  "lo": 8,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Dòngwù fàndiàn",
+  "py": [
+   "Bông shì fúwùyuán, Leo shì chúshī. Dòngwùmen è le!",
+   "“Hóuzi, nǐ xiǎng chī shénme?”",
+   "“Wǒ xiǎng chī shí ge xiāngjiāo!”",
+   "“Dàxiàng, nǐ xiǎng chī shénme?”",
+   "“Wǒ xiǎng chī shíwǔ ge xīguā!”",
+   "“Lǎohǔ, nǐ xiǎng chī shénme?”",
+   "“Wǒ xiǎng chī shūcài!”",
+   "“Lǎoshǔ, nǐ xiǎng chī shénme?”",
+   "“Wǒ xiǎng chī yí ge hěn dà hěn dà de dàngāo!”",
+   "“Gěi nǐmen!” “Tài xièxie nǐmen le!”",
+   "“Duōshao qián?” “Èrshí kuài!”",
+   "“Āiyā! Wǒmen méi yǒu qián!”",
+   "“Bié dānxīn! Wǒmen kěyǐ bāng nǐmen!”",
+   "Nǐ xiǎng chī shénme? Wǒ xiǎng chī ___. Wǒ jiào ___."
+  ]
+ },
+ {
+  "k": "T28",
+  "b": 56,
+  "loai": "Reader ôn toàn khoá",
+  "en": "Where Is Grandpa's Duck?",
+  "zh": "爷爷的鸭子在哪儿？",
+  "g": [
+   "Vịt đi khắp thành phố để mua quà. Về nhà, sau lưng vịt là mười một vịt con.",
+   "Con vẽ bản đồ đường đi của vịt, dán tên nơi chốn và người làm nghề."
+  ],
+  "p": [
+   [
+    "Oh dear! Where is Grandpa's duck?",
+    "哎呀！爷爷的鸭子在哪儿？",
+    "Ổ trống trong kho, ông lo lắng."
+   ],
+   [
+    "\"The duck takes my bus,\" says the driver.",
+    "“鸭子坐了我的公共汽车。”司机说。",
+    "Bố Bông chỉ chiếc ghế có lông vịt."
+   ],
+   [
+    "\"It buys a red hat,\" says the employee.",
+    "“它买了一顶红帽子。”员工说。",
+    "Cửa hàng, hộp mũ trống."
+   ],
+   [
+    "\"It reads a book in the library,\" says Mr Nam.",
+    "“它在图书馆看了一本书。”Nam老师说。",
+    "Quyển sách mở, có dấu chân ướt."
+   ],
+   [
+    "\"It eats noodles here. It's not on my menu!\" says the chef.",
+    "“它在这儿吃了面条。它不在我的菜单上！”厨师说。",
+    "Đầu bếp xua tay, ông thở phào."
+   ],
+   [
+    "\"It isn't here,\" say the giraffe and the elephant.",
+    "“它不在这儿。”长颈鹿和大象说。",
+    "Hươu cao cổ nhìn xa giúp."
+   ],
+   [
+    "It's dark. Grandpa is sad.",
+    "天黑了。爷爷很难过。",
+    "Ông và Bông ngồi ghế đá, mệt."
+   ],
+   [
+    "They go home.",
+    "他们回家了。",
+    "Đường về, hai cái bóng dài."
+   ],
+   [
+    "\"Quack!\" \"Look! There, in the barn!\"",
+    "“嘎嘎！”“看！在谷仓里！”",
+    "Ánh đèn trong kho."
+   ],
+   [
+    "The duck has got a red hat and a lot of presents.",
+    "鸭子有一顶红帽子和很多礼物。",
+    "Vịt đứng che phía sau, vẻ bí mật."
+   ],
+   [
+    "\"What is behind you, Duck?\"",
+    "“鸭子，你后面有什么？”",
+    "Ông cúi nhìn. Những cái mỏ bé thò ra."
+   ],
+   [
+    "Eleven little ducklings! \"Hello, Grandpa!\"",
+    "十一只小鸭子！“爷爷好！”",
+    "Mười một vịt con, mỗi con một chiếc mũ đỏ bé xíu."
+   ]
+  ],
+  "nE": 89,
+  "lo": 12,
+  "moi": [],
+  "som": [],
+  "tpy": "Yéye de yāzi zài nǎr?",
+  "py": [
+   "Āiyā! Yéye de yāzi zài nǎr?",
+   "“Yāzi zuò le wǒ de gōnggòng qìchē.” Sījī shuō.",
+   "“Tā mǎi le yì dǐng hóng màozi.” Yuángōng shuō.",
+   "“Tā zài túshūguǎn kàn le yì běn shū.” Nam lǎoshī shuō.",
+   "“Tā zài zhèr chī le miàntiáo. Tā bú zài wǒ de càidān shang!” Chúshī shuō.",
+   "“Tā bú zài zhèr.” Chángjǐnglù hé dàxiàng shuō.",
+   "Tiān hēi le. Yéye hěn nánguò.",
+   "Tāmen huíjiā le.",
+   "“Gāgā!” “Kàn! Zài gǔcāng lǐ!”",
+   "Yāzi yǒu yì dǐng hóng màozi hé hěn duō lǐwù.",
+   "“Yāzi, nǐ hòumian yǒu shénme?”",
+   "Shíyī zhī xiǎo yāzi! “Yéye hǎo!”"
+  ]
+ },
+ {
+  "k": "T29",
+  "b": 58,
+  "loai": "Reader lễ hội: Trung thu",
+  "en": "Who Is on the Moon?",
+  "zh": "谁在月亮上？",
+  "g": [
+   "Cùng một mặt trăng: Trung Quốc thấy thỏ ngọc, Việt Nam thấy chú Cuội, Anh thấy khuôn mặt. Cún thấy bánh.",
+   "Con nhìn trăng thật hoặc ảnh trăng, vẽ thứ mình thấy."
+  ],
+  "p": [
+   [
+    "It's the Mid-Autumn Festival. Look at the moon!",
+    "今天是中秋节。看月亮！",
+    "Sân nhà Bông, đèn ông sao, mâm bánh."
+   ],
+   [
+    "\"I can see a rabbit on the moon!\"",
+    "“我能看见月亮上有一只兔子！”",
+    "Trăng có vệt hình thỏ."
+   ],
+   [
+    "\"In China, the rabbit is on the moon.\"",
+    "“在中国，兔子在月亮上。”",
+    "Tranh trong tranh: thỏ ngọc giã thuốc."
+   ],
+   [
+    "\"I can see a man and a tree!\"",
+    "“我能看见一个人和一棵树！”",
+    "Vẫn vệt đó, nhìn ra cây đa."
+   ],
+   [
+    "\"In Vietnam, Cuội sits under the tree.\"",
+    "“在越南，Cuội坐在树下面。”",
+    "Chú Cuội ngồi gốc đa."
+   ],
+   [
+    "\"I can see a face!\"",
+    "“我能看见一张脸！”",
+    "Vẫn vệt đó, nhìn ra mặt cười."
+   ],
+   [
+    "\"My grandpa says, 'It's the man in the moon!'\"",
+    "“我爷爷说：‘是月亮里的人！’”",
+    "Mặt trăng nháy mắt kiểu tranh cổ châu Âu."
+   ],
+   [
+    "\"What can you see, Puppy?\"",
+    "“小狗，你能看见什么？”",
+    "Cún ngửa mặt, miệng dính vụn."
+   ],
+   [
+    "Puppy can see a very big mooncake! Woof!",
+    "小狗能看见一个很大的月饼！汪！",
+    "Trăng biến thành bánh nướng có hoa văn."
+   ],
+   [
+    "\"Oh dear! Where are our mooncakes?\"",
+    "“哎呀！我们的月饼在哪儿？”",
+    "Mâm chỉ còn một chiếc."
+   ],
+   [
+    "There is one mooncake. \"Let's share!\" says Bông.",
+    "还有一个月饼。“我们一起分享吧！”Bông说。",
+    "Bông cắt bánh làm bốn."
+   ],
+   [
+    "They look at the moon together.",
+    "他们一起看月亮。",
+    "Bốn bóng lưng và một chú cún bụng tròn như trăng."
+   ]
+  ],
+  "nE": 89,
+  "lo": 9,
+  "moi": [
+   "",
+   "bông"
+  ],
+  "som": [
+   "vietnam"
+  ],
+  "tpy": "Shéi zài yuèliang shang?",
+  "py": [
+   "Jīntiān shì Zhōngqiūjié. Kàn yuèliang!",
+   "“Wǒ néng kànjiàn yuèliang shang yǒu yì zhī tùzi!”",
+   "“Zài Zhōngguó, tùzi zài yuèliang shang.”",
+   "“Wǒ néng kànjiàn yí ge rén hé yì kē shù!”",
+   "“Zài Yuènán, Cuội zuò zài shù xiàmiàn.”",
+   "“Wǒ néng kànjiàn yì zhāng liǎn!”",
+   "“Wǒ yéye shuō: ‘Shì yuèliang lǐ de rén!’”",
+   "“Xiǎogǒu, nǐ néng kànjiàn shénme?”",
+   "Xiǎogǒu néng kànjiàn yí ge hěn dà de yuèbǐng! Wāng!",
+   "“Āiyā! Wǒmen de yuèbǐng zài nǎr?”",
+   "Hái yǒu yí ge yuèbǐng. “Wǒmen yìqǐ fēnxiǎng ba!” Bông shuō.",
+   "Tāmen yìqǐ kàn yuèliang."
+  ]
+ },
+ {
+  "k": "T30",
+  "b": 60,
+  "loai": "Reader lễ hội: Tết",
+  "en": "Money in the Dumpling",
+  "zh": "饺子里有钱！",
+  "g": [
+   "Người Trung Quốc giấu đồng xu trong một chiếc bánh chẻo, ai ăn trúng thì may mắn cả năm. Leo nhường chiếc cuối cho bà và bà trúng.",
+   "Con cùng bố mẹ giấu một hạt đậu trong một chiếc bánh, ai trúng thì nói lời chúc. Người lớn cắt sẵn bánh để tránh hóc."
+  ],
+  "p": [
+   [
+    "\"Happy New Year!\" Bông, Leo and Anna are at Xiaomei's house.",
+    "“新年好！”Bông，Leo和Anna在Xiaomei的家。",
+    "Cửa dán chữ đỏ, bà của Xiaomei đón."
+   ],
+   [
+    "\"In China, we eat dumplings at New Year,\" says Xiaomei.",
+    "“在中国，过年的时候我们吃饺子。”Xiaomei说。",
+    "Mâm bánh chẻo nghi ngút."
+   ],
+   [
+    "\"Look! One dumpling has got money in it!\"",
+    "“看！有一个饺子里面有钱！”",
+    "Hình cắt ngang: đồng xu trong bánh."
+   ],
+   [
+    "Bông eats five dumplings. No money!",
+    "Bông吃五个饺子。没有钱！",
+    "Bông soi từng miếng."
+   ],
+   [
+    "Anna eats seven dumplings. No money!",
+    "Anna吃七个饺子。没有钱！",
+    "Anna lắc bánh nghe tiếng."
+   ],
+   [
+    "Leo eats fifteen dumplings. No money! Oh dear!",
+    "Leo吃十五个饺子。没有钱！哎呀！",
+    "Leo ôm bụng, đĩa chất chồng."
+   ],
+   [
+    "Now there is one dumpling.",
+    "现在还有一个饺子。",
+    "Chiếc bánh cuối giữa đĩa, bốn cặp mắt."
+   ],
+   [
+    "\"It's for you, Grandma,\" says Leo.",
+    "“奶奶，给您。”Leo说。",
+    "Leo nuốt nước miếng, đưa bằng hai tay."
+   ],
+   [
+    "Grandma eats it. \"Oh! What's this?\"",
+    "奶奶吃了。“啊！这是什么？”",
+    "Bà ngạc nhiên, tay che miệng."
+   ],
+   [
+    "\"It's the money! Happy New Year, Grandma!\"",
+    "“是钱！奶奶，新年好！”",
+    "Đồng xu sáng loá, cả nhà vỗ tay."
+   ],
+   [
+    "Grandma gives Leo a red envelope. \"Thank you!\"",
+    "奶奶给Leo一个红包。“谢谢奶奶！”",
+    "Leo nhận bằng hai tay."
+   ],
+   [
+    "Boom! Fireworks! \"A dumpling, Leo?\" \"No, thank you!\"",
+    "嘭！烟花！“Leo，吃饺子吗？”“不吃，谢谢！”",
+    "Pháo hoa ngoài cửa sổ, Leo nằm bẹp, bà bê ra mâm mới."
+   ]
+  ],
+  "nE": 89,
+  "lo": 10,
+  "moi": [
+   "bông"
+  ],
+  "som": [],
+  "tpy": "Jiǎozi lǐ yǒu qián!",
+  "py": [
+   "“Xīnnián hǎo!” Bông, Leo hé Anna zài Xiaomei de jiā.",
+   "“Zài Zhōngguó, guònián de shíhou wǒmen chī jiǎozi.” Xiaomei shuō.",
+   "“Kàn! Yǒu yí ge jiǎozi lǐmiàn yǒu qián!”",
+   "Bông chī wǔ ge jiǎozi. Méi yǒu qián!",
+   "Anna chī qī ge jiǎozi. Méi yǒu qián!",
+   "Leo chī shíwǔ ge jiǎozi. Méi yǒu qián! Āiyā!",
+   "Xiànzài hái yǒu yí ge jiǎozi.",
+   "“Nǎinai, gěi nín.” Leo shuō.",
+   "Nǎinai chī le. “À! Zhè shì shénme?”",
+   "“Shì qián! Nǎinai, xīnnián hǎo!”",
+   "Nǎinai gěi Leo yí ge hóngbāo. “Xièxie nǎinai!”",
+   "Pēng! Yānhuā! “Leo, chī jiǎozi ma?” “Bù chī, xièxie!”"
+  ]
+ }
+]
