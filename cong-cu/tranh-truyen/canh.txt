@@ -1,0 +1,589 @@
+# Mỗi truyện: "## buổi.thứ tự"; dòng "khoá: mô tả cảnh"; E = cảnh cho từng câu Anh, Z = cho từng câu Trung.
+# Khoá có dấu / là dùng lại cảnh của truyện khác (không vẽ lại); u1/… là tranh Unit 1 đã có.
+## 1.0
+a: Sunny morning at the school gate. Leo waves hello to Anna, who walks towards him and waves back.
+b: At the school gate Anna stretches out one arm to introduce Bong to Leo. Bong smiles and puts one hand on her chest.
+c: In the school yard Leo proudly shows a framed family photo to Bong and Anna. The photo shows Leo's dad, Leo's mum and Leo's sister.
+E: a b b c
+Z: a a b b c
+## 1.1
+a: Classroom. Mr Nam stands in front of the green board with an open book. Bong, Leo and Anna sit at their desks and open their books.
+b: Classroom, close view. Bong sits at her desk with a sad face and empty hands and looks for something. The end of a yellow pencil peeks out from under her open book.
+c: Classroom, close view. Anna lifts the book on Bong's desk and shows the yellow pencil lying under it. Bong smiles happily.
+d: Classroom. Mr Nam, Bong, Leo and Anna clap their hands together, laughing.
+E: a b c c d
+Z: a b c c d
+## 2.0
+a: A child's bedroom with a bed, a table and a toy shelf. Anna stands in the middle and looks around with a worried face, both hands open.
+b: The same bedroom. Leo looks at the table top, where there is only a fruit bowl. Anna shakes her head.
+c: The same bedroom. Leo kneels on the floor and points at a yellow toy duck under the bed. Anna bends down to look.
+d: The same bedroom. Anna hugs the yellow toy duck. On the table there are two glasses of orange juice and a loaf of bread, and Leo holds one glass.
+E: a b b c d
+Z: a a b b c d
+## 2.1
+a: A sunny garden table. Exactly three red apples stand in one row and two brown cakes stand beside them. Leo and Anna point at the apples and count.
+b: A bright kitchen. Leo and Anna look up at a round wall clock with a plain empty white face, no hands and no marks. Their school bags are on their backs.
+c: Leo and Anna run happily through the school gate with their school bags.
+E: a a b b c
+Z: a a b b c
+## 7.0
+a: Classroom. Leo points at a wall calendar with one star on it and asks Anna, who stands next to him.
+b: Classroom, beside the same calendar. Anna jumps for joy with both arms up, a thought cloud above her with a birthday cake in it. Leo looks surprised and happy.
+E: a a a b b
+Z: a a a a b b
+## 7.1
+a: Classroom. Leo stands up at his desk to answer. Mr Nam stands next to a big wall calendar and points at the star on it.
+b: Classroom. Mr Nam gives a thumbs up. Anna raises her hand with a big smile, a thought cloud above her with a birthday cake in it.
+c: Classroom. Leo counts on his fingers proudly in front of a big wall calendar. Mr Nam claps.
+E: a a b b c c
+Z: a a b b c c
+## 8.0
+a: Bong and Leo sit at a table at home and make a birthday card with coloured paper, crayons and glue.
+b: A sunny street in front of a house. Leo holds a red kite with a ribbon bow on it and looks at Anna's mum, who walks by with a very big handbag.
+c: At the house door Anna's mum carries a white coconut cake covered with coconut flakes, and three balloons float above her. Bong points at the cake, delighted.
+d: A birthday party in a living room. A white cake with six candles in one straight row stands on the table. Anna blows the candles. Bong and Leo clap behind her, all in party hats.
+E: a b c d
+Z: a b c d
+## 8.1
+a: Dining table at Xiaomei's home. Xiaomei lifts very long noodles high out of a bowl with chopsticks. Bong watches with wide surprised eyes.
+b: Living room with balloons. Leo gives Anna a football with a ribbon bow on it. Anna is delighted.
+c: Living room with balloons. Anna plays a small guitar. Xiaomei and Leo sit at a table with bowls of long noodles and listen.
+E: a a b c
+Z: a a b c
+## 9.0
+a: Living room with balloons. Leo holds out a colourful skateboard with a bow, Bong holds out a football with a bow, and Anna stands between them with both hands on her cheeks.
+b: Playground. Anna kicks a football on the grass, and a hockey stick leans on the bench behind her.
+c: A calm river bank. Anna's dad sits on a small stool and holds a fishing rod. Anna sits beside him with a little bucket.
+E: a b c
+Z: a b
+## 9.1
+a: Bong's bedroom. Bong hops on one foot, one foot in a red sneaker and the other foot bare, and looks around puzzled.
+b: Bong's bedroom. Bong lies on the floor and finds a red sneaker and a white sock under the bed.
+c: Bong's bedroom. Bong sits at her desk next to a wall calendar with one star, smiling, a thought cloud above her with Anna and a birthday cake in it.
+E: a b c
+Z: a b c
+## 10.0
+E: 7.0/b 8.0/a 8.1/a
+Z: 7.0/b 8.1/a
+## 10.1
+a: Birthday party with balloons. Bong gives a handmade card with a heart on it to Anna. Anna hugs the card and smiles.
+E: 7.0/b 8.0/a 8.1/a 8.0/d a
+Z: 7.0/b 8.0/a 8.1/a 8.0/d a
+## 11.0
+a: Leo's bedroom in the morning. Leo's mum opens the curtains and the sun shines in. Leo lies in bed in blue pyjamas, half awake. A green pet lizard sleeps in a glass tank.
+b: Bathroom. Leo in blue pyjamas washes his face at the sink with water drops around, and his green pet lizard watches from the shelf.
+c: Kitchen. Leo eats breakfast at the table, a plate with beans and one green pear. His green pet lizard sits next to the plate.
+d: At the front door Leo's mum gives Leo a brand-new bright red school bag. Leo is happy.
+E: a c d
+Z: a a b d
+## 11.1
+a: Bathroom in the morning. Xiaomei brushes her teeth in front of the mirror, with foam on her mouth.
+b: School lunch room. Xiaomei and Leo eat lunch side by side. Leo has a cup of milk, tomato slices and a slice of watermelon.
+E: a b b
+Z: a b
+## 12.0
+a: Bong's bedroom at night with a warm lamp. Bong in pink pyjamas sits in bed and Bong's mum reads her a story from a book.
+b: Bong's bedroom at night. Bong sleeps in bed under a blanket, and the moon shines through the window.
+c: Bong's bedroom. Bong in pink pyjamas sits on the bed and hugs a new story book with a ribbon bow on it.
+E: a b c
+Z: a c
+## 12.1
+a: A street in the morning. Leo walks to school with two classmates and points up at a very long colourful kite in the sky.
+b: Leo's bedroom in the evening. Leo does his homework at a desk. There is a bookcase next to the bed and a poster of a green alien on the wall.
+c: Leo's bedroom, low view. A green pet lizard sleeps under the bookcase, a toy robot stands on the rug, and a round clock with a plain empty white face hangs on the wall.
+E: a a b b c c
+Z: a b c
+## 13.0
+a: Kitchen on a sunny morning. Leo in blue pyjamas listens to an old radio and moves to the music.
+b: Kitchen table at breakfast. Leo's mum kindly puts a phone and a tablet into a basket. Leo eats and holds one finger on his lips.
+c: Leo's bedroom full of bright sunshine. Leo is still asleep in bed with a smile.
+E: a b c
+Z: a b
+## 13.1
+a: Bathroom in the morning. Anna in yellow pyjamas washes her face with a towel on her shoulder.
+b: Bathroom. Anna in yellow pyjamas sings into her toothbrush like a microphone in front of the mirror.
+c: School lunch room. Anna, Bong and Xiaomei eat lunch together and laugh.
+E: a b c
+Z: b c
+## 14.0
+a: Leo walks through the school gate in the morning with his backpack and waves.
+b: Evening at Leo's home with a dark window. Leo, Leo's mum and Leo's dad eat dinner at the table. Leo's dad wears a blue shirt.
+E: 11.0/b a b
+Z: a b
+## 14.1
+E: 11.0/b 14.0/a 14.0/b 13.0/a
+Z: 14.0/a 14.0/b
+## 15.0
+a: Art corner of the classroom. Bong holds up her painting of a grey donkey and a green alien. Mr Nam looks at it with admiration.
+b: A small stage. Anna sings into a microphone with one arm stretched out.
+c: A small stage. Leo dances with a funny pose, one leg up.
+d: Library corner. Xiaomei sits on a cushion and reads a big picture book.
+E: a a a b c d
+Z: a a a b c d
+## 15.1
+a: Leo's living room with an open kitchen. Leo dances, Leo's mum cooks at the stove, Leo's dad in a blue shirt watches television, and Leo's sister listens to music with headphones.
+b: Leo's living room. Leo, Leo's mum, Leo's dad in a blue shirt and Leo's sister play a board game together on the rug.
+E: a a b
+Z: a b
+## 16.0
+a: Evening at Anna's home. Anna and Anna's mum play the piano side by side.
+b: Leo's bedroom in the evening. Leo lies on the bed and reads a comic book with pictures of a superhero.
+c: Bathroom at night. Leo in blue pyjamas brushes his teeth and looks sleepy.
+E: a b c
+Z: a c
+## 16.1
+a: Kitchen on a bright morning. Leo talks on the phone, excited, his breakfast plate in front of him.
+b: A path in the park. Leo and Bong ride bikes side by side, both in helmets, laughing.
+c: Park. Bong wears a blue baseball cap and holds a baseball bat over her shoulder. Leo stands beside her with a baseball.
+d: Park. Leo throws a baseball. Bong in a blue baseball cap jumps and catches it with both hands.
+E: a b c d d
+Z: a c d d
+## 17.0
+a: Park on a sunny day. Bong and Anna play badminton in front, Leo bounces a basketball on the left, and Xiaomei flies a kite on the right.
+b: Park. Anna takes a photo of Bong, Leo and Xiaomei with a camera. They pose and smile.
+c: Leo's bedroom in the evening. Leo plays a computer game at his desk, and paper and crayons lie next to the computer.
+E: a b c
+Z: a b
+## 17.1
+a: Xiaomei sits at a table and draws. Her paper shows a yellow cat and a blue bird.
+b: Xiaomei draws her doll, which sits on the table. Her paper shows the doll and an orange balloon.
+c: Leo holds out a toy microphone to Xiaomei. Xiaomei shakes her head with a smile and hugs a book and a drawing pad.
+E: a b c c
+Z: a b c c
+## 18.0
+a: School stage with colourful curtains. Leo dances, Anna sings into a microphone, and Bong paints at an easel.
+b: School stage with colourful curtains. Bong shows her finished picture of a rainbow, and Xiaomei sits next to her with headphones and reads a comic book.
+E: a b
+Z: a b
+## 18.1
+a: Park picnic blanket. Leo, Anna, Bong and Xiaomei play a board game together and laugh.
+E: 18.0/a 18.0/b a
+Z: 18.0/a 18.0/b a
+## 19.0
+E: u1/sc_A1 u1/sc_R1 u1/sc_R5 u1/sc_A9 u1/sc_A9 u1/sc_R3 u1/sc_R2 u1/sc_R4
+Z: u1/sc_A1 u1/sc_A1 u1/sc_R1 u1/sc_R5 u1/sc_A9 u1/sc_A9 u1/sc_R3 u1/sc_R2 u1/sc_R4
+## 19.1
+E: 7.0/b 8.0/a 8.1/a 8.0/d 10.1/a
+Z: 7.0/b 8.1/a 8.0/d 10.1/a
+## 20.0
+E: 11.0/b 14.0/a 14.0/b
+Z: 14.0/a 14.0/b
+## 20.1
+a: Evening. Leo, Anna, Bong and Xiaomei eat dinner around a table, and a small music speaker stands next to them.
+E: 18.0/a 18.0/b a
+Z: 18.0/a 18.0/b a
+## 21.0
+a: A street corner. Leo meets Xiaomei. Xiaomei points to a green park behind her.
+b: A street corner. Leo points happily to a zoo gate with a big elephant statue.
+c: Late afternoon. Bong walks to her house and waves goodbye.
+E: a a b c
+Z: a a b c
+## 21.1
+a: A lively street with a small shop with fruit outside, a bookshop with books in the window, a restaurant with tables, and a library with tall columns. Bong stands in front and shows the street.
+b: A street with a very big cinema with a film reel on its roof and a white hospital with a red cross. Bong looks up at them.
+E: a b
+Z: a
+## 22.0
+a: Inside a small shop. Anna buys a comic book at the counter from a friendly shop lady.
+b: Inside a bookshop. Anna holds a pack of coloured paper and a picture book with an apple on the cover, and thanks the shop man.
+c: Quiet library. Anna sits at a table with open books and writes in a notebook.
+d: Playground. Anna goes down the slide, and Bong and Leo wait for her with open arms.
+E: a b c d
+Z: a c
+## 22.1
+a: Bong walks along a park path under big trees on a sunny day.
+b: Zoo. Bong stands at a fence and looks at monkeys in the trees.
+c: Playground. Bong, Anna and Leo sing and dance together.
+d: Evening at Bong's home. Bong, Bong's mum and Bong's dad eat dinner at the table.
+E: a c
+Z: b d
+## 23.0
+a: A busy park playground with many children far behind. Leo sits in the sand box and builds a sand castle.
+b: Sand box, close view. Leo holds up a pretty shell and looks at his other hand. His hands and shoes are covered in brown sand.
+c: Sunset street. Leo walks home, waving to the park behind him.
+E: a b c
+Z: a b
+## 23.1
+a: Inside a shop. Leo carries a small basket with milk, bread and apples.
+b: Park. Leo runs and plays with Bong and Anna and a football.
+E: 14.0/a a b 14.0/b
+Z: 14.0/a b
+## 24.0
+a: Zoo. Leo looks over a fence at a big elephant and a tall giraffe.
+b: A cosy restaurant in the evening. Leo, Leo's mum, Leo's dad in a blue shirt and Leo's sister eat dinner together.
+E: 14.0/a a b 23.1/b
+Z: a b
+## 24.1
+a: A crossroads in a green town with three paths. One path goes to a park with a pond, one to a zoo gate with an elephant statue, one to a library with tall columns. Leo, Anna and Bong stand at the crossroads and look.
+b: Quiet library. Bong sits in an armchair and reads a big book.
+c: Zoo. Anna stands in front of a tall giraffe and laughs with both arms up.
+E: a b c
+Z: a c
+## 25.0
+a: Classroom with paper flags. Anna's dad in a white doctor's coat with a stethoscope stands in front of the class and smiles. Bong and Anna look at him.
+b: Classroom with paper flags. A young woman dentist in a mint-green uniform holds a big model tooth and a big toothbrush. Xiaomei points at her.
+c: Classroom with paper flags. Leo stands proudly with his backpack on and an open book in his hands.
+E: a a a b c
+Z: a c
+## 25.1
+a: Leo and Bong sit on the sofa and look at a big photo album. The open page shows three photos, a woman doctor in a white coat, a man farmer in a straw hat with a basket of vegetables, and a woman in office clothes at a computer.
+E: a a
+Z: a a
+## 26.0
+a: Hospital room. Bong sits on a bed with a small plaster on her knee and looks sad. Bong's mum holds her hand, and a kind young nurse in a white uniform smiles at her.
+b: Morning in front of a white hospital with a red cross. Anna's dad in a white doctor's coat walks in and waves.
+E: a b
+Z: a b
+## 26.1
+a: Busy restaurant kitchen with many pots and plates. Leo's dad in a chef's white jacket and tall white hat puts both hands on his head, worried.
+b: The same kitchen. Leo's dad in a chef's white jacket and tall white hat and a smiling man in a green apron cook together at the stove.
+c: The same kitchen. Leo's dad in a chef's white jacket and tall white hat smiles proudly with one hand on his heart and holds a plate of food.
+E: a b c
+Z: a b
+## 27.0
+a: A family photo in a wooden frame. Bong's dad in a driver's cap and jacket, Bong's mum in a white nurse uniform, a teenage girl with a black bob and a school bag, and Bong stand together and smile.
+b: Hospital room. Bong's mum in a white nurse uniform gives a cup of water to a little boy in bed.
+E: a b
+Z: a a
+## 27.1
+a: In front of a white hospital with a red cross. Anna holds hands with Anna's dad, who wears a white doctor's coat with a stethoscope.
+b: Classroom. Anna's mum is a teacher and stands in front of the green board with a book. Three small pupils raise their hands.
+E: a b
+Z: a b
+## 28.0
+a: A restaurant in the evening. Anna's sister in a chef's white jacket and tall white hat brings a big plate of food to Anna, Anna's dad and Anna's mum at the table.
+E: 27.1/a 27.1/b a a
+Z: 27.1/a 27.1/b a
+## 28.1
+a: Classroom. Anna, Leo and Bong stand in a row, and each holds up one framed photo. Anna's photo shows a doctor, Leo's photo shows a chef, and Bong's photo shows a driver.
+E: a 26.1/c 27.1/a
+Z: a 26.1/c 27.1/a
+## 29.0
+a: A city street. Leo and Anna stand safely on the pavement and point at a yellow bus and a red car.
+b: A city street. A man rides a motorbike and a woman rides a bicycle, a train goes over a bridge behind them, and a plane flies in the sky. Leo and Anna point up from the pavement.
+E: a b
+Z: a b b
+## 29.1
+a: A park next to a road. Leo watches a green truck and a yellow taxi on the road and a red helicopter in the sky.
+b: A wide river. Leo stands on the bank with his mouth open and looks at a very big ship and a tiny boat.
+E: a b
+Z: a b
+## 30.0
+a: Inside a bus in the morning. Bong's dad in a driver's cap holds the steering wheel, and Bong sits in the first seat behind him and smiles.
+b: In front of the school gate. Bong waves goodbye to Bong's dad in a driver's cap, who waves from the window of a big blue bus.
+E: a b
+Z: a b
+## 30.1
+a: Morning street. Bong and Bong's mum in a white nurse uniform walk hand in hand to a bus stop, and a blue bus comes.
+b: Inside a bus. Bong and Bong's mum in a white nurse uniform sit side by side and talk. Bong makes a wheel movement with her hands.
+E: a b
+Z: a b
+## 31.0
+a: A train station platform with a fast white train. Xiaomei, Xiaomei's mum and Xiaomei's brother stand with suitcases, and Xiaomei waves to Bong to come along.
+b: An airport. Xiaomei's dad with a briefcase walks to a white plane and waves goodbye.
+E: a b
+Z: a b a
+## 31.1
+a: Morning street in front of a small house. A smiling man drives a red car, a woman in a blouse and a helmet rides a motorbike, and Vu waves to them.
+b: Vu sits at the window of a yellow bus and waves to Vu's brother, who walks along the path to a park.
+E: a b b
+Z: a b
+## 32.0
+a: Inside a train. Xiaomei, Xiaomei's mum and Xiaomei's dad sit by the window and look at an old Chinese temple with a round blue roof outside.
+b: A park with willow trees. Xiaomei, Xiaomei's mum and Xiaomei's dad ride bikes in a line, all in helmets.
+c: A lake. Xiaomei and Xiaomei's dad sit in a small wooden boat in orange life jackets and fish with fishing rods.
+d: Evening street. Xiaomei, Xiaomei's mum and Xiaomei's dad step off a blue bus in front of a restaurant with red lanterns.
+E: a c d 31.0/b
+Z: b c 31.0/b
+## 32.1
+a: A street to school. Leo looks out of the window of a yellow bus, Anna rides a bike in a helmet, and Bong walks on the pavement.
+b: Anna in a helmet rides her bike up to the school gate and smiles.
+E: a a b
+Z: a a b
+## 33.0
+a: Zoo. Leo and Xiaomei stand at a fence and look at a big orange tiger. Leo points and asks.
+b: Zoo. Xiaomei points at a big elephant. A monkey hangs from a tree and a long green snake lies on a branch behind glass. Leo laughs.
+E: a b
+Z: a b
+## 33.1
+a: Zoo. Xiaomei points at a panda that eats bamboo, and Leo points at a lion on a rock behind a fence.
+b: Zoo path. Xiaomei and Leo look at two zebras, and there are flamingos and hippos far behind.
+E: a b
+Z: a b
+## 34.0
+a: In front of the zoo wall. A very tall giraffe looks over the wall and a little monkey sits on the wall. A long yellow bus and a very short blue car are parked in front. Leo looks up amazed.
+E: a a
+Z: a a
+## 34.1
+a: Zoo. A small brown monkey with a very long tail hangs from a branch and swings, and a tall giraffe stands behind it.
+b: Zoo. A big elephant swings its long trunk. Leo waves goodbye and walks on with Xiaomei.
+E: a b
+Z: a b
+## 35.0
+a: Zoo gift shop full of plush animals. Leo holds a plush giraffe with a long neck, and Xiaomei hugs a plush panda.
+b: Zoo cafe table outside. Leo and Xiaomei have one pie and one glass of lemonade with a lemon slice. A plush panda and a plush giraffe sit on the table.
+c: Zoo. Three monkeys on a tree eat orange mangoes and purple grapes.
+d: Zoo. A big elephant lifts a big watermelon with its trunk to its mouth. Leo and Xiaomei laugh behind the fence.
+E: a b c d
+Z: a b d
+## 35.1
+a: Zoo, wide view. A tall giraffe with a long neck and a big elephant stand side by side behind a low fence. Leo and Xiaomei look up at them.
+E: a 34.1/a
+Z: a 34.1/a
+## 36.0
+a: Zoo. A big tiger lies on a rock on the left, and a very long green snake lies behind glass on the right. Leo and Xiaomei look at the snake.
+E: 35.1/a a
+Z: 35.1/a a
+## 36.1
+a: Classroom rug. Leo stands on his toes and stretches one arm very high above his head for a riddle. Xiaomei thinks with one finger on her cheek.
+b: Classroom rug. Xiaomei jumps up with an idea, a thought cloud above her with a tall giraffe in it. Leo claps.
+c: Classroom rug. Xiaomei moves her arm like a wave for a riddle. Leo points up, a thought cloud above him with a long green snake in it.
+E: a b c
+Z: a b c
+## 37.0
+a: A small restaurant at noon. Bong's mum in a white nurse uniform eats a bowl of noodles at a table and smiles.
+b: Inside a shop. Bong's mum carries a basket with vegetables and milk.
+c: Sunset at the house door. Bong's mum comes home with a shopping bag, and Bong runs to hug her.
+E: 27.0/b a b c
+Z: a c
+## 37.1
+a: Inside a bus. Leo sits at the window, and a zoo gate with an elephant statue is outside.
+b: Zoo bench. Leo draws in a sketchbook. His page shows an elephant and a giraffe.
+E: a 24.0/a b
+Z: a 24.0/a b
+## 38.0
+a: Inside a bus on a sunny afternoon. Anna and Anna's dad sit side by side and look out of the window.
+b: Zoo. Anna and Anna's dad look at a tall giraffe. A long green snake lies on a branch behind glass next to them.
+c: Quiet library. Anna and Anna's dad read a big book together on a sofa.
+E: a b c
+Z: b c
+## 38.1
+a: A crossroads in a green town with three paths. One path goes to a zoo gate with an elephant statue, one to a library with tall columns, one to a white hospital with a red cross. Leo, Anna and Bong stand at the crossroads and look.
+E: a 27.0/b 22.0/c
+Z: a 37.1/a 22.0/c
+## 39.0
+a: A sunny farm with a red barn. One pink pig, one black and white cow, two white sheep and one brown chicken stand on the grass.
+b: Farm fence, close view. A pink pig in the mud and a black and white cow look at each other with open mouths.
+E: a b
+Z: a b
+## 39.1
+a: Inside a big red barn with hay. A brown horse stands on the left and a white goat on the right.
+b: Farm pond next to the red barn. A cute white duck flaps its wings with an open beak.
+E: a b
+Z: a
+## 40.0
+a: Farm. A very fat pink pig and a very thin white sheep stand side by side and look at each other.
+b: Farm. The very fat pink pig and the very thin white sheep sit close together under a tree like best friends.
+E: a b
+Z: a
+## 40.1
+a: Farm. An old grey horse with a white mane and small glasses sits on a yellow mat in front of the barn.
+b: Farm. A little yellow duckling jumps onto the yellow mat, and the old grey horse with small glasses looks surprised.
+c: Farm. The old grey horse with small glasses smiles kindly at the shy little yellow duckling. They sit together on the yellow mat.
+E: a b c
+Z: b c
+## 41.0
+a: Farm pond. A man farmer in a straw hat feeds ducklings. Three ducklings are yellow and one little duckling is grey.
+b: Farm lake. A little grey duckling stands in the grass and looks up at a big white swan on the water.
+E: a b
+Z: a b
+## 41.1
+a: Farm gate. Leo asks Xiaomei and points at the farm. Xiaomei nods proudly.
+b: Farm. Anna hugs a white duck. Leo and Xiaomei look at her, and an old grey horse stands behind the fence.
+E: a a b b
+Z: a a b b
+## 42.0
+a: Farm. A mother duck walks with three yellow ducklings, and one little grey duckling walks at the back.
+b: Farm yard. Three chickens turn away from a little grey duckling and laugh. The grey duckling looks at the ground with a tear.
+c: A blue lake. A beautiful big white swan looks at its reflection in the water, happy and proud. Three chickens on the bank look amazed.
+E: a b c
+Z: b c
+## 42.1
+a: Farm yard. Three chickens hug the little grey duckling with their wings. The grey duckling smiles.
+E: 42.0/a 42.0/b a 42.0/c
+Z: 42.0/a 42.0/b a 42.0/c
+## 43.0
+a: Park. Bong and Bong's mum walk hand in hand. Bong points at a very big tree and one red flower.
+b: Park, close view. A little green frog sits on a big stone. Bong squats in front of it and waves hello.
+E: a b b
+Z: a b b
+## 43.1
+a: Sunny beach. Leo stands at the edge of the clear blue sea and looks at many colourful fish in the water.
+b: Sunny beach. Leo opens both arms wide and laughs. A green mountain stands far across the sea.
+E: a b
+Z: a b
+## 44.0
+a: Sunrise over a farm. A black and white cow and a white sheep lift their heads with open mouths.
+b: Early morning on a farm hill. An old grey horse with a white mane looks at the sun in a pink and blue sky.
+E: a b
+Z: a b
+## 44.1
+a: A green hill on a sunny day. Anna lies on the grass and points at one white cloud that has the shape of a swan.
+b: Night. Anna in yellow pyjamas stands at her window and looks at the moon in a clear dark sky.
+E: a b
+Z: a b
+## 45.0
+a: Mountain forest path in the morning. Leo and Leo's dad in a blue shirt walk through the trees with small backpacks.
+b: Edge of the forest. Bong waves from far away. Leo holds one hand behind his ear to listen.
+c: Green park on a mountain. Leo, Bong and Leo's dad in a blue shirt walk together and look at the trees with joy.
+E: a b c
+Z: a b c
+## 45.1
+a: A mountain meadow full of flowers. Leo reaches out one hand towards a pink flower, and Anna holds up her hand to stop him.
+b: A mountain meadow full of flowers. Anna points at two farmers in straw hats who water the flowers. Leo nods with his hands behind his back.
+E: a b b
+Z: a b b
+## 46.0
+a: Mountain meadow in bright sunshine with trees, flowers and a small river. Bong opens both arms and looks around happily.
+b: Night on the mountain. Bong, Bong's mum and Bong's dad sit on a blanket next to a tent and look at the moon and many stars.
+E: a b
+Z: a b
+## 46.1
+a: Morning at the foot of a mountain. Bong, Bong's mum and Bong's dad start to walk up a path with backpacks.
+b: Mountain meadow, close view. Bong bends down to smell the flowers with both hands behind her back, and a butterfly flies near her.
+E: a 46.0/a b 46.0/b
+Z: a 46.0/a 46.0/b
+## 47.0
+a: Living room. Leo looks into an open cardboard box, which is empty, with a puzzled face.
+b: Living room. Leo laughs and points at a red ball on top of a closed cardboard box.
+E: a b
+Z: a b
+## 47.1
+a: Playroom. Anna kneels and puts a brown teddy bear under a small chair.
+b: Playroom. Anna stands with one hand up like a stop sign. Leo stands right behind her and peeks over her shoulder.
+E: a b
+Z: a b
+## 48.0
+a: Xiaomei sits at a table and draws a house with crayons. She smiles at her picture.
+b: A small house with a red roof seen from the front. One big tree stands behind the house, flowers grow in front of it, a river flows close by, and a mountain is far away.
+E: a b a
+Z: b a
+## 48.1
+a: Evening in a garden next to a river. Leo looks around with a worried face for his cat, and Bong looks behind a bush.
+b: Night. An orange cat sits on a branch of a big tree under the full moon. Leo and Bong point up and laugh.
+E: a b
+Z: a b
+## 49.0
+a: A room with a sofa on the left and a bed on the right. A brown teddy bear sits on the floor between the sofa and the bed. Leo points at it and Bong looks.
+b: A half-open door in a hallway. An orange cat hides behind the door, and only its face and tail can be seen.
+E: a b
+Z: a b
+## 49.1
+a: Playroom. Leo puts a brown teddy bear into an open cardboard box. Anna watches.
+b: Playroom. Anna puts the brown teddy bear on top of a closed cardboard box.
+c: Bedroom at night. The brown teddy bear lies under a small blanket on the floor next to the bed. Leo and Anna tiptoe away.
+E: a b c
+Z: a c
+## 50.0
+a: A white house with a blue roof. One very big green tree stands behind the house. Bong stands in front and shows it.
+b: The white house with a blue roof, close view. Many flowers grow in front of the house, and a river flows right next to it.
+c: Daytime garden. An orange cat sits on a branch in a big green tree. Bong looks up and laughs.
+E: a b c
+Z: b c
+## 50.1
+a: Wide view of a green street. The white house with a blue roof stands next to a park with a pond, and a small shop with a striped awning stands in front of the park.
+E: 50.0/a 50.0/b a 50.0/c
+Z: 50.0/a a 50.0/c
+## 51.0
+a: Kitchen at noon. Bong's mum in a coral dress and apron asks Bong, who sits at the table and holds chopsticks. A round wall clock with a plain empty white face, no hands and no marks, hangs behind them.
+b: Family lunch table. Bong eats dumplings, Bong's dad drinks a bowl of soup, and Bong's mum serves meat and green vegetables.
+E: a b b
+Z: a b
+## 51.1
+a: Restaurant. A young waiter in a white shirt and black waistcoat gives Leo a picture menu. Leo has a thought cloud with colourful sweets in it. Leo's dad in a blue shirt sits next to him.
+b: Restaurant. Leo's dad in a blue shirt points at a bowl of noodles in front of Leo, and the young waiter in a black waistcoat holds out a pair of chopsticks.
+c: Restaurant. Leo drinks a glass of orange juice with a straw. An empty noodle bowl stands in front of him.
+E: a b c
+Z: a c
+## 52.0
+a: Restaurant. Anna sits at a table and politely raises one hand. A young waiter in a white shirt and black waistcoat comes to her with a smile.
+b: Restaurant. The young waiter in a black waistcoat puts a bowl of soup on the table next to a box of chopsticks. Anna smiles and thanks him.
+E: a b b
+Z: a b
+## 52.1
+a: Restaurant table. Leo tries to eat noodles with chopsticks and the noodles slip off. Xiaomei sits next to him and smiles kindly.
+b: Restaurant table. Xiaomei stands next to Leo and shows him how to hold chopsticks. Leo holds noodles with his chopsticks, happy.
+c: Restaurant table. Leo and Xiaomei eat noodles together and laugh.
+E: a b c
+Z: a b
+## 53.0
+a: Restaurant with an open kitchen. Anna, Anna's mum and Anna's dad sit at a table and wave to a cheerful chef in a tall white hat behind the counter.
+b: Restaurant table. Anna has a plate of meatballs and potatoes, and Anna's mum has a glass of lemonade with a lemon slice.
+E: a b a
+Z: a b
+## 53.1
+a: Restaurant table. Bong holds a big open menu with small pictures of sausages, peas, soup, chicken, rice, mango, pear and pineapple on it.
+b: Restaurant table. Bong shakes her head at a roast chicken and points at a plate of vegetables and one green pear.
+E: a b
+Z: a b
+## 54.0
+a: Restaurant. Leo and Xiaomei sit at a table. A young waiter in a white shirt and black waistcoat writes in a small notebook and listens to them.
+b: Restaurant table. Leo has a big bowl of noodles, and Xiaomei has a basket of dumplings. Steam rises, and both smile.
+E: a b 52.1/b
+Z: a b 52.1/b
+## 54.1
+a: Restaurant table. Leo and Xiaomei drink orange juice, and there is a big plate of green vegetables between them.
+E: 54.0/a 54.0/b 52.1/b a
+Z: 54.0/a 54.0/b 52.1/b a
+## 55.0
+a: Classroom. Leo, Anna and Xiaomei give Bong a handmade card and a present with a big bow. Bong is surprised and happy.
+E: u1/sc_A1 a
+Z: u1/sc_A1 a
+## 55.1
+a: Park on a sunny day. Anna sings on a small round stage under the trees.
+b: Hospital corridor. Anna hugs Anna's mum, who wears a white doctor's coat with a stethoscope over her yellow dress.
+c: Restaurant in the evening. A smiling man with dark brown skin in a chef's white jacket and tall white hat hugs Anna, and Anna's mum laughs.
+E: a b c
+Z: b c
+## 56.0
+a: Inside a train. Leo, Leo's mum, Leo's dad in a blue shirt and Leo's sister sit by the window and point outside.
+b: Farm. Leo kneels between a very fat pink pig and a very thin white sheep and hugs them.
+E: a 24.0/a b
+Z: a b
+## 56.1
+a: Classroom. Leo shows a big hand-drawn picture map on the wall with a house, a river, a park, a school and a zoo drawn on it.
+b: Outdoor restaurant table next to a zoo gate with an elephant statue. A cheerful chef in a tall white hat brings Leo a bowl of noodles.
+E: a 37.1/a b
+Z: a b
+## 57.0
+a: Night balcony with paper lanterns. Bong looks up at a big round full moon.
+b: Night street with lantern lights. Bong holds a red lantern and Leo holds a star-shaped lantern. They smile at each other.
+E: a b
+Z: a b
+## 57.1
+a: Living room in the evening. Bong's grandma holds a plate with four round mooncakes in one row. Bong claps.
+b: Garden table under the moon. Bong, Leo, Bong's mum and Bong's dad eat mooncakes together.
+c: Night street. A red and gold lion dance with a big drum. Bong and Leo hold lanterns and watch with wide eyes.
+E: a b c
+Z: a c
+## 58.0
+a: Living room with orange paper decorations. Leo carries a big orange pumpkin, and Anna wears a black cat costume with ears and a tail.
+b: Living room with orange paper decorations. Leo wears a funny furry green monster costume with two little horns, his face visible, and lifts his arms. Anna in a black cat costume laughs.
+E: a b
+Z: a b
+## 58.1
+a: Evening at a house door with a pumpkin lantern. Leo in a furry green monster costume with his face visible and Anna in a black cat costume knock on the door with small buckets.
+b: The open house door. Anna's grandpa laughs and puts sweets into the buckets of Leo in a furry green monster costume and Anna in a black cat costume.
+E: a b b
+Z: a b
+## 59.0
+a: Living room in winter. Bong and Bong's mum hang coloured balls on a big Christmas tree.
+b: Living room in winter. Bong stands on a small ladder and puts a gold star on top of the big Christmas tree, and Bong's mum holds the ladder. Many presents lie under the tree.
+E: a b b
+Z: b b
+## 59.1
+a: Living room at night with a fireplace. Father Christmas with a red hat and white beard gives a big present to Leo.
+b: Living room with a fireplace. Leo hugs a brown teddy bear from an open present box, and Father Christmas waves.
+c: Snowy garden. Leo and Bong in scarves and gloves build a snowman with a carrot nose.
+E: a b c
+Z: b c
+## 60.0
+a: A living room with a vase of pink peach blossoms. Bong in a new red silk ao dai with gold flowers greets Bong's grandma and Bong's grandpa.
+b: The same living room with pink peach blossoms. Bong's grandpa gives a red envelope to Bong, who wears a new red silk ao dai and takes it with both hands. Bong's grandma smiles.
+E: a b
+Z: b b
+## 60.1
+a: Evening dining table with red lanterns. Xiaomei, Xiaomei's mum, Xiaomei's dad and Xiaomei's brother eat a big plate of dumplings.
+b: Night balcony with a vase of pink peach blossoms. Bong, Bong's mum and Bong's dad look up at colourful fireworks in the sky.
+E: a b
+Z: a b
