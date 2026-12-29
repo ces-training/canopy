@@ -29,3 +29,11 @@
 @media (max-height:520px) and (orientation:landscape){.sb-page{display:grid;grid-template-columns:auto 1fr;width:100%}.sb-page.n1{width:100%}.sb-page .sb-pic.n1{width:58dvh}.sb-page .sb-pic.n2{width:50vw}}
 .vt.han{gap:8px}.vt.han .vt-pic{width:92px}.vt.han .vt-pic i{width:36px;height:36px}
 @media (max-width:600px){.vt.han{display:grid;grid-template-columns:auto auto;justify-content:center;column-gap:16px}.vt.han>*{grid-column:1/-1;justify-self:center}.vt.han>.vt-pic{grid-column:1;width:72px}.vt.han>.vt-tu{grid-column:2;align-self:center;justify-self:start;flex-direction:column;gap:0}.vt-buoc{flex-wrap:nowrap;gap:5px}.vt-buoc button{padding:4px 9px;font-size:14px;white-space:nowrap}.vt.han .vt-o4{width:min(70vw,36dvh)}}
+/* máy tính, máy tính bảng nằm ngang: tranh bên trái, chữ bên phải, thấy trọn trang không phải kéo */
+@media (min-width:821px) and (orientation:landscape){
+.sb-page.n1,.sb-page.n2{display:grid;width:min(100%,960px)}
+.sb-page.n1{grid-template-columns:min(48dvh,46%) 1fr;width:min(100%,calc(48dvh + 440px))}
+.sb-page.n2{grid-template-columns:min(76dvh,60%) 1fr}
+.sb-tx{padding:16px 26px;min-height:0}.sb-tx b{font-size:clamp(24px,2.7vw,38px)}.sb-tx small{font-size:20px;margin-top:6px}
+.sb.bia .sb-tx b{font-size:clamp(30px,3.6vw,50px)}
+.sb-pic{align-self:center}}
