@@ -58,10 +58,10 @@ BO_GAME = {51, 52, 55, 56}   # ngày nghe cả quyển thì bớt trò chơi cho
 TEN = {
  49: ('Puppy đi tìm việc (1)', 'Con đọc nửa đầu sách Puppy’s New Job và học tên nghề: doctor, chef, driver.', 'bia'),
  50: ('Puppy đi tìm việc (2)', 'Con đọc nửa sau sách Puppy’s New Job và học tên nghề: nurse, farmer, employee.', 11),
- 51: ('Puppy đi tìm việc: cả quyển', 'Con nghe trọn sách Puppy’s New Job, rồi nghe truyện ngắn Job Day.', 12),
+ 51: ('Puppy đi tìm việc (cả quyển)', 'Con nghe trọn sách Puppy’s New Job, rồi nghe truyện ngắn Job Day.', 12),
  52: ('Chiếc mũ này của ai?', 'Con nghe big book Whose Hat Is This? và nói ai làm nghề gì.', 'bia'),
  53: ('Đây không phải túi của mình! (1)', 'Con đọc nửa đầu sách This Isn’t My Bag! và nói nghề của bố mẹ.', 'bia'),
  54: ('Đây không phải túi của mình! (2)', 'Con đọc nửa sau sách This Isn’t My Bag! và nói ai cao hơn ai.', 10),
- 55: ('Đây không phải túi của mình!: cả quyển', 'Con nghe trọn sách This Isn’t My Bag! và trả lời về bố mẹ.', 12),
+ 55: ('Đây không phải túi của mình! (cả quyển)', 'Con nghe trọn sách This Isn’t My Bag! và trả lời về bố mẹ.', 12),
  56: ('Con kể: chiếc mũ này của ai?', 'Con nghe lại big book Whose Hat Is This? rồi tự kể lại.', 9),
 }
