@@ -23,12 +23,13 @@ for d in D['days'].values():
             if 'a_q' in it: AU.setdefault('zh:' + it['q'], it['a_q']); AU.setdefault('zh:' + it['a'], it['a_a'])
 AUL = {k.lower().rstrip('!.?！。？'): v for k, v in AU.items() if v}
 au = lambda l, t: AUL.get((l + ':' + t).lower().rstrip('!.?！。？'), '')
-os.makedirs(RA + '/mau/sach', exist_ok=True); PK = {}   # đường dẫn âm → byte
+THU = 'tai-nguyen/sach' if os.environ.get('WEB') else 'mau/sach'
+os.makedirs(f'{RA}/{THU}', exist_ok=True); PK = {}   # đường dẫn âm → byte
 def catam(k):
     m = json.load(open(f'{SA}/{k}.json')); o = {}
     for i, (l, p, t) in enumerate(m):
         if p == 99: continue
-        f = f'mau/sach/{k}-{l}-{p:02}.mp3'; e = m[i + 1][2]
+        f = f'{THU}/{k}-{l}-{p:02}.mp3'; e = m[i + 1][2]
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(max(0, t - .06)), '-to', str(max(t + .5, e - .14)), '-i', f'{SA}/{k}.mp3', '-ac', '1', '-b:a', '56k', RA + '/' + f], check=True)
         PK[f] = open(RA + '/' + f, 'rb').read(); os.remove(RA + '/' + f); o[l, p] = f
     return o
@@ -36,7 +37,7 @@ ANH, AM = {}, {}
 for k in ('u6r1', 'u6r2', 'u6bb'):
     AM[k] = catam(k)
     for p in ['bia'] + list(range(1, len(T_[k]['p']) + 1)):
-        f = f'mau/sach/{k}-{p if p == "bia" else format(p, "02")}.webp'; im = Image.open(f'{SI}/{os.path.basename(f)[:-5]}.jpg').convert('RGB')
+        f = f'{THU}/{k}-{p if p == "bia" else format(p, "02")}.webp'; im = Image.open(f'{SI}/{os.path.basename(f)[:-5]}.jpg').convert('RGB')
         im.resize((820, 820), Image.LANCZOS).save(RA + '/' + f, quality=80, method=6); ANH[k, p] = f
 def trang(k, a, b):
     B = T_[k]; dau = [dict(bia=1, img=ANH[k, 'bia'], en=B['en'], zh=B['zh'], py=B['tpy'], a_en=AM[k]['en', 0], a_zh=AM[k]['zh', 0])]
@@ -94,6 +95,16 @@ print('phút cũ', D['cu'], 'mới', {n: D['days'][str(n)]['phut'] for n in rang
 D['days'] = {k: v for k, v in D['days'].items() if 49 <= int(k) <= 56}
 D['map'] = [dict(b, items=[i for i in b['items'] if i[0] == 'day' and 49 <= i[1] <= 56]) for b in D['map']]; D['map'] = [b for b in D['map'] if b['items']]
 D['lop'] = {}
+if os.environ.get('WEB'):   # bản gắn vào web thật: tranh, giọng là tệp riêng; RA = thư mục web
+    for f, b in PK.items(): open(f'{RA}/{f}', 'wb').write(b)
+    G = {n: {k: D['days'][str(n)][k] for k in ('steps', 't', 'goal', 'hero')} | {'ten': SACH[n][3].split(': ', 1)[1].replace(' (lần 2)', '')} for n in range(49, 57)}
+    open(RA + '/canopy-sach-data.js', 'w', encoding='utf8').write('/* sinh từ cong-cu/mau-u6/dung.py (WEB=1), đừng sửa tay */\nObject.entries(' + json.dumps(G, ensure_ascii=False, separators=(',', ':')) + ').forEach(([n, d]) => SD.days[n] && Object.assign(SD.days[n], d));\n')
+    NETD = {c: json.load(open(f'{NET}/hanzi-writer-data-2.0.1/package/{c}.json')) for c in sorted(chu)}
+    os.makedirs(RA + '/chung/viet-chu', exist_ok=True)
+    open(RA + '/chung/viet-chu/net-chu.js', 'w').write('window.NET_CHU=' + json.dumps(NETD, ensure_ascii=False) + ';')
+    shutil.copy(f'{NET}/hanzi-writer-3.7.3/package/dist/hanzi-writer.min.js', RA + '/chung/viet-chu/'); shutil.copy(f'{NET}/hanzi-writer-data-2.0.1/package/ARPHICPL.TXT', RA + '/chung/viet-chu/')
+    for f in ('canopy-sach.css', 'canopy-sach.js'): shutil.copy(f'cong-cu/mau-u6/{f}', RA)
+    print('gắn vào web xong,', len(PK), 'giọng'); sys.exit()
 nd = json.dumps(D['days'], ensure_ascii=False)
 D['aumap'] = {k: v for k, v in AU.items() if v and v in nd}
 D['reader'] = {} if isinstance(D.get('reader'), dict) else []
