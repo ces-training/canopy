@@ -69,7 +69,7 @@
     ov.innerHTML = `<div class="ls-cele-box sx-cele" role="dialog" aria-label="Con học xong ngày ${n}"><img class="ls-cele-img" src="tai-nguyen/trang/ls_man_khen.webp" alt=""><div class="ls-cele-stars">${SVG.star}${SVG.star}${SVG.star}</div>
       <h3>Con học xong ngày ${n} rồi!</h3><p>Con được <b>${total} sao</b> trong bài và <b>+${PTS.dayDone} sao</b> học xong ngày.</p>
       <div class="row"><a class="btn g cn-di" href="#/ban-do/${B ? B.key : ''}">${het ? '🏆 Xem bản đồ về đích' : `Đi tới ${B2 !== B ? esc(B2.name) + ' · ' : ''}Ngày ${nd} →`}</a><a class="btn y" href="#/qua">🎁 Phòng đổi quà</a></div>${ex.html}</div>`;
-    document.body.appendChild(ov); ov.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { stopAll(); ov.remove(); })); confetti(44); sfx.win();
+    document.body.appendChild(ov); ov.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { stopAll(); ov.remove(); if (a.getAttribute('href') === location.hash) route(); })); confetti(44); sfx.win();
     (async () => { await hd('daydone'); for (const l of ex.lines) { if (!ov.isConnected) return; await wait(300); hdSay(l); await wait(2200); } if (!ov.isConnected) return; await wait(300); await hd('bye'); })();
   };
   const css = document.createElement('style');
