@@ -30,7 +30,7 @@ function viPlain(s) { return String(s || '').replace(/\{(en|zh):([^}]*)\}/g, '$2
 
 /* ---------- luật chơi: lần đầu gặp dạng bài thầy nói tiếng Việt; từ lần sau chỉ câu dẫn Anh – Trung ---------- */
 rulesCard = function (body, step, run) {
-  const M = Object.assign({}, T[step.type], step.lab ? { n: step.lab } : {}); let started = false; const my = RUN;
+  const M = Object.assign({}, T[step.type], step.lab ? { n: step.lab } : {}, step.rules ? { rules: step.rules } : {}); let started = false; const my = RUN;
   P._tf = P._tf || {}; const first = !P._tf[step.type]; const vi = first ? ((SD.vi_type || {})[step.type] || '') : '';
   body.innerHTML = `<div class="ls-rule"><img src="${ICON(M.ic)}" alt=""><div class="ls-rtx"><span class="ls-lab">Luật chơi</span><h3>${esc(M.n)}</h3>
     ${vi ? `<div class="cp-say"><img src="tai-nguyen/cp/nhan-vat/thay_nam_mat.webp" alt=""><p>${viRich(vi)}</p></div>` : ''}

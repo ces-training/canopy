@@ -8,12 +8,14 @@ Object.assign(T, {
   cs: { n: 'Câu trong sách', ic: 'cx_o_puzzle', sub: 'Điền từ vào câu', rules: ['Con đọc câu trong sách có một chỗ trống.', 'Con chọn từ đúng để điền vào.', 'Rồi con nghe lại cả câu.'] },
   tm: { n: 'Từ mới trong sách', ic: 'cx_o_words', sub: 'Học từ trước khi đọc', rules: ['Con học các từ mới sẽ gặp trong sách.', 'Con nghe tiếng Anh, rồi tiếng Trung.', 'Học xong 2 từ, con chọn tranh đúng.'] },
   mau: { n: 'Mẫu câu trong sách', ic: 'cx_o_puzzle', sub: 'Hiểu câu trước khi đọc', rules: ['Con xem câu mẫu có trong sách.', 'Con thay từ mới vào chỗ trống.', 'Rồi con nói cả câu.'] },
+  hieu: { n: 'Hiểu truyện', ic: 'cx_o_puzzle', sub: '5 câu hỏi về truyện vừa đọc', rules: ['Con nghe một câu trong sách, rồi chọn tranh đúng.', 'Hoặc con chọn tranh xảy ra tiếp theo.'] },
+  dap: { n: 'Hỏi – đáp', ic: 'cx_o_speak', sub: 'Con nhìn tranh rồi trả lời', rules: ['Con nghe câu hỏi tiếng Anh hoặc tiếng Trung.', 'Con nhìn tranh, rồi trả lời thật to.', 'Con nghe câu trả lời mẫu.'] },
   sach: { n: 'Đọc sách', ic: 'cx_o_story', sub: 'Sách của Unit', rules: ['Con nghe và xem từng trang sách.', 'Lần 1 nghe tiếng Anh, lần 2 nghe tiếng Trung.', 'Con chạm vào trang sách để nghe lại.'] },
   them: { n: 'Trang thêm', ic: 'cx_o_cards', sub: '2 trang mới', rules: ['Mỗi ngày có 2 trang mới, câu giống câu trong sách.', 'Con nghe tiếng Anh, rồi nghe tiếng Trung.', 'Hôm sau con nghe lại 2 trang này một lần nữa.'] },
   viet: { n: 'Con viết', ic: 'ls_o_do_con', sub: 'Tiếng Anh và chữ Hán', rules: ['Con chạm các chữ cái theo thứ tự để ghép thành từ.', 'Từ học tuần trước thì con tự gõ.', 'Cuối cùng con viết một từ chữ Hán: xem mẫu, tô nét, tự viết.'] },
   ke: { n: 'Con kể lại', ic: 'cx_o_speak', sub: 'Nhìn tranh, con tự kể', rules: ['Con nhìn trang sách và tự nói câu tiếng Anh.', 'Con nghe câu trong sách.', 'Rồi con nói lại bằng tiếng Trung.'] }
 });
-Object.assign(DAN, { on: 'turn', cs: 'turn', tm: 'listen', mau: 'turn', sach: 'listen', them: 'listen', viet: 'turn', ke: 'turn' });
+Object.assign(DAN, { on: 'turn', cs: 'turn', tm: 'listen', mau: 'turn', hieu: 'listen', dap: 'turn', sach: 'listen', them: 'listen', viet: 'turn', ke: 'turn' });
 
 /* chỗ trống dính liền dấu câu đứng sau, không để dấu chấm rơi xuống đầu dòng */
 const khit = (o, sau) => { const m = /^[^\w\s\u4e00-\u9fff]*/.exec(sau)[0]; return `<span class="khit">${o}${esc(m)}</span>${esc(sau.slice(m.length))}`; };
@@ -85,6 +87,31 @@ R.mau = (step, body) => {
   show();
 };
 
+/* ---------- HIỂU TRUYỆN: nghe câu của sách → chọn tranh · xem một tranh → chọn tranh xảy ra tiếp theo ---------- */
+R.hieu = (step, body) => {
+  const Q = step.qs.map(q => Object.assign({}, q)); let i = 0;
+  function ask() { stopAll(); dots(i, Q.length); if (i >= Q.length) return finish(); const q = Q[i], tiep = q.kieu === 'tiep', u = { t: q.cau, l: q.L, a: q.a }; let my = RUN, sai = 0, ban = false;
+    const loi = tiep ? 'Chuyện gì xảy ra tiếp theo?' : `Con nghe ${q.L === 'zh' ? 'tiếng Trung' : 'tiếng Anh'}, rồi chọn tranh`;
+    body.innerHTML = `<div class="cs hieu"><span class="ls-lab">${loi}</span>${tiep ? `<div class="cs-tr"><img src="${esc(q.truoc)}" alt=""></div>` : `<button class="on-loa" type="button" id="pq" aria-label="Nghe lại">${SVG.spk}</button>`}<div class="cs-ch on-ch">${shuffle(q.opts).map(o => `<button class="on-o" type="button" data-i="${esc(o)}"><img src="${esc(o)}" alt=""></button>`).join('')}</div><div class="hieu-c ${q.L === 'zh' ? 'zh' : ''}" id="oc"></div></div>`;
+    X.replay = () => { if (tiep && !sai) return cap(loi); hush(); say(u); }; if (!tiep) { body.querySelector('#pq').onclick = X.replay; say(u); } cap(loi);
+    body.querySelectorAll('.on-o').forEach(b => b.onclick = async () => { if (ban) return;
+      if (b.dataset.i !== q.img) { sfx.no(); shake(b); if (++sai === 1) { if (!q.lai) Q.push(Object.assign({}, q, { lai: 1 })); cap('Con nghe lại rồi chọn nhé'); } else [...body.querySelectorAll('.on-o')].find(x => x.dataset.i === q.img).classList.add('goi'); hush(); say(u); return; }
+      ban = true; stopAll(); my = RUN; sfx.ok(); b.classList.add('dung'); pop(b); if (!sai) star(); body.querySelector('#oc').innerHTML = `${esc(q.cau)}${q.L === 'zh' ? `<small>${esc(q.py)}</small>` : ''}`; cap((q.L === 'zh' ? '中文: ' : 'EN: ') + q.cau);
+      await wait(250); if (my !== RUN) return; await say(u); if (my !== RUN) return; await wait(500); if (my === RUN) { i++; ask(); } }); }
+  ask();
+};
+
+/* ---------- HỎI – ĐÁP có tranh: nghe hỏi → con trả lời → nghe câu trả lời mẫu ---------- */
+R.dap = (step, body) => {
+  const I = step.items; let i = 0;
+  async function show() { stopAll(); dots(i, I.length); if (i >= I.length) return finish(); const it = I[i], my = RUN, Z = it.L === 'zh', q = { t: it.q, l: it.L, a: it.a_q };
+    body.innerHTML = `<div class="cs noi dap"><div class="cs-tr"><img src="${esc(it.img)}" alt=""></div><button type="button" class="mc-c ${it.L}" id="pq">${esc(it.q)}${Z ? `<small>${esc(it.py)}</small>` : ''}</button><div class="sx-microw"><div class="ls-mic idle" id="mic"><span class="ls-lv"></span>${SVG.mic}<b></b></div><span class="ls-lab">Con trả lời bằng ${Z ? 'tiếng Trung' : 'tiếng Anh'} nhé!</span></div><div id="ans" class="sx-ans2"></div><div class="row"><button class="ls-b" id="nx">Bỏ qua ▶</button></div></div>`;
+    X.replay = () => { hush(); return say(q); }; body.querySelector('#pq').onclick = X.replay; body.querySelector('#nx').onclick = () => { stopAll(); i++; show(); }; cap((Z ? '中文: ' : 'EN: ') + it.q);
+    await say(q); if (my !== RUN) return; const how = await micTurn(body.querySelector('#mic'), my); if (how === 'gone' || my !== RUN) return; if (how === 'rec') star();
+    body.querySelector('.sx-microw').hidden = true; body.querySelector('#ans').innerHTML = Z ? bub(it.a, 'zh', '', it.apy) : bub(it.a, 'en'); await say({ t: it.a, l: it.L, a: it.a_a }); if (my !== RUN) return; await wait(900); if (my === RUN) { i++; show(); } }
+  show();
+};
+
 /* ---------- CÂU TRONG SÁCH: điền từ vừa ôn / vừa học vào đúng câu của sách ---------- */
 R.cs = (step, body) => {
   const Q = step.qs.map(q => Object.assign({}, q)); let i = 0;
@@ -111,7 +138,7 @@ R.sach = R.them = (step, body, day) => {
       <button class="sb-page n${(s.imgs || [1]).length}" type="button" aria-label="Nghe lại trang này"><span class="sb-pic n${(s.imgs || [1]).length} ${s.kieu || ''}">${(s.imgs || [s.img]).map(i => `<img src="${esc(i)}" alt="">`).join('')}</span>
         <span class="sb-tx">${pass ? `<b class="zh">${rich(s.zh, 'zh', day.bg)}</b><small>${esc(s.py)}</small>` : `<b>${esc(s.en)}</b>`}</span></button>
       <div id="viec"></div>
-      ${TIM.length && !cho() ? `<div class="sb-san"><span>Con tìm:</span>${TIM.map((t, k) => s_co(t, pass, Sc) ? `<i data-k="${k}" class="${thay.has(k) ? 'co' : ''}"><img src="${esc(t.img)}" alt="${esc(t.w)}"></i>` : '').join('')}</div>` : ''}
+      ${TIM.some(t => s_co(t, pass, Sc)) && !cho() ? `<div class="sb-san"><span>Con tìm:</span>${TIM.map((t, k) => s_co(t, pass, Sc) ? `<i data-k="${k}" class="${thay.has(k) ? 'co' : ''}"><img src="${esc(t.img)}" alt="${esc(t.w)}"></i>` : '').join('')}</div>` : ''}
       <div class="row ls-snav"><button class="ls-b" id="sPrev" aria-label="Trang trước" ${c === 0 ? 'disabled' : ''}>◀</button><button class="ls-b dark" id="sPlay">${playing ? '⏸ Dừng' : '▶ Nghe tiếp'}</button><button class="ls-b" id="sNext" aria-label="Trang sau">${c === Sc.length - 1 ? 'Xong ✓' : '▶▶'}</button></div></div>`;
     const go = d => { stopAll(); if (c + d >= Sc.length) return end(); c += d; playing = false; draw(); if (!cho()) line(); };
     body.querySelector('#sPrev').onclick = () => { if (c) go(-1); }; body.querySelector('#sNext').onclick = () => go(1);
