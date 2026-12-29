@@ -49,7 +49,7 @@ const BADGES = [
   { id: 'nho10', n: 'Nhớ chắc 10 từ', d: '10 từ lên bậc 🌳 trong Hộp ôn', img: Q_IMG + 'mon_la_2.webp', ok: m => m.nho >= 10 },
   { id: 'noi10', n: 'Giọng nói tự tin', d: 'Nói thành tiếng 10 lần', img: 'tai-nguyen/trang/cx_o_speak.webp', ok: m => m.rec >= 10, scene: true },
   { id: 'noi50', n: 'Nhà hùng biện nhí', d: 'Nói thành tiếng 50 lần', img: 'tai-nguyen/trang/ls_o_noi_theo.webp', ok: m => m.rec >= 50, scene: true },
-  { id: 'dich', n: 'Về đích Canopy', d: 'Học xong cả 99 ngày web', img: Q_IMG + 'hocbong.webp', ok: m => m.les >= 99 }];
+  { id: 'dich', n: 'Về đích Canopy', d: 'Học xong cả 120 ngày web', img: Q_IMG + 'hocbong.webp', ok: m => m.les >= 120 }];
 function badgeHTML(b, on, isNew) { return `<div class="hj-badge ${on ? 'on' : ''} ${b.scene ? 'scene' : ''}" title="${esc(b.d)}"><span class="hj-medal"><i style="background-image:url('${b.img}')"></i>${isNew ? '<em>Mới!</em>' : ''}</span>
   <b>${esc(b.n)}</b><small>${on ? 'Đã nhận' : esc(b.d)}</small></div>`; }
 function badgesNew() { const j = jGet(), m = jMetrics(), out = []; BADGES.forEach(b => { if (b.ok(m) && !j.badges[b.id]) { j.badges[b.id] = Date.now(); out.push(b); } }); return out; }
@@ -69,7 +69,7 @@ function rewardDay(n) {
   const out = { html: '', lines: [] }; jMark(); addStars(PTS.dayDone);
   const j = jGet(), m = jMetrics(), parts = [];
   if (SURPRISE_AT.includes(m.les) && !j.gifts[m.les]) { const it = surprisePick(); surpriseGive(it); j.gifts[m.les] = it.k + ':' + it.id;
-    parts.push(`<div class="rw-gift"><img class="rw-huou" src="tai-nguyen/nhan-vat/huou_huou1_a.webp" alt=""><div class="rw-letter"><small>💌 Thư của thầy Nam</small><b>Cô thấy con đã học đều ${m.les} ngày. Cô tặng con một món quà bất ngờ!</b>
+    parts.push(`<div class="rw-gift"><img class="rw-huou" src="tai-nguyen/nhan-vat/huou_huou1_a.webp" alt=""><div class="rw-letter"><small>💌 Thư của thầy Nam</small><b>Thầy thấy con đã học đều ${m.les} ngày. Thầy tặng con một món quà bất ngờ!</b>
       <span class="rw-item">${it.fr ? `<span class="ava-mini big fr-${it.fr}" style="background-image:url('${avaBg()}')"><img src="${it.img}" alt=""></span>` : `<img class="${it.bg ? 'bg' : ''}" src="${it.img}" alt="">`}<em>${esc(it.n)}</em></span>
       <a class="rw-go" href="#/qua/${it.k === 'egg' ? 'quai-vat' : (it.k === 'star' ? '' : 'avatar')}">Xem trong Phòng đổi quà →</a></div></div>`); out.lines.push(KHEN.surprise); }
   const nb = badgesNew();
@@ -81,11 +81,11 @@ function rewardDay(n) {
 function viewJourney() {
   document.body.classList.add('hub'); setActive('hanh');
   const m = jMetrics(), j = jGet(), fresh = badgesNew(); if (fresh.length) save();
-  const TOTAL = 99, stat = (ic, v, lb, sub) => `<div class="hj-stat"><span class="hj-ic">${ic}</span><b>${v}</b><span>${lb}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+  const TOTAL = Object.keys(SD.days).length, stat = (ic, v, lb, sub) => `<div class="hj-stat"><span class="hj-ic">${ic}</span><b>${v}</b><span>${lb}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
   app.innerHTML = `<div class="screen qscr hjscr"><div class="q-top"><a class="q-back" href="#/" aria-label="Về trang chủ">🧭</a><h2>Hành trình của con</h2></div>
     <div class="q-body"><div class="hj-left">
         <div class="hj-me"><span class="ava-mini big fr-${shop().ava.fr}" style="background-image:url('${avaBg()}')"><img src="${avaSrc()}" alt=""></span>
-          <div><b>${esc(P.name || 'Bạn nhỏ Canopy')}</b><small>🌳 Canopy · lớp offline</small><div class="hj-road"><i style="width:${Math.round(m.les / TOTAL * 100)}%"></i><span>${m.les}/${TOTAL} ngày web</span></div></div></div>
+          <div><b>${esc(P.name || 'Bạn nhỏ Canopy')}</b><small>🌳 Canopy</small><div class="hj-road"><i style="width:${Math.round(m.les / TOTAL * 100)}%"></i><span>${m.les}/${TOTAL} ngày web</span></div></div></div>
         <div class="hj-stats">
           ${stat('📚', m.les, 'ngày web con đã học', m.les < TOTAL ? `còn ${TOTAL - m.les} ngày nữa là về đích` : 'Con đã về đích!')}
           ${stat('📅', m.days, 'ngày con đã học', `cô thưởng ${coSum()} ⭐ ở lớp`)}

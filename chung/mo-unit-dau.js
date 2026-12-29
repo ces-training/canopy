@@ -69,7 +69,7 @@
   let ov = null;
   const close = () => { if (ov) { ov.remove(); ov = null; } };
   const hot = `<div class="mu-hot">Chưa có thẻ hoặc quên PIN? Ba mẹ liên hệ <b>CES</b>:<br><a href="${TEL}">📞 Hotline ${HOTLINE}</a></div>`;
-  const AVA = 'tai-nguyen/nhan-vat/huou_huou1_a.webp';
+  const AVA = 'tai-nguyen/cp/nhan-vat/thay_nam_a.webp';
   function box(html, kind) {
     css(); close(); ov = document.createElement('div'); ov.className = 'mu-ov'; ov.dataset.h = location.hash; ov.dataset.kind = kind || '';
     ov.innerHTML = `<div class="mu-box" role="dialog" aria-modal="true">${html}</div>`; document.body.appendChild(ov); return ov;
