@@ -16,7 +16,7 @@ THEM = {
  50: [('He is an employee. He works at a shop.', '他是员工。他在商店工作。', 'Tā shì yuángōng. Tā zài shāngdiàn gōngzuò.', ['employee', 'shop']),
       ('The firefighter loves his job!', '消防员爱他的工作！', 'Xiāofángyuán ài tā de gōngzuò!', ['is a firefighter'])],
  51: [("Sorry! – It's OK. Don't worry!", '对不起！——没关系！别担心！', 'Duìbuqǐ! Méi guānxi! Bié dānxīn!', ["it's OK"]),
-      ('He is a farmer. He works with his goat.', '他是农民。他和羊一起工作。', 'Tā shì nóngmín. Tā hé yáng yìqǐ gōngzuò.', ['farmer', 'goat'])],
+      ('He is a farmer. He takes a walk with his goat.', '他是农民。他和羊一起散步。', 'Tā shì nóngmín. Tā hé yáng yìqǐ sànbù.', ['farmer', 'goat'])],
  52: [('Look! A red hat! What does he do? He is a firefighter!', '看！红色的帽子！他做什么工作？他是消防员！', 'Kàn! Hóngsè de màozi! Tā zuò shénme gōngzuò? Tā shì xiāofángyuán!', ['firefighter']),
       ('The firefighter is taller than the chef.', '消防员比厨师高。', 'Xiāofángyuán bǐ chúshī gāo.', ['firefighter', 'chef'], 'cao')],
  53: [('My dad is an employee. He listens to the radio.', '我爸爸是员工。他听收音机。', 'Wǒ bàba shì yuángōng. Tā tīng shōuyīnjī.', ['employee', 'radio']),
@@ -39,13 +39,35 @@ VIET = {
  55: (['firefighter', 'sister', 'teacher'], ['work', 'goat'], '护士'),
  56: (['school', 'restaurant', 'thing'], ['employee', 'job'], '员工'),
 }
-# Gọi lại 6 thẻ/ngày: mô phỏng chọn từ gặp ít nhất tính đến hôm đó (mo_phong_bu.goilai), chỉ lấy thẻ đủ hai tiếng
-GOI = {
- 49: ['上午', '阅读', '打电话', '街', '电脑', '踢球'], 50: ['年', '时间', '分钟', '不对', '一点钟', '几月几号'],
- 51: ['散步', '足球', '员工', '过生日', '长寿面', '踢'], 52: ['上午', '街', '阅读', '消防员', '运动', '时间'],
- 53: ['比', '没关系', '员工', '年', '分钟', '踢球'], 54: ['散步', '收音机', '消防员', '不对', '一点钟', '电脑'],
- 55: ['没关系', '我姐姐', '我哥哥', '几月几号', '过生日', '上午'], 56: ['比', '我妈妈', '收音机', '街', '踢', '员工'],
+# ÔN TỪ (chị góp ý 29/12: từ ôn lung tung, không khớp bài, lật thẻ một lần thì vô ích). Luật mới:
+# 5 từ cũ mỗi ngày ĐỀU có trong sách của ngày; mỗi từ đi qua: Nhớ lại -> tìm trong sách (2 lượt Anh, Trung) -> điền vào câu của sách -> Gọi lại cuối buổi -> ngày sau.
+# (thẻ, dạng chữ trong lời Anh, dạng chữ trong lời Trung)
+ON = {
+ 49: [('restaurant', 'restaurant', '饭店'), ('sleep', 'sleeping', '睡觉'), ('dinner', 'dinner', '晚饭'), ('hospital', 'hospital', '医院'), ('grandpa', 'Grandpa', '爷爷')],
+ 50: [('duck', 'ducks', '鸭子'), ('sad', 'sad', '难过'), ('hospital', 'hospital', '医院'), ('go home', 'goes home', '回家'), ('shop', 'shop', '商店')],
+ 51: [('driver', 'driver', '司机'), ('chef', 'chef', '厨师'), ('farmer', 'farmer', '农民'), ('sad', 'sad', '难过'), ('duck', 'ducks', '鸭子')],
+ 52: [('white', 'white', '白色'), ('nurse', 'nurse', '护士'), ('blue', 'blue', '蓝色'), ('dentist', 'dentist', '牙医'), ('happy', 'happy', '开心')],
+ 53: [('bag', 'bags?', '包'), ('driver', 'driver', '司机'), ('book', 'Books', '书'), ('nurse', 'nurse', '护士'), ('pencil', 'pencils', '铅笔')],
+ 54: [('duck', 'duck', '鸭子'), ('student', 'student', '学生'), ('draw', 'draw', '画'), ('farmer', 'farmer', '农民'), ("don't worry", "Don't worry", '别担心')],
+ 55: [('bag', 'bags?', '包'), ('draw', 'draw', '画'), ('radio', 'radio', '收音机'), ('pencil', 'pencils', '铅笔'), ("it's OK", "It's OK", '没关系')],
+ 56: [('farmer', 'farmer', '农民'), ('happy', 'happy', '开心'), ('dentist', 'dentist', '牙医'), ('employee', 'employee', '员工'), ('driver', 'driver', '司机')],
 }
+# Câu trong sách: (trang sách hoặc 'T0'/'T1' = trang thêm hôm nay, tiếng, chữ bỏ trống, thẻ đúng, [2 thẻ nhiễu])
+CS = {
+ 49: [(4, 'en', 'restaurant', 'restaurant', ['hospital', 'library']), (3, 'zh', '睡觉', 'sleep', ['sing', 'read']), (5, 'en', 'dinner', 'dinner', ['book', 'radio']), ('T1', 'zh', '医院', 'hospital', ['shop', 'restaurant']), (6, 'en', 'Grandpa', 'grandpa', ['teacher', 'nurse']), (2, 'en', 'driver', 'driver', ['doctor', 'dentist'])],
+ 50: [(7, 'en', 'ducks', 'duck', ['goat', 'book']), (8, 'zh', '难过', 'sad', ['happy', 'love']), (10, 'en', 'hospital', 'hospital', ['shop', 'library']), (8, 'zh', '回家', 'go home', ['sleep', 'draw']), ('T0', 'en', 'shop', 'shop', ['restaurant', 'library']), ('T1', 'zh', '消防员', 'firefighter', ['nurse', 'farmer'])],
+ 51: [(2, 'en', 'driver', 'driver', ['chef', 'farmer']), (4, 'zh', '厨师', 'chef', ['driver', 'nurse']), (6, 'en', 'farmer', 'farmer', ['doctor', 'chef']), (8, 'zh', '难过', 'sad', ['happy', 'love']), (7, 'en', 'ducks', 'duck', ['goat', 'book']), ('T1', 'en', 'takes a walk', 'take a walk', ['sleep', 'draw'])],
+ 52: [(4, 'en', 'white', 'white', ['blue', 'red']), (3, 'zh', '护士', 'nurse', ['driver', 'chef']), (10, 'zh', '蓝色', 'blue', ['white', 'yellow']), (7, 'en', 'dentist', 'dentist', ['farmer', 'driver']), (12, 'en', 'happy', 'happy', ['sad', 'blue'])],
+ 53: [(4, 'en', 'bag', 'bag', ['radio', 'book']), (3, 'zh', '司机', 'driver', ['doctor', 'farmer']), (6, 'zh', '书', 'book', ['radio', 'duck']), (5, 'en', 'nurse', 'nurse', ['chef', 'dentist']), (6, 'en', 'pencils', 'pencil', ['duck', 'bag']), ('T0', 'en', 'radio', 'radio', ['computer', 'phone'])],
+ 54: [(10, 'en', 'duck', 'duck', ['goat', 'pencil']), (9, 'zh', '学生', 'student', ['driver', 'nurse']), (11, 'en', 'draw', 'draw', ['sing', 'cook']), (7, 'zh', '农民', 'farmer', ['dentist', 'employee']), (11, 'zh', '别担心', "don't worry", ["it's OK", 'happy'])],
+ 55: [(4, 'en', 'bag', 'bag', ['radio', 'book']), (11, 'zh', '画', 'draw', ['sing', 'read']), ('T0', 'en', 'radio', 'radio', ['computer', 'phone']), (6, 'zh', '铅笔', 'pencil', ['duck', 'book']), ('T0', 'zh', '没关系', "it's OK", ["don't worry", 'sad'])],
+ 56: [(9, 'en', 'farmer', 'farmer', ['nurse', 'chef']), (12, 'zh', '开心', 'happy', ['sad', 'white']), (7, 'zh', '牙医', 'dentist', ['farmer', 'doctor']), ('T1', 'en', 'employee', 'employee', ['firefighter', 'student']), (11, 'zh', '司机', 'driver', ['nurse', 'farmer'])],
+}
+# Gọi lại cuối buổi: đủ 5 từ vừa ôn + 3 từ mới của hôm nay (hôm sau lại thành từ ôn trong sách)
+MOI = {49: ['doctor', 'chef', 'driver'], 50: ['nurse', 'farmer', 'employee'], 51: ["don't worry", "it's OK", 'firefighter'], 52: ['love', 'everyone', 'firefighter'],
+       53: ['radio', 'my dad', 'my older sister'], 54: ['my mom', 'my older brother', 'chef'], 55: ['my older brother', 'my older sister', 'chef'], 56: ['love', 'nurse', 'chef']}
+GOI = {n: [w for w, _, _ in ON[n]] + MOI[n] for n in ON}
+DIEN = {'dinner': ('晚饭', 'wǎnfàn')}   # thẻ thiếu chữ Trung, chữ lấy từ chính lời sách
 # Câu hỏi bám truyện web cũ → hỏi lại theo sách / thẻ
 TL = {
  50: [('厨师在哪儿工作？', 'Chúshī zài nǎr gōngzuò?', '他在饭店工作。', 'Tā zài fàndiàn gōngzuò.')],
@@ -53,7 +75,7 @@ TL = {
  56: [('你做什么工作？', 'Nǐ zuò shénme gōngzuò?', '我是学生。', 'Wǒ shì xuésheng.')],
 }
 KE = [3, 5, 7, 9, 11]   # ngày 56: con nhìn trang big book, tự kể nghề
-BO_GAME = {51, 52, 55, 56}   # ngày nghe cả quyển thì bớt trò chơi cho vừa giờ
+# Trò chơi cũ (từ rời, một lần) thay bằng bước Câu trong sách
 # Tên ngày cho con (tên cũ của web là ghi chú cho cô), câu "hôm nay con học", trang làm hình đại diện
 TEN = {
  49: ('Puppy đi tìm việc (1)', 'Con đọc nửa đầu sách Puppy’s New Job và học tên nghề: doctor, chef, driver.', 'bia'),
