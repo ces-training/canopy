@@ -40,9 +40,10 @@ function tts(text, lang) {
       u.onend = fin; u.onerror = fin; speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(fin, 1800 + t.length * 180); } catch (e) { setTimeout(fin, 600); } });
 }
 let PEND = null;   // lời đang phát dở: lời mới bắt đầu thì lời cũ coi như xong, không để chuỗi nào bị treo
+/* con bấm nhanh khi tệp chưa kịp phát: trình duyệt báo AbortError, đó là bị ngắt chứ không phải thiếu tệp, đừng gọi giọng máy đọc thay */
 function playFile(src) { if (PEND) { const r = PEND; PEND = null; r('cut'); }
   return new Promise(res => { let done = false; const fin = v => { if (done) return; done = true; if (PEND === fin) PEND = null; res(v); }; PEND = fin;
-    try { VOICE.onended = () => fin(true); VOICE.onerror = () => fin(false); VOICE.src = src; const p = VOICE.play(); if (p && p.catch) p.catch(() => fin(false)); } catch (e) { fin(false); } }); }
+    try { VOICE.onended = () => fin(true); VOICE.onerror = () => fin(false); VOICE.src = src; const p = VOICE.play(); if (p && p.catch) p.catch(e => fin(e && e.name === 'AbortError' ? 'cut' : false)); } catch (e) { fin(false); } }); }
 /* u = {t, l, a}: phát một lời */
 async function say(u) {
   if (!u || !u.t) return; const my = RUN;
