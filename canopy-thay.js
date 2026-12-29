@@ -16,7 +16,9 @@ async function namSay(key) {
   await wait(120); await say({ t: p.zh, l: 'zh', a: a.zh || '' });
 }
 /* lời thầy theo khoá cũ của web (ok, later, turn…): luôn Anh – Trung; khoá không có thì im lặng */
-hd = function (key) { return NAM[key] ? namSay(key) : Promise.resolve(); };
+/* Vừa bấm Bắt đầu / Làm lại thì vào bài ngay: thầy Nam đã nói cách chơi ở màn luật chơi, không bắt con chờ nghe lại (trước đây màn hình đứng im khoảng 5 giây) */
+let VAO_BAI = 0;
+hd = function (key) { if (VAO_BAI && performance.now() - VAO_BAI < 400) { VAO_BAI = 0; return Promise.resolve(); } return NAM[key] ? namSay(key) : Promise.resolve(); };
 /* lời ngoài bài học (Phòng quà, hành trình): chỉ hiện chữ */
 hdSay = function (lines) { const L = Array.isArray(lines) ? lines : [lines]; toast(L[L.length - 1]); return Promise.resolve(); };
 
@@ -33,7 +35,7 @@ rulesCard = function (body, step, run) {
   body.innerHTML = `<div class="ls-rule"><img src="${ICON(M.ic)}" alt=""><div class="ls-rtx"><span class="ls-lab">Luật chơi</span><h3>${esc(M.n)}</h3>
     ${vi ? `<div class="cp-say"><img src="tai-nguyen/cp/nhan-vat/thay_nam_mat.webp" alt=""><p>${viRich(vi)}</p></div>` : ''}
     <ol>${M.rules.map(l => `<li>${esc(l)}</li>`).join('')}</ol><div class="row ls-rrow"><button class="btn g" id="go">▶ Bắt đầu</button></div></div></div>`;
-  const start = () => { if (started) return; started = true; P._tf[step.type] = 1; save(); stopAll(); run(); };
+  const start = () => { if (started) return; started = true; P._tf[step.type] = 1; save(); stopAll(); VAO_BAI = performance.now(); run(); };
   body.querySelector('#go').onclick = () => { sfx.pop(); start(); };
   const intro = async () => { if (vi) { cap(viPlain(vi)); const fvi = (SD.vi_tx || {})[viPlain(vi).trim()]; if (fvi) await playFile(fvi); else await wait(Math.min(3500, 600 + viPlain(vi).length * 35)); } if (my !== RUN || started) return; await hd(DAN[step.type] || 'turn'); };
   X.replay = intro; intro();
@@ -78,3 +80,4 @@ R.cn = (step, body) => {
 
 /* chữ gợi ý trên màn (không đọc thành tiếng) */
 Object.assign(SD.vi, { howzh: 'Tiếng Trung nói thế nào nhỉ? Con nói thử nhé!', ans: 'Đáp án là…', start: 'Chạm để bắt đầu' });
+{ const goc = startStep; startStep = function (skipRules) { if (skipRules) VAO_BAI = performance.now(); return goc(skipRules); }; }
