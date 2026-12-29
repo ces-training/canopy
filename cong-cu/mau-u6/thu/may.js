@@ -1,0 +1,3 @@
+const http=require('http'),fs=require('fs'),path=require('path');
+const T={js:'text/javascript; charset=utf-8',css:'text/css',html:'text/html; charset=utf-8',webp:'image/webp',png:'image/png',svg:'image/svg+xml',mp3:'audio/mpeg',json:'application/json'};
+module.exports=(R,port)=>http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=path.join(R,u);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':T[f.split('.').pop()]||'application/octet-stream'});fs.createReadStream(f).pipe(r);}).listen(port);

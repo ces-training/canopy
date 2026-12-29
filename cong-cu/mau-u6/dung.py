@@ -43,6 +43,20 @@ for k in ('u6r1', 'u6r2', 'u6bb'):
 def trang(k, a, b):
     B = T_[k]; dau = [dict(bia=1, img=ANH[k, 'bia'], en=B['en'], zh=B['zh'], py=B['tpy'], a_en=AM[k]['en', 0], a_zh=AM[k]['zh', 0])]
     return dau + [dict(img=ANH[k, p], so=p, en=B['p'][p - 1][0], zh=B['p'][p - 1][1], py=B['py'][p - 1], a_en=AM[k]['en', p], a_zh=AM[k]['zh', p]) for p in range(a, b + 1)]
+AUT = {}   # câu -> [các đoạn giọng]; câu trọn trang sách, câu lẻ cắt từ giọng sách (cat_cau.py)
+for k in T_:
+    if k in AM:
+        for p, (e, z) in enumerate(T_[k]['p'], 1): AUL.setdefault(('en:' + e).lower().rstrip('!.?！。？'), AM[k]['en', p]); AUL.setdefault(('zh:' + z).rstrip('!.?！。？'), AM[k]['zh', p])
+import cat_cau
+for (l, t), f in cat_cau.lam(f'{RA}/{THU}').items():
+    q = f'{THU}/{os.path.basename(f)}'; PK[q] = open(f, 'rb').read(); os.remove(f); AUL.setdefault((l + ':' + t).lower().rstrip('!.?！。？'), q)
+def doan(l, t):   # trọn câu nếu có, không thì từng câu lẻ
+    if au(l, t): return [dict(t=t, l=l, a=au(l, t))]
+    o = []
+    for x in re.findall(r'[^.!?。！？]+[.!?。！？]+', t):
+        x = x.strip(); a = au(l, x); o.append(dict(t=x, l=l, a=a))
+        if not a: may.append(x)
+    return o
 may = []
 def them(n):
     o = []
@@ -50,41 +64,103 @@ def them(n):
         a, z = au('en', t[0]), au('zh', t[1]); may.extend(x for x, y in ((t[0], a), (t[1], z)) if not y)
         o.append(dict(imgs=[CARD[w]['img'] for w in t[3]], kieu=t[4] if len(t) > 4 else '', en=t[0], zh=t[1], py=t[2], a_en=a, a_zh=z))
     return o
-def the(w): c = CARD[w]; return dict(w=w, en=w, zh=c['zh'], py=c['py'], img=c['img'], a_en=c.get('a_en') or au('en', w), a_zh=c.get('a_zh') or '')
+def the(w): c = CARD[w]; return dict(w=w, en=w, zh=c['zh'], py=c['py'], img=c['img'], a_en=c.get('a_en') or au('en', w), a_zh=c.get('a_zh') or (au('zh', c['zh']) if c['zh'] else ''))
+def anh(k):   # '#u6bb-5' = trang 5 của sách, còn lại là thẻ từ
+    if k[0] == '#': b, p = k[1:].split('-'); return ANH[b, int(p)]
+    return CARD[k]['img']
+def tm(n):   # học từ rồi hỏi ngay: 2 từ một nhóm, sau đó hỏi lại bằng tiếng kia
+    C = [the(w) for w in TM[n]]; N = len(C); ds = []; hoi = lambda i, L, co: dict(k='hoi', i=i, L=L, opts=[i] + [x for x in ([i + 1, i - 1, i + 2, i - 2]) if 0 <= x < co and C[x]['zh'] != C[i]['zh']][:2])
+    for i in range(N):
+        ds.append(dict(k='day', i=i))
+        if i % 2 or i == N - 1:
+            for x in ([i - 1, i] if i % 2 else [i]):
+                if i + 1 >= 2: ds.append(hoi(x, 'en' if x % 2 else 'zh', i + 1))
+    for x in range(N): ds.append(hoi(x, 'zh' if x % 2 else 'en', N))
+    H = [d for d in ds if d['k'] == 'hoi']
+    for d in H[10:]: ds.remove(d)
+    assert all(c['zh'] and c['py'] for c in C), [c['w'] for c in C if not c['zh']]
+    may.extend(c['w'] for c in C if not c['a_en']); may.extend(c['zh'] for c in C if not c['a_zh'])
+    return dict(type='tm', lab='Từ mới trong sách', sub='Con học từ trước khi đọc', cards=C, ds=ds)
+def mau(n):
+    o = []; NZ = lambda w: NHIEU_ZH.get(w) or CARD[w]['zh']
+    for fe, fz, loi, V in MAU[n]:
+        it = []
+        for e, z, py, im, we, wz, nh in V:
+            assert we in e and wz in z, (n, e, we, wz)
+            it.append(dict(en=e, zh=z, py=py, img=anh(im), we=we, wz=wz, d_en=doan('en', e), d_zh=doan('zh', z), n_en=nh, n_zh=[NZ(x) for x in nh]))
+        o.append(dict(fe=fe, fz=fz, loi=loi, items=it))
+    return dict(type='mau', lab='Mẫu câu trong sách', sub='Con hiểu câu trước khi đọc', nhom=o)
+CAU = {}   # câu Anh -> mục dịch, để xếp lại phần phiên dịch, nói theo
+for d_ in range(1, 121):
+    for st in D['days'][str(d_)]['steps']:
+        if st['type'] in ('pdn', 'cn', 'nen', 'noi_'):
+            for x in st.get('items') or [st]:
+                if x.get('en') and x.get('zh') and 'py' in x: CAU.setdefault(x['en'], {q: x.get(q, '') for q in ('en', 'zh', 'py', 'a_en', 'a_zh')})
+def cau(n, e):
+    if e in CAU: return CAU[e]
+    for V in list(THEM.values()):
+        for t in V:
+            if t[0] == e: return dict(en=e, zh=t[1], py=t[2], a_en=au('en', e), a_zh=au('zh', t[1]))
+    raise SystemExit(f'ngày {n}: không có câu {e}')
+def noi(n):
+    o = []
+    for e in NOI[n]:
+        c = cau(n, e)
+        for l in ('en', 'zh'): o.append(dict(img='tai-nguyen/trang/cn_banner_v2.webp', say=[dict(t=c[l], l=l, w='nam', a=c['a_' + l])]))
+    return dict(type='noi', turns=o)
+def de(n):
+    Q = []
+    for i, w in enumerate(DE[n]):
+        c = the(w); L = 'zh' if i % 2 else 'en'; sai = i in (1, 3); x = the(DE[n][(i + 2) % 5]) if sai else c
+        Q.append(dict(say=dict(t=c[L], l=L, a=c['a_' + L]), py=c['py'] if L == 'zh' else '', tf=True, ans=int(sai), opts=['✓', '✗'], img=x['img'], desc=x['en']))
+    return dict(type='de', qs=Q)
+CNCU = {n: next(x for x in D['days'][str(n)]['steps'] if x['type'] == 'cn') for n in range(49, 57)}
 chu = set(); CU = {n: list(D['days'][str(n)]['steps']) for n in range(49, 57)}
 for n in range(49, 57):
     d = D['days'][str(n)]; S = {}; [S.setdefault(x['type'], x) for x in d['steps']]
-    k, a, b, lab, sub = SACH[n]; out = []
+    k, a, b, lab, sub, vai = SACH[n]; out = []
     ON5 = [dict(the(w), f_en=e, f_zh=z) for w, e, z in ON[n]]; TIM = [dict(w=c['w'], en=c['f_en'], zh=c['f_zh'], img=c['img']) for c in ON5]
     qon = []
     for i, c in enumerate(ON5): qon.append(dict(the=c, L='zh' if i % 2 and c['a_zh'] else 'en', opts=[ON5[(i + j) % 5]['img'] for j in (0, 1 + i % 2, 3 + i % 2)]))
     out.append(dict(type='on', lab='Nhớ lại', sub='5 từ cũ có trong sách hôm nay', qs=qon))
-    if 'the' in S: out.append(S['the'])
-    out.append(dict(type='sach', lab=lab, sub=sub, scenes=trang(k, a, b), tim=TIM))
+    if n in TM: out.append(tm(n))
+    if n in MAU: out.append(mau(n))
+    Sc = trang(k, a, b)
+    if n in TRONG:
+        for L in ('en', 'zh'):
+            for so, trong, dung, nhieu in TRONG[n][L]:
+                g = Sc[so]; assert g['so'] == so and trong in g[L], (n, so, trong, g[L])
+                g['q_' + L] = dict(trong=trong, opts=[the(dung)] + [the(w) for w in nhieu])
+    if n in DOC:
+        for L in ('en', 'zh'):
+            for so in DOC[n][L]: Sc[so]['doc_' + L] = 1
+    out.append(dict(type='sach', vai=vai, lab=lab, sub=sub, scenes=Sc, tim=TIM))
     if n == 51: out.append(dict(D49, lab='Truyện ngắn: Job Day', sub='Truyện web được giữ lại'))
     if n == 49: D49 = S['truyen']
     cu = [dict(x, lai=1) for x in them(n - 1)] if n > 49 else []
     out.append(dict(type='them', lab='Trang thêm', sub='2 trang mới' + (' + nghe lại 2 trang hôm qua' if cu else ''), scenes=cu + them(n), tim=TIM))
     TT = them(n); qcs = []
-    for src, L, trong, dung, nhieu in CS[n]:
+    for src, L, trong, dung, nhieu in CS.get(n, []):
         g = TT[int(src[1])] if isinstance(src, str) else trang(k, src, src)[1]
         assert g[L].count(trong) >= 1, (n, src, trong)
         img = g.get('img') or g['imgs'][0]
         qcs.append(dict(L=L, truoc=g[L].split(trong, 1)[0], sau=g[L].split(trong, 1)[1], trong=trong, py=g['py'], img=img, a=g['a_' + L], cau=g[L], opts=[the(dung)] + [the(w) for w in nhieu]))
-    out.append(dict(type='cs', lab='Câu trong sách', sub='Điền từ vào câu con vừa đọc', qs=qcs))
+    if qcs: out.append(dict(type='cs', lab='Câu trong sách', sub='Điền từ vào câu con vừa đọc', qs=qcs))
     for t in ('cn', 'pdn', 'noi', 'tl'):
         if t == 'tl' and n in TL:
             it = []
             for q, qp, r, rp in TL[n]:
                 x, y = au('zh', q), au('zh', r); may.extend(v for v, w in ((q, x), (r, y)) if not w); it.append(dict(q=q, py=qp, a=r, apy=rp, a_q=x, a_a=y))
             out.append(dict(type='tl', items=it))
-        elif t in S: out.append(S[t])
+        elif t == 'cn': out.append(CNCU[CN.get(n, n)])
+        elif t == 'pdn' and n in PDN: out.append(dict(type='pdn', model_first=False, items=[cau(n, e) for e in PDN[n]]))
+        elif t == 'noi' and n in NOI: out.append(noi(n))
     if n == 56:
         out.append(dict(type='ke', lab='Con kể lại', sub='Nhìn tranh, con tự nói nghề', items=[{x: y for x, y in t.items()} for t in trang(k, 1, 14)[1:] if t['so'] in KE]))
     en3, go2, z = VIET[n]; zc = ZC[z]; z = z.replace('我', ''); chu |= set(z)
     out.append(dict(type='viet', lab='Con viết', sub='5 từ tiếng Anh · 1 từ tiếng Trung', qs=[dict(the(w), kieu='ghep') for w in en3] + [dict(the(w), kieu='go') for w in go2] + [dict(kieu='han', zh=z, py=zc['py'].replace('wǒ ', ''), en=zc['en'].replace('my ', ''), img=zc['img'], a_en=au('en', zc['en'].replace('my ', '')), a_zh=au('zh', z))]))
     out.append(dict(type='goi', **{'from': 'bài hôm nay'}, lab='Gọi lại', sub='Từ của bài hôm nay, con tự nói', cards=[CARD[w] for w in GOI[n]]))
-    if 'de' in S: out.append(S['de'])
+    if n in DE: out.append(de(n))
     d['steps'] = out; d['t'], d['goal'], h_ = TEN[n]; d['hero'] = ANH[k, h_]
 def giay(st):   # ước lượng giây cho một bước
     n = len(st.get('cards') or st.get('qs') or st.get('items') or st.get('turns') or [1]); t = st['type']
@@ -95,7 +171,10 @@ def giay(st):   # ước lượng giây cho một bước
                 if not tx: continue
                 b = len(PK[a]) / 7000 if a in PK else os.path.getsize(a) / 6000 if a else len(tx.split()) * .55 + 1
                 g += b + 1
+        g += sum(8 for x in S for L in ('en', 'zh') if 'q_' + L in x) + sum(6 for x in S for L in ('en', 'zh') if 'doc_' + L in x)
         return g + 8
+    if t == 'tm': return 6 + sum(7 if d['k'] == 'day' else 6 for d in st['ds'])
+    if t == 'mau': return 6 + sum(14 if not x['n_en'] else 26 for g in st['nhom'] for x in g['items'])
     if t == 'viet': return 165
     return 6 + n * dict(nen=8, the=8, cn=35, pdn=16, game=8, noi=8, cham=8, tl=14, goi=11, de=9, ke=26, on=9, cs=12).get(t, 10)
 def bang_on():   # mỗi từ ôn gặp mấy lần, ở mấy dạng bước, trong ngày
@@ -110,22 +189,59 @@ def bang_on():   # mỗi từ ôn gặp mấy lần, ở mấy dạng bước, t
                 elif t in ('on',): c = sum(q['the']['w'] == w for q in st['qs'])
                 elif t == 'cs': c = sum(q['opts'][0]['w'] == w for q in st['qs'])
                 elif t == 'goi': c = sum(x['en'] == w for x in st['cards'])
-                elif t in ('pdn', 'cn', 'noi', 'tl', 'viet', 'ke', 'the', 'de'):
+                elif t in ('pdn', 'cn', 'noi', 'tl', 'viet', 'ke', 'tm', 'mau', 'de'):
                     js = json.dumps(st, ensure_ascii=False); c = len(re.findall(r'"(?:en|zh|w|t|q|a)": "[^"]*(?:\b' + re.escape(w) + r'\b|' + z + ')', js, re.I))
                 if c: loai[t] = c
+            dien = sum(q['opts'][0]['w'] == w for st in D['days'][str(n)]['steps'] if st['type'] == 'sach' for x in st['scenes'] for q in (x.get('q_en'), x.get('q_zh')) if q)
+            if dien: loai['điền trong sách'] = dien
             if len(loai) < 4 or sum(loai.values()) < 5: kem.append((n, w, loai))
             print('  ', n, w, sum(loai.values()), 'lần,', len(loai), 'dạng', loai)
     print('CHƯA ĐẠT (>=5 lần, >=4 dạng):', kem)
+def kiem_chua_day():   # không từ nào được dùng trước khi dạy. BIET = từ đã gặp ở Little Seed, Seedling, Canopy ngày 1–48 (lt/biet.py)
+    import pickle, jieba; jieba.setLogLevel(60); p = os.environ.get('BIET', '/tmp/claude-0/s/250010202848/scratchpad/lt/biet.pkl')
+    if not os.path.exists(p): return print('KHÔNG có tệp từ đã biết, bỏ qua bước kiểm')
+    (EN, TE, ZH, TZ), _ = pickle.load(open(p, 'rb')); zall = ''.join(z for _, z in ZH); bE = {w for w, c in EN.items() if c >= 3} | {x for e in TE for x in e.split()}; bZ = set(TZ)
+    CHU = {w for v in TM.values() for w in v}; tE = {}; tZ = {}
+    for n, v in TM.items():
+        for w in v:
+            for x in re.findall(r"[a-z']+", w.lower()): tE.setdefault(x, n)
+            tZ.setdefault(CARD[w]['zh'], n)
+    moi = {x for x in tE if x not in {y for e in TE for y in e.split()}}   # từ của Unit 6: chỉ tính là biết từ ngày được dạy
+    goc = lambda x: [x, x.replace("'s", ''), re.sub('s$', '', x), re.sub('es$', '', x), re.sub('ing$', '', x), re.sub('ies$', 'y', x)]
+    loi = {}
+    def di(x, o):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if k in ('note', 'vi', 'loi', 'fe', 'fz', 'desc', 'tim', 'img', 'sub', 'lab', 'type', 'w', 'py', 'k', 'kieu', 'apy', 'from', 'narr', 'nam', 'L'): continue
+                di(v, o)
+        elif isinstance(x, list): [di(v, o) for v in x]
+        elif isinstance(x, str) and '/' not in x: o.append(x)
+    for n in range(49, 57):
+        for bi, st in enumerate(D['days'][str(n)]['steps']):
+            o = []; di(st, o); ny = n - 1 if st['type'] == 'on' else n
+            for t in o:
+                for x in re.findall(r"[a-z]+(?:'[a-z]+)?", t.lower()):
+                    g = goc(x); d = [tE[y] for y in g if y in moi]
+                    if d: ok = min(d) <= ny
+                    else: ok = any(y in bE for y in g)
+                    if not ok and x not in ('nam', 'taller', "isn't"): loi.setdefault((n, x), set()).add(st['type'])
+                for z, d in tZ.items():
+                    if z in t and d > ny and z not in bZ and st['type'] != 'truyen': loi.setdefault((n, z), set()).add(st['type'])
+                for x in jieba.cut(t):
+                    if '\u4e00' <= x[0] <= '\u9fff' and x not in bZ and zall.count(x) < 2 and not any(x in z or z in x for z, d in tZ.items() if d <= ny) and not all(c in zall for c in x): loi.setdefault((n, x), set()).add(st['type'])
+    # taller = tall (đã học) + than; isn't được dạy ở Mẫu câu ngày 53
+    print('TỪ CHƯA DẠY MÀ ĐÃ DÙNG:', loi or 'không có')
+kiem_chua_day()
 D['cu'] = {n: round(sum(map(giay, json.loads(json.dumps(CU[n])))) / 60) for n in CU}
 for n in range(49, 57): d = D['days'][str(n)]; d['phut'] = round(sum(map(giay, d['steps'])) / 60)
-print('phút cũ', D['cu'], 'mới', {n: D['days'][str(n)]['phut'] for n in range(49, 57)}); D['may_n'] = len(set(may))
+print('phút cũ', D['cu'], 'mới', {n: D['days'][str(n)]['phut'] for n in range(49, 57)}); D['may_n'] = len(set(may)); print('câu chờ thu giọng:', len(set(may)), sorted(set(may)))
 D['days'] = {k: v for k, v in D['days'].items() if 49 <= int(k) <= 56}
 D['map'] = [dict(b, items=[i for i in b['items'] if i[0] == 'day' and 49 <= i[1] <= 56]) for b in D['map']]; D['map'] = [b for b in D['map'] if b['items']]
 D['lop'] = {}
 bang_on()
 if os.environ.get('WEB'):   # bản gắn vào web thật: tranh, giọng là tệp riêng; RA = thư mục web
     for f, b in PK.items(): open(f'{RA}/{f}', 'wb').write(b)
-    G = {n: {k: D['days'][str(n)][k] for k in ('steps', 't', 'goal', 'hero')} | {'ten': SACH[n][3].split(': ', 1)[1].replace(' (lần 2)', '')} for n in range(49, 57)}
+    G = {n: {k: D['days'][str(n)][k] for k in ('steps', 't', 'goal', 'hero')} | {'ten': SACH[n][3].split(': ', 1)[1]} for n in range(49, 57)}
     open(RA + '/canopy-sach-data.js', 'w', encoding='utf8').write('/* sinh từ cong-cu/mau-u6/dung.py (WEB=1), đừng sửa tay */\nObject.entries(' + json.dumps(G, ensure_ascii=False, separators=(',', ':')) + ').forEach(([n, d]) => SD.days[n] && Object.assign(SD.days[n], d));\n')
     NETD = {c: json.load(open(f'{NET}/hanzi-writer-data-2.0.1/package/{c}.json')) for c in sorted(chu)}
     os.makedirs(RA + '/chung/viet-chu', exist_ok=True)

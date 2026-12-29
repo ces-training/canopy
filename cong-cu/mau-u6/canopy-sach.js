@@ -6,13 +6,17 @@
 Object.assign(T, {
   on: { n: 'Nhớ lại', ic: 'cx_o_words', sub: '5 từ cũ có trong sách hôm nay', rules: ['Con nghe từ, rồi chọn đúng tranh.', 'Lát nữa con sẽ tìm lại 5 từ này trong sách.'] },
   cs: { n: 'Câu trong sách', ic: 'cx_o_puzzle', sub: 'Điền từ vào câu', rules: ['Con đọc câu trong sách có một chỗ trống.', 'Con chọn từ đúng để điền vào.', 'Rồi con nghe lại cả câu.'] },
+  tm: { n: 'Từ mới trong sách', ic: 'cx_o_words', sub: 'Học từ trước khi đọc', rules: ['Con học các từ mới sẽ gặp trong sách.', 'Con nghe tiếng Anh, rồi tiếng Trung.', 'Học xong 2 từ, con chọn tranh đúng.'] },
+  mau: { n: 'Mẫu câu trong sách', ic: 'cx_o_puzzle', sub: 'Hiểu câu trước khi đọc', rules: ['Con xem câu mẫu có trong sách.', 'Con thay từ mới vào chỗ trống.', 'Rồi con nói cả câu.'] },
   sach: { n: 'Đọc sách', ic: 'cx_o_story', sub: 'Sách của Unit', rules: ['Con nghe và xem từng trang sách.', 'Lần 1 nghe tiếng Anh, lần 2 nghe tiếng Trung.', 'Con chạm vào trang sách để nghe lại.'] },
   them: { n: 'Trang thêm', ic: 'cx_o_cards', sub: '2 trang mới', rules: ['Mỗi ngày có 2 trang mới, câu giống câu trong sách.', 'Con nghe tiếng Anh, rồi nghe tiếng Trung.', 'Hôm sau con nghe lại 2 trang này một lần nữa.'] },
   viet: { n: 'Con viết', ic: 'ls_o_do_con', sub: 'Tiếng Anh và chữ Hán', rules: ['Con chạm các chữ cái theo thứ tự để ghép thành từ.', 'Từ học tuần trước thì con tự gõ.', 'Cuối cùng con viết một từ chữ Hán: xem mẫu, tô nét, tự viết.'] },
   ke: { n: 'Con kể lại', ic: 'cx_o_speak', sub: 'Nhìn tranh, con tự kể', rules: ['Con nhìn trang sách và tự nói câu tiếng Anh.', 'Con nghe câu trong sách.', 'Rồi con nói lại bằng tiếng Trung.'] }
 });
-Object.assign(DAN, { on: 'turn', cs: 'turn', sach: 'listen', them: 'listen', viet: 'turn', ke: 'turn' });
+Object.assign(DAN, { on: 'turn', cs: 'turn', tm: 'listen', mau: 'turn', sach: 'listen', them: 'listen', viet: 'turn', ke: 'turn' });
 
+/* chỗ trống dính liền dấu câu đứng sau, không để dấu chấm rơi xuống đầu dòng */
+const khit = (o, sau) => { const m = /^[^\w\s\u4e00-\u9fff]*/.exec(sau)[0]; return `<span class="khit">${o}${esc(m)}</span>${esc(sau.slice(m.length))}`; };
 /* từ vừa ôn được tô nền trong lời sách, con chạm để đánh dấu đã tìm thấy */
 const mauTu = (t, l) => new RegExp(l === 'zh' ? t.zh : '(?<![A-Za-z])' + t.en + '(?![A-Za-z])', l === 'zh' ? '' : 'i');
 const s_co = (t, pass, Sc) => Sc.some(s => mauTu(t, pass ? 'zh' : 'en').test(pass ? s.zh : s.en));
@@ -35,12 +39,58 @@ R.on = (step, body) => {
   ask();
 };
 
+/* ---------- TỪ MỚI TRONG SÁCH: dạy trước (Anh rồi Trung), 2 từ hỏi một lần, cuối cùng hỏi lại bằng tiếng kia ---------- */
+R.tm = (step, body) => {
+  const C = step.cards, Q = step.ds.map(d => Object.assign({}, d)); let i = 0;
+  const e = c => en(c.en, c.a_en), z = c => zh(c.zh, c.a_zh);
+  function show() { stopAll(); dots(i, Q.length); if (i >= Q.length) return finish(); (Q[i].k === 'day' ? day_ : hoi)(Q[i]); }
+  async function day_(d) { const c = C[d.i], my = RUN;
+    body.innerHTML = `<div class="tm"><button class="tm-the" type="button" id="tt" aria-label="Nghe lại từ này"><img src="${esc(c.img)}" alt=""><span><b>${esc(c.en)}</b><b class="zh" id="tz">${esc(c.zh)}</b><small id="tp">${esc(c.py)}</small></span></button><div class="row"><button class="btn g" id="nx">Tiếp →</button></div></div>`;
+    const Z = body.querySelector('#tz'), E = body.querySelector('.tm-the b'), nghe = async () => { const r = RUN; E.classList.add('dang'); cap('EN: ' + c.en); await say(e(c)); E.classList.remove('dang'); if (r !== RUN || !c.zh) return; await wait(350); if (r !== RUN) return; Z.classList.add('dang'); cap('中文: ' + c.zh); await say(z(c)); Z.classList.remove('dang'); };
+    X.replay = () => { stopAll(); body.querySelectorAll('.dang').forEach(x => x.classList.remove('dang')); nghe(); }; body.querySelector('#tt').onclick = X.replay; body.querySelector('#nx').onclick = () => { sfx.pop(); i++; show(); };
+    await wait(250); if (my === RUN) nghe(); }
+  function hoi(d) { const c = C[d.i], Zh = d.L === 'zh', u = () => Zh ? z(c) : e(c), my = RUN; let sai = 0, ban = false;
+    body.innerHTML = `<div class="cs"><span class="ls-lab">Con nghe ${Zh ? 'tiếng Trung' : 'tiếng Anh'}, rồi chọn tranh</span><button class="on-loa" type="button" id="pq" aria-label="Nghe lại">${SVG.spk}</button><div class="cs-ch on-ch">${shuffle(d.opts).map(o => `<button class="on-o" type="button" data-i="${o}"><img src="${esc(C[o].img)}" alt=""></button>`).join('')}</div><div class="on-chu" id="oc"></div></div>`;
+    X.replay = () => { hush(); say(u()); }; body.querySelector('#pq').onclick = X.replay; cap('Con nghe nhé…'); say(u());
+    body.querySelectorAll('.on-o').forEach(b => b.onclick = async () => { if (ban) return;
+      if (+b.dataset.i !== d.i) { sfx.no(); shake(b); if (++sai === 1) { hopAdd(u()); if (!d.lai) Q.push(Object.assign({}, d, { lai: 1 })); } else body.querySelector(`.on-o[data-i="${d.i}"]`).classList.add('goi'); X.replay(); return; }
+      ban = true; hush(); sfx.ok(); b.classList.add('dung'); pop(b); if (!sai) star(); body.querySelector('#oc').innerHTML = `<b>${esc(c.en)}</b><b class="zh">${esc(c.zh)}</b><small>${esc(c.py)}</small>`; await wait(200); await say(u()); if (my !== RUN) return; await wait(350); if (my === RUN) { i++; show(); } }); }
+  show();
+};
+
+/* ---------- MẪU CÂU TRONG SÁCH: câu đầu thầy làm mẫu, các câu sau con thay từ (Anh rồi Trung), câu cuối con nói cả câu ---------- */
+R.mau = (step, body) => {
+  const Q = []; step.nhom.forEach((g, gi) => g.items.forEach((it, k) => { if (!it.n_en.length) return Q.push({ k: 'mau', g, it, gi }); const cuoi = k === g.items.length - 1; Q.push({ k: 'hoi', g, it, L: 'en' }, { k: 'hoi', g, it, L: 'zh', cuoi }); })); let i = 0;
+  const to = (t, w, trong) => { const j = t.indexOf(w); return esc(t.slice(0, j)) + khit(trong ? '<i id="cb"></i>' : `<em class="mc">${esc(w)}</em>`, t.slice(j + w.length)); };
+  const nghe = (it, l) => seq(it['d_' + l], 150);
+  const khung = f => f.split('___').map(esc).join('<i class="mc-o"></i>');
+  function show() { stopAll(); dots(i, Q.length); if (i >= Q.length) return finish(); (Q[i].k === 'mau' ? lam : hoi)(Q[i]); }
+  async function lam({ g, it }) { const my = RUN;
+    body.innerHTML = `<div class="mc-k"><div class="mc-kh"><b>${khung(g.fe)}</b><b class="zh">${khung(g.fz)}</b></div><p class="mc-loi">${esc(g.loi)}</p><div class="mc-vd"><img src="${esc(it.img)}" alt=""><div><button type="button" class="mc-c en" id="ce">${to(it.en, it.we)}</button><button type="button" class="mc-c zh" id="cz">${to(it.zh, it.wz)}<small>${esc(it.py)}</small></button></div></div><div class="row"><button class="btn g" id="nx">Con thử nào →</button></div></div>`;
+    const doc = async l => { const b = body.querySelector(l === 'en' ? '#ce' : '#cz'); b.classList.add('dang'); cap((l === 'en' ? 'EN: ' : '中文: ') + it[l]); await nghe(it, l); b.classList.remove('dang'); };
+    const het = async () => { const r = RUN; await doc('en'); if (r !== RUN) return; await wait(500); if (r === RUN) await doc('zh'); }, tat = () => { stopAll(); body.querySelectorAll('.dang').forEach(x => x.classList.remove('dang')); };
+    X.replay = () => { tat(); het(); }; body.querySelector('#ce').onclick = () => { tat(); doc('en'); }; body.querySelector('#cz').onclick = () => { tat(); doc('zh'); }; body.querySelector('#nx').onclick = () => { sfx.pop(); i++; show(); };
+    await wait(300); if (my === RUN) het(); }
+  function hoi(q) { let my = RUN; const { it, L } = q, Zh = L === 'zh', w = Zh ? it.wz : it.we; let sai = 0, ban = false;
+    body.innerHTML = `<div class="cs"><span class="ls-lab">Con nhìn tranh, chọn từ cho chỗ trống</span><div class="cs-tr mc-tr"><img src="${esc(it.img)}" alt=""></div><p class="cs-cau ${Zh ? 'zh' : ''}">${to(it[L], w, 1)}</p><div class="mc-ch">${shuffle([w].concat(it['n_' + L])).map(o => `<button type="button" class="${Zh ? 'zh' : ''}">${esc(o)}</button>`).join('')}</div><div id="mn"></div></div>`;
+    X.replay = () => { if (ban) return; stopAll(); my = RUN; if (sai) nghe(it, L); else cap('Con nhìn tranh, rồi chọn từ cho chỗ trống'); }; cap('Con nhìn tranh, rồi chọn từ cho chỗ trống');
+    const B = [...body.querySelectorAll('.mc-ch button')];
+    B.forEach(b => b.onclick = async () => { if (ban) return;
+      if (b.textContent !== w) { sfx.no(); shake(b); b.classList.add('mo'); if (++sai === 1) { stopAll(); my = RUN; cap('Con nghe cả câu rồi chọn lại nhé'); nghe(it, L); if (!q.lai) Q.push(Object.assign({}, q, { lai: 1, cuoi: 0 })); } else B.find(x => x.textContent === w).classList.add('goi'); return; }
+      ban = true; stopAll(); my = RUN; sfx.ok(); b.classList.add('dung'); const cb = body.querySelector('#cb'); cb.textContent = w; cb.className = 'co'; pop(cb); if (!sai) star(); cap((Zh ? '中文: ' : 'EN: ') + it[L]);
+      if (Zh) cb.closest('p').insertAdjacentHTML('beforeend', `<small class="mc-py">${esc(it.py)}</small>`);
+      await wait(250); await nghe(it, L); if (my !== RUN) return;
+      if (q.cuoi) { body.querySelector('.mc-ch').remove(); body.querySelector('.cs').classList.add('noi'); body.querySelector('#mn').innerHTML = `<div class="sx-microw"><div class="ls-mic idle" id="mic"><span class="ls-lv"></span>${SVG.mic}<b></b></div><span class="ls-lab" id="mt">Giờ con nói cả câu nhé!</span></div><div class="row"><button class="ls-b" id="nx">Bỏ qua ▶</button></div>`; body.querySelector('#nx').onclick = () => { stopAll(); i++; show(); }; const how = await micTurn(body.querySelector('#mic'), my); if (how === 'gone' || my !== RUN) return; if (how === 'rec') star(); }
+      await wait(600); if (my === RUN) { i++; show(); } }); }
+  show();
+};
+
 /* ---------- CÂU TRONG SÁCH: điền từ vừa ôn / vừa học vào đúng câu của sách ---------- */
 R.cs = (step, body) => {
   const Q = step.qs.map(q => Object.assign({}, q)); let i = 0;
   function ask() { stopAll(); dots(i, Q.length); if (i >= Q.length) return finish(); const q = Q[i], my = RUN, Z = q.L === 'zh', d = q.opts[0].w; let sai = 0, ban = false;
     const chu = o => Z ? `<b class="zh">${esc(o.zh)}</b><small>${esc(o.py)}</small>` : `<b>${esc(o.en)}</b>`;
-    body.innerHTML = `<div class="cs"><div class="cs-tr" id="ct"><span>?</span></div><p class="cs-cau ${Z ? 'zh' : ''}">${esc(q.truoc)}<i id="cb"></i>${esc(q.sau)}</p><div class="cs-ch">${shuffle(q.opts).map(o => `<button type="button" data-w="${esc(o.w)}"><img src="${esc(o.img)}" alt="">${chu(o)}</button>`).join('')}</div></div>`;
+    body.innerHTML = `<div class="cs"><div class="cs-tr" id="ct"><span>?</span></div><p class="cs-cau ${Z ? 'zh' : ''}">${esc(q.truoc)}${khit('<i id="cb"></i>', q.sau)}</p><div class="cs-ch">${shuffle(q.opts).map(o => `<button type="button" data-w="${esc(o.w)}"><img src="${esc(o.img)}" alt="">${chu(o)}</button>`).join('')}</div></div>`;
     X.replay = () => { hush(); if (ban || sai) say({ t: q.cau, l: q.L, a: q.a }); else cap('Con đọc câu, rồi chọn từ cho chỗ trống'); }; cap('Con đọc câu, rồi chọn từ cho chỗ trống');
     const nghe = o => say(Z ? zh(o.zh, o.a_zh) : en(o.en, o.a_en));
     body.querySelectorAll('.cs-ch button').forEach(b => b.onclick = async () => { if (ban) return; const o = q.opts.find(x => x.w === b.dataset.w);
@@ -51,27 +101,39 @@ R.cs = (step, body) => {
 };
 
 /* ---------- ĐỌC SÁCH / TRANG THÊM: từng trang, trọn tiếng Anh rồi trọn tiếng Trung ---------- */
+/* vai của con: 1 = nghe · 2 = điền từ còn thiếu ngay trong trang (q_en, q_zh) · 3 = con đọc trước rồi nghe (doc_en, doc_zh). Sách luôn đọc trọn quyển. */
 R.sach = R.them = (step, body, day) => {
+  const xong = new Set(), khoa = () => (pass ? 'z' : 'e') + c, cho = () => Sc[c]['q_' + (pass ? 'zh' : 'en')] && !xong.has(khoa()), docT = () => Sc[c]['doc_' + (pass ? 'zh' : 'en')] && !xong.has(khoa());
   const Sc = step.scenes, sach = step.type === 'sach'; let pass = 0, c = 0, playing = true; const TIM = step.tim || []; let thay = new Set();
   const line = () => { const s = Sc[c]; cap(pass ? '中文: ' + s.zh : 'EN: ' + s.en); return say(pass ? zh(s.zh, s.a_zh) : en(s.en, s.a_en)); };
   const draw = () => { const s = Sc[c], l = pass ? 'zh' : 'en'; dots(c, Sc.length);
-    body.innerHTML = `<div class="sb ${l}${s.bia ? ' bia' : ''}"><div class="ls-xh"><span class="ls-tag ${l}">Nghe bằng ${pass ? 'tiếng Trung' : 'tiếng Anh'}</span><span>${s.bia ? 'Bìa sách' : sach ? 'Trang ' + s.so : s.lai ? 'Trang hôm qua, con nghe lại' : 'Trang mới'}</span></div>
+    body.innerHTML = `<div class="sb ${l}${s.bia ? ' bia' : ''}${cho() || docT() ? ' lam' : ''}"><div class="ls-xh"><span class="ls-tag ${l}">Nghe bằng ${pass ? 'tiếng Trung' : 'tiếng Anh'}</span><span>${s.bia ? 'Bìa sách' : sach ? 'Trang ' + s.so : s.lai ? 'Trang hôm qua, con nghe lại' : 'Trang mới'}</span></div>
       <button class="sb-page n${(s.imgs || [1]).length}" type="button" aria-label="Nghe lại trang này"><span class="sb-pic n${(s.imgs || [1]).length} ${s.kieu || ''}">${(s.imgs || [s.img]).map(i => `<img src="${esc(i)}" alt="">`).join('')}</span>
         <span class="sb-tx">${pass ? `<b class="zh">${rich(s.zh, 'zh', day.bg)}</b><small>${esc(s.py)}</small>` : `<b>${esc(s.en)}</b>`}</span></button>
-      ${TIM.length ? `<div class="sb-san"><span>Con tìm:</span>${TIM.map((t, k) => s_co(t, pass, Sc) ? `<i data-k="${k}" class="${thay.has(k) ? 'co' : ''}"><img src="${esc(t.img)}" alt="${esc(t.w)}"></i>` : '').join('')}</div>` : ''}
+      <div id="viec"></div>
+      ${TIM.length && !cho() ? `<div class="sb-san"><span>Con tìm:</span>${TIM.map((t, k) => s_co(t, pass, Sc) ? `<i data-k="${k}" class="${thay.has(k) ? 'co' : ''}"><img src="${esc(t.img)}" alt="${esc(t.w)}"></i>` : '').join('')}</div>` : ''}
       <div class="row ls-snav"><button class="ls-b" id="sPrev" aria-label="Trang trước" ${c === 0 ? 'disabled' : ''}>◀</button><button class="ls-b dark" id="sPlay">${playing ? '⏸ Dừng' : '▶ Nghe tiếp'}</button><button class="ls-b" id="sNext" aria-label="Trang sau">${c === Sc.length - 1 ? 'Xong ✓' : '▶▶'}</button></div></div>`;
-    const go = d => { stopAll(); if (c + d >= Sc.length) return end(); c += d; playing = false; draw(); line(); };
+    const go = d => { stopAll(); if (c + d >= Sc.length) return end(); c += d; playing = false; draw(); if (!cho()) line(); };
     body.querySelector('#sPrev').onclick = () => { if (c) go(-1); }; body.querySelector('#sNext').onclick = () => go(1);
-    danhDau(body.querySelector('.sb-tx b'), TIM, pass ? 'zh' : 'en');
+    if (cho()) dien(); else danhDau(body.querySelector('.sb-tx b'), TIM, pass ? 'zh' : 'en');
     body.querySelector('.sb-page').onclick = e => { const m = e.target.closest('.sb-tim'); if (m) { const k = +m.dataset.k; pop(m); if (!thay.has(k)) { thay.add(k); sfx.coin(); star(); const o = body.querySelector(`.sb-san [data-k="${k}"]`); if (o) { o.classList.add('co'); pop(o); } } else sfx.pop(); return; }
-      stopAll(); if (playing) { playing = false; draw(); } line(); };
+      if (cho()) return; stopAll(); if (playing) { playing = false; draw(); } line(); };
     body.querySelector('#sPlay').onclick = () => { playing = !playing; if (playing) auto(); else { stopAll(); draw(); } };
     const nx = Sc[c + 1]; if (nx) (nx.imgs || [nx.img]).forEach(i => { new Image().src = i; }); };
+  /* lần 2: trang có chỗ trống, con chọn từ rồi mới nghe trang */
+  function dien() { const s = Sc[c], l = pass ? 'zh' : 'en', q = s['q_' + l], my = RUN, B0 = body.querySelector('.sb-tx b'), t = s[l], j = t.indexOf(q.trong), d = q.opts[0]; let sai = 0, ban = false;
+    B0.innerHTML = esc(t.slice(0, j)) + khit('<i class="sb-trong" id="cb"></i>', t.slice(j + q.trong.length)); const sm = body.querySelector('.sb-tx small'); if (sm) sm.style.visibility = 'hidden'; cap('Con chọn từ còn thiếu trong trang này'); body.querySelector('#sPlay').hidden = true;
+    const V = body.querySelector('#viec'); V.className = 'sb-dien'; V.innerHTML = shuffle(q.opts).map(o => `<button type="button" data-w="${esc(o.w)}"><img src="${esc(o.img)}" alt="">${pass ? `<b class="zh">${esc(o.zh)}</b>` : `<b>${esc(o.en)}</b>`}</button>`).join('');
+    V.querySelectorAll('button').forEach(b => b.onclick = async () => { if (ban) return;
+      if (b.dataset.w !== d.w) { sfx.no(); shake(b); b.classList.add('mo'); hush(); if (++sai === 1) { hopAdd(pass ? zh(d.zh, d.a_zh) : en(d.en, d.a_en)); cap('Con nghe trang này rồi chọn lại nhé'); line(); } else V.querySelector(`[data-w="${CSS.escape(d.w)}"]`).classList.add('goi'); return; }
+      ban = true; hush(); sfx.ok(); b.classList.add('dung'); if (!sai) star(); const cb = body.querySelector('#cb'); cb.textContent = q.trong; cb.classList.add('co'); pop(cb); if (sm) sm.style.visibility = ''; await wait(350); if (my !== RUN && !body.contains(b)) return; xong.add(khoa()); playing = true; auto(); }); }
+  /* lần 3: con đọc trang trước, rồi nghe sách đọc */
+  async function conDoc(me) { const V = body.querySelector('#viec'), San = body.querySelector('.sb-san'); if (San) San.hidden = true; V.className = 'sb-doc'; V.innerHTML = `<div class="sx-microw"><div class="ls-mic idle" id="mic"><span class="ls-lv"></span>${SVG.mic}<b></b></div><span class="ls-lab">Con đọc trang này trước nhé!</span></div>`; cap('Con đọc trước, rồi nghe sách đọc'); await wait(300); if (me !== RUN) return; const how = await micTurn(body.querySelector('#mic'), me); if (how === 'gone' || me !== RUN) return; if (how === 'rec') star(); xong.add(khoa()); V.innerHTML = ''; V.className = ''; if (San) San.hidden = false; }
   const end = () => { stopAll(); dots(Sc.length, Sc.length); body.innerHTML = `<div class="ls-done"><b>${pass ? 'Con đã nghe đủ hai tiếng!' : 'Hết phần tiếng Anh!'}</b><span>${pass ? '' : 'Giờ mình nghe lại bằng tiếng Trung nhé.'}</span><div class="row"><button class="btn g" id="nx">${pass ? 'Xong ⭐' : 'Nghe bằng tiếng Trung →'}</button></div></div>`;
     body.querySelector('#nx').onclick = () => { sfx.ok(); star(); if (pass) return finish(); pass = 1; c = 0; thay = new Set(); playing = true; draw(); auto(); }; };
   async function auto() { const me = ++RUN;
-    while (me === RUN) { draw(); await line(); if (me !== RUN) return; await wait(900); if (me !== RUN) return; if (c === Sc.length - 1) return end(); c++; } }
-  X.replay = () => { stopAll(); line(); }; draw(); auto();
+    while (me === RUN) { draw(); if (cho()) return; if (docT()) { await conDoc(me); if (me !== RUN) return; } await line(); if (me !== RUN) return; await wait(900); if (me !== RUN) return; if (c === Sc.length - 1) return end(); c++; } }
+  X.replay = () => { if (cho()) return cap('Con chọn từ còn thiếu trong trang này'); stopAll(); line(); }; auto();
 };
 
 /* ---------- CON VIẾT: ghép chữ cái · gõ lại từ tuần trước · chữ Hán ---------- */
